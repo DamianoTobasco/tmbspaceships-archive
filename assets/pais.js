@@ -332,7 +332,8 @@
           '<p class="pp-no"><span class="pp-num">' + esc(r.no) + '</span><span class="pp-status ' + r.status + '">' + esc(r.statusText) + '</span></p></div>' +
         '</header>' +
         '<div class="pp-acts">' +
-          '<button class="tool-btn pp-go" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="description">Read the full patent <span>' + fint(d.words) + ' words</span></button>' +
+          '<button class="tool-btn" type="button" data-engineering="' + r.key + '" aria-haspopup="dialog">Engineering details</button>' +
+          '<button class="tool-btn pp-go" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="description">Read the full ' + (r.gp.endsWith('A1') ? 'application' : 'patent') + ' <span>' + fint(d.words) + ' words</span></button>' +
           '<button class="tool-btn" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="claims">Claims · ' + d.claims.length + '</button>' +
           '<button class="tool-btn" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="drawings">Drawings · ' + d.figs.length + '</button>' +
           '<a class="tool-btn" href="' + pdfHref(r.gp) + '" target="_blank" rel="noopener">PDF · ' + d.pdfPages + ' pp</a>' +

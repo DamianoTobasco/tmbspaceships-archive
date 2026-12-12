@@ -174,10 +174,10 @@
       'vec3 bg(vec3 rd){ return studioBg(rd,0.0,0.0); }'
     ].join('\n'),
     parts: [
-      { n: '1', name: 'Mirror coils', at: [-1.7, 0.525, 0], text: 'A strong coil at each end of the chamber. Together they make a magnetic mirror that reflects the plasma back toward the middle.' },
+      { n: '1', name: 'Mirror coils', at: [-1.7, 0.525, 0], text: 'The drawing puts a coil at each end to illustrate the magnetic mirror concept. The field lines show the intended confinement region.' },
       { n: '2', name: 'Chamber', at: [0.21, 0.56, -0.1], text: 'The vacuum vessel. The open field lines run along its walls.' },
-      { n: '3', name: 'FRC plasmoid', at: [-0.46, 0, 0], cut: true, text: 'A field-reversed configuration: a self-contained plasmoid held on closed field lines inside its separatrix. Protons and boron-11 circulate in it and fuse.' },
-      { n: '4', name: 'Neutral beam injectors', at: [-2.04, 1.027, 0.121], text: 'Fire fast neutral atoms into the plasmoid to heat and fuel it.' },
+      { n: '3', name: 'FRC plasmoid', at: [-0.46, 0, 0], cut: true, text: 'The closed field lines depict a field-reversed configuration. The flashes represent a proposed reaction between protons and boron-11 nuclei.' },
+      { n: '4', name: 'Neutral beam injectors', at: [-2.04, 1.027, 0.121], text: 'These angled units represent the proposed sources of neutral atoms for heating and fueling the plasma.' },
       { n: '5', name: 'Open flux surfaces', at: [-0.04, 0.46, 0], cut: true, text: 'Field lines outside the separatrix. They wrap the plasmoid, pinch at the mirror throat and spread through the nozzle.' },
       { n: '6', name: 'Magnetic nozzle', at: [1.872, 0.783, -0.02], text: 'The illustration shows the field spreading through the flared nozzle. The concept uses that field to direct charged particles into the exhaust.' },
       { n: '7', name: 'Exhaust', at: [2.23, 0.105, 0], text: 'The animation depicts alpha particles leaving the chamber. The bright bands are an artistic convention from the archive illustration.' }
@@ -185,7 +185,7 @@
     steps: [
       { d: 5, label: 'Coils', text: 'The coils energise one by one.' },
       { d: 4, label: 'Field lines', text: 'The magnetic field sweeps in: a mirror at each end of the chamber, spreading into the nozzle.' },
-      { d: 6, label: 'Plasmoid', text: 'Neutral beams fire and the plasmoid lights. Protons and boron-11 circulate on its closed field lines: p + ¹¹B → 3 ⁴He + 8.7 MeV.' },
+      { d: 6, label: 'Plasmoid', text: 'The flashes illustrate the proposed reaction between protons and boron-11 nuclei. The model does not calculate reaction rates or net power.' },
       { d: 6, label: 'Exhaust', text: 'The exhaust lights up as the animation traces the proposed path of alpha particles through the fixed magnetic nozzle.' }
     ],
     levels: function (tt, total) {

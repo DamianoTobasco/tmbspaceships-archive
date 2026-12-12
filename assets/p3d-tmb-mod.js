@@ -195,15 +195,15 @@
       { n: '3', name: 'Permanent magnet', at: [0.105, 0.47, 0], text: 'In Diaphragm cut, the magnet faces the coils behind the moving plate. The model interprets the two profiles in the sketch as one ring.' },
       { n: '4', name: 'Support pillar · diaphragm modulator', at: [1.5, 0.76, 0.1], text: 'The upper support is labeled as the feed for the diaphragm modulator, with water cooling.' },
       { n: '5', name: 'High-voltage feed', at: [1.4, 0.115, 0.05], text: 'The central feed runs to the heated antenna. The sketch specifies 60 GHz modulated at about 1.41 GHz. The cooling connection shown here is inferred.' },
-      { n: '6', name: 'Calcium copper titanate insulator', at: [0.2, 0.075, 0.03], text: '“Insulative calcium copper titanate” round the feed.' },
-      { n: '7', name: 'Gas feed zone', at: [0.3, -0.14, 0.1], text: '“Cold gas like propane or thorium mercury”, drawn forward through the hole in the diaphragm.' },
+      { n: '6', name: 'Calcium copper titanate insulator', at: [0.2, 0.075, 0.03], text: 'The sketch labels the feed insulation. The last word is clipped at the right edge and appears to read “titanate”.' },
+      { n: '7', name: 'Gas feed zone', at: [0.3, -0.14, 0.1], text: 'The drawing gives propane as an example. Its second label, “thorium mercury”, is ambiguous.' },
       { n: '8', name: 'Electron rich zone', at: [-0.5, 0.2, 0.0], text: 'The innermost zone, hugging the antenna.' },
       { n: '9', name: 'Ion-electron zone', at: [-0.95, -0.33, 0.0], text: 'The drawing labels a mixed region below the electron-rich core. It gives no measured boundary between the zones.' },
       { n: '10', name: 'Ion rich zone', at: [-1.5, 0.47, 0.0], text: 'The upper outer region of the sketch is labeled ion-rich. The model extends the colored bands around the antenna for visibility.' }
     ],
     steps: [
-      { d: 4, label: 'Gas feed', text: 'Cold gas, like propane or thorium mercury, is drawn through the hole in the diaphragm.' },
-      { d: 5, label: 'Antenna', text: 'The thorium coated antenna is heated and fed with high voltage at 60 GHz, modulated at about 1.41 GHz. An electron rich zone forms round it.' },
+      { d: 4, label: 'Gas feed', text: 'The sketch shows a proposed gas path through the diaphragm opening. The animation illustrates flow along that path.' },
+      { d: 5, label: 'Antenna', text: 'The drawing shows a heated, coated antenna and labels the region around it electron rich. The animation illustrates that proposed distribution.' },
       { d: 5, label: 'Diaphragm', text: 'The stamped steel diaphragm strokes, kept below 70 Hz to constrain ionization. Each stroke sends a compression front out.' },
       { d: 6, label: 'Zones', text: 'The fronts pass out through the electron rich zone, the ion-electron mix and the ion rich zone. “Diaphragm modulation speed drives available ionization.”' }
     ],

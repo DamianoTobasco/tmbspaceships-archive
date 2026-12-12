@@ -147,14 +147,14 @@
     parts: [
       { n: '100', name: 'Hollow cross-duct', at: [0.82, 0.45, -0.2], text: 'The cross-shaped housing contains the chamber. The filing also describes optional external shielding and cooling channels, omitted from this section.' },
       { n: '110', name: 'Vacuum chamber', at: [0.3, -0.3, -0.2], cut: true, text: 'The enclosed space surrounding the four cones. The application gives a target vacuum of roughly 10⁻⁵ Torr.' },
-      { n: '115', name: 'Inner surface', at: [-0.7, 0.18, -0.405], cut: true, text: 'Electrically charged and vibrated by embedded PZT films, to keep plasma particles from hitting the wall and quenching the plasma.' },
+      { n: '115', name: 'Inner surface', at: [-0.7, 0.18, -0.405], cut: true, text: 'The application proposes vibrating the charged inner wall to limit contact with the plasma. Embedded PZT films are one option.' },
       { n: '116', name: 'Outer surface', at: [-0.82, 0.45, -0.2], text: 'Heat exchangers flush with this wall would carry the fusion heat to a thermoelectric generator.' },
       { n: '200', name: 'Dynamic fusors', at: [0.75, 0.18, 0.18], cut: true, text: 'Figure 1 shows two opposing pairs of cones. Each pair counter-rotates. Pais proposes that this could direct magnetic flux toward the core.' },
       { n: '201', name: 'Curved apex', at: [-0.32, 0.03, 0.04], cut: true, text: 'Each cone has a smoothly curved head pointing at the centre.' },
       { n: '205', name: 'Orifices', at: [0.09, 0.47, 0.09], cut: true, text: 'Openings near the apex through which the fuel gas, preferably deuterium, is injected into the chamber.' },
       { n: '210', name: 'Charged outer surface', at: [0.19, -0.8, 0.19], cut: true, text: 'The application proposes spinning charged cones to generate the magnetic field. The animation does not calculate its strength.' },
       { n: '220', name: 'Hollow shafts', at: [1.45, 0.16, 0.13], text: 'Turn the cones and pressure-feed the fuel gas into them from a reservoir.' },
-      { n: '202', name: 'Electrified grids', at: [0.14, 0.75, 0.0], cut: 'full', text: 'The filing allows grids inside the cones. Figure 3 shows three grids in a truncated version. The model adapts that spacing to the curved cones in Figure 1.' },
+      { n: '202', name: 'Electrified grids', at: [0.14, 0.75, 0.0], cut: 'full', text: 'Figure 1 shows grids inside the upper cone. Figure 3 details three grids in a flat-ended version. The model adapts that spacing to the curved cones.' },
       { n: '203', name: 'Toroidal magnetic coil', at: [0.165, 0.84, 0.0], cut: 'full', text: 'The ring sits between two grids, perpendicular to the shaft. The application describes its role in guiding charged particles.' },
       { n: '75', name: 'Plasma core', at: [0.0, 0.0, 0.0], cut: true, text: 'The central glow illustrates the roughly spherical plasma described in the application. Its color, size and brightness are illustrative.' }
     ],

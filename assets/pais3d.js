@@ -685,6 +685,14 @@
       }
       if (p) {
         focus(p);
+        var record = window.EngineeringNotes?.[key]?.parts[p.n];
+        if (record) {
+          var material = record.basis === 'unknown' ? (record.material === 'Not specified' ? 'Material not specified' : record.material) :
+            (record.basis === 'option' ? 'Proposed option · ' : record.basis === 'named' ? 'Named in source · ' : 'Feature or effect · ') + record.material;
+          detail.insertAdjacentHTML('beforeend', '<span class="part-material">' + esc(material) + '</span>' +
+            '<button type="button" class="part-reference" aria-haspopup="dialog" data-engineering="' +
+            esc(key) + '" data-refnum="' + esc(p.n) + '">Materials &amp; evidence <span aria-hidden="true">↗</span></button>');
+        }
         if (compact) {
           detail.insertAdjacentHTML('afterbegin',tool('unpin','x','Close part detail'));
           steps(false);
@@ -785,7 +793,15 @@
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); gl = null; prog = null; });
     cv.addEventListener('webglcontextrestored', function () { st.drawn = false; start(); });
 
-    return { start: start, stop: stop, resize: function () { poke(); }, failed: function () { return failed; }, destroy: destroy };
+    function inspectPart(number) {
+      var i = S.parts.findIndex(function (p) { return p.n === number; });
+      if (i < 0) return;
+      if (pinBox.hidden) labelParts(true);
+      if (st.sel !== i) select(i);
+      else focus(S.parts[i]);
+      poke();
+    }
+    return { start: start, stop: stop, inspectPart: inspectPart, resize: function () { poke(); }, failed: function () { return failed; }, destroy: destroy };
   }
 
   // for checking a scene is not too heavy on this machine: ms to build its shader, and ms per frame

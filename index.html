@@ -25,6 +25,7 @@
 <link rel="icon" href="assets/orbit.svg?v=a7d2156ff5">
 <link rel="stylesheet" href="assets/style.css?v=40988e4ca9">
 <link rel="stylesheet" href="assets/studio.css?v=a442384c85">
+<link rel="stylesheet" href="assets/engineering.css?v=e7f0ce887c">
 </head>
 <body>
 <a class="skip" href="#results">Skip to results</a>
@@ -54,7 +55,7 @@
   </div>
 </div>
 
-<header class="hero" id="hero" data-exhibit="pump">
+<header class="hero" id="hero" data-viz="bp" data-exhibit="pump">
   <canvas id="reactor" aria-hidden="true"></canvas>
   <canvas id="blueprint" aria-hidden="true"></canvas>
   <div class="worktop">
@@ -62,7 +63,13 @@
       <div class="drawing-id" id="drawingId"></div>
       <h1 id="modelName"></h1>
       <p id="modelSummary"></p>
-      <button type="button" id="source" class="source"></button>
+      <div class="model-links">
+        <button type="button" class="source engineering-link" data-engineering aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5q4 0 4 3 0-3 4-3h5v15h-5q-4 0-4 2 0-2-4-2H3ZM12 7v14M6 8h3M6 12h3m6-4h3m-3 4h3"/></svg>
+          Engineering details
+        </button>
+        <button type="button" id="source" class="source"></button>
+      </div>
     </div>
     <div class="view-switch" id="viewmode" role="tablist" aria-label="Drawing style">
       <button type="button" role="tab" data-viz="3d" aria-selected="true">
@@ -246,18 +253,21 @@
 </dialog>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
+<dialog id="engineering" aria-labelledby="ref-title"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/posts.js?v=9a1ca2f078"></script>
 <script src="assets/reactor.js?v=02efa35eaf"></script>
 <script src="assets/sheets.js?v=9d655e8fef"></script>
 <script src="assets/app.js?v=f4e02d38be"></script>
-<script src="assets/pais3d.js?v=542d097c66"></script>
+<script src="assets/engineering-data.js?v=43717cf829"></script>
+<script src="assets/pais3d.js?v=19a9aab991"></script>
 <script src="assets/p3d-tmb-pump.js?v=2816944257"></script>
-<script src="assets/p3d-tmb-craft.js?v=5a3c10bc7d"></script>
+<script src="assets/p3d-tmb-craft.js?v=beb802f79e"></script>
 <script src="assets/p3d-tmb-bubble.js?v=f70dda8bf5"></script>
-<script src="assets/p3d-tmb-mod.js?v=5bac71ad77"></script>
-<script src="assets/p3d-tmb-reactor.js?v=cbf59c80ae"></script>
-<script src="assets/hero3d.js?v=0107a54c12"></script>
+<script src="assets/p3d-tmb-mod.js?v=505ed8c71c"></script>
+<script src="assets/p3d-tmb-reactor.js?v=7269fd6ccc"></script>
+<script src="assets/hero3d.js?v=169cbbdf08"></script>
+<script src="assets/engineering.js?v=c7ec5e0e02"></script>
 </body>
 </html>

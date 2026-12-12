@@ -25,6 +25,7 @@
 <link rel="icon" href="assets/orbit.svg?v=a7d2156ff5">
 <link rel="stylesheet" href="assets/style.css?v=40988e4ca9">
 <link rel="stylesheet" href="assets/studio.css?v=a442384c85">
+<link rel="stylesheet" href="assets/engineering.css?v=e7f0ce887c">
 </head>
 <body class="pais">
 <a class="skip" href="#overview">Skip to the patents</a>
@@ -54,14 +55,20 @@
   </div>
 </div>
 
-<header class="hero" id="hero" data-exhibit="craft">
+<header class="hero" id="hero" data-viz="bp" data-exhibit="craft">
   <canvas id="paisSheet" aria-hidden="true"></canvas>
   <div class="worktop">
     <div class="model-title">
       <div class="drawing-id" id="drawingId"></div>
       <h1 id="modelName"></h1>
       <p id="modelSummary"></p>
-      <button type="button" id="source" class="source"></button>
+      <div class="model-links">
+        <button type="button" class="source engineering-link" data-engineering aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5q4 0 4 3 0-3 4-3h5v15h-5q-4 0-4 2 0-2-4-2H3ZM12 7v14M6 8h3M6 12h3m6-4h3m-3 4h3"/></svg>
+          Engineering details
+        </button>
+        <button type="button" id="source" class="source"></button>
+      </div>
     </div>
     <div class="view-switch" id="viewmode" role="tablist" aria-label="Drawing style">
       <button type="button" role="tab" data-viz="3d" aria-selected="true">
@@ -155,18 +162,21 @@
   </div>
 </dialog>
 
+<dialog id="engineering" aria-labelledby="ref-title"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/pais.js?v=de46732133"></script>
 <script src="assets/reactor.js?v=02efa35eaf"></script>
 <script src="assets/patents.js?v=08a1fa2368"></script>
-<script src="assets/pais3d.js?v=542d097c66"></script>
+<script src="assets/engineering-data.js?v=43717cf829"></script>
+<script src="assets/pais3d.js?v=19a9aab991"></script>
 <script src="assets/p3d-craft.js?v=8fe51d2316"></script>
-<script src="assets/p3d-heem.js?v=7e19b5f0c1"></script>
+<script src="assets/p3d-heem.js?v=3e979f16a1"></script>
 <script src="assets/p3d-rtsc.js?v=cec73b8611"></script>
-<script src="assets/p3d-fusion.js?v=196b6bda56"></script>
+<script src="assets/p3d-fusion.js?v=0470288317"></script>
 <script src="assets/p3d-hfgw.js?v=1b5916ad0e"></script>
-<script src="assets/pais.js?v=1435c166c6"></script>
-<script src="assets/hero3d.js?v=0107a54c12"></script>
+<script src="assets/pais.js?v=5ef2d15ec7"></script>
+<script src="assets/hero3d.js?v=169cbbdf08"></script>
+<script src="assets/engineering.js?v=c7ec5e0e02"></script>
 </body>
 </html>

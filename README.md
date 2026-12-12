@@ -16,6 +16,18 @@ The first four TMB reconstructions follow drawings in archive posts 0566, 0712, 
 
 The WebGL renderer in `assets/pais3d.js` uses signed distance fields defined in `assets/p3d-*.js`. Thumbnails and stills in `assets/models/` are rendered from these scenes. Browsers without WebGL can display the stills and switch to the animated schematics. No external 3D assets or rendering services are required.
 
+## Engineering reference
+
+Open **Engineering details** under a model title, or choose **Materials & evidence** from a 3D label. The reference covers 97 entries across ten designs. Search within a design or filter by the evidence for a material or working medium. Each entry describes the intended role, a source location and what is uncertain. **Show in 3D** opens the relevant section and selects the matching label.
+
+TMB entries use the archive’s own label numbers. The first four designs link to the original drawing and post. The fusion drive links to the archive illustration. Pais entries use the document’s reference marks, including the two voltage symbols on the superconductor diagram. **Read passage** opens the relevant paragraph in the archived description. The original figures and claims are available separately.
+
+**Export CSV** saves all entries for a design, including their scope and source links. The records distinguish named materials, examples, unspecified details and non-material features. For instance, the [pump screen entry](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&details=3) names the alloy family and identifies the missing grade. The [outer wall entry](https://damianotobasco.github.io/tmbspaceships-archive/pais.html?exhibit=craft&details=100) lists alternatives in the filing.
+
+**What’s missing for fabrication** covers design-specific gaps in geometry, interfaces and performance evidence. The reference has no fabrication scale or validated operating limits. Material mentions can refer to a coating or coolant alone. No entry establishes a build specification or verifies a proposed effect.
+
+The entries in `assets/engineering-data.js` use the scene ID and part number. Run `node --test tests/engineering.test.cjs` to check coverage, crop bounds and patent passage links after editing the source data.
+
 ## Reading the ion pump drawing
 
 Open the [side section](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=3d&section=side) for a view without perspective. The **Blueprint** tab displays a redrawn schematic. **Original sketch** opens the [archived drawing](media/1863076717251719301_01.jpg). Dragging the side section switches back to free rotation in half section.

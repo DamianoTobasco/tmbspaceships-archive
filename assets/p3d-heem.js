@@ -157,14 +157,14 @@
       { n: '100', name: 'Shell', at: [-0.62, 0.45, 0.64], text: 'Pais proposes an epoxy-ceramic composite in aluminum with embedded PZT modules. The panel pattern is inferred. The patent also describes other shell shapes.' },
       { n: '200', name: 'Electrostatic generators (Pelletron)', at: [0.0, 0.62, 0.03], cut: true, text: 'Figure 1 places one generator above the strut framework and the other below it. Each uses a loop of pellets on insulating links to carry charge.' },
       { n: '300', name: 'Pebble bed reactor', at: [0.285, 0.765, 0.0], cut: true, text: 'The proposed helium-cooled reactor forms a ring around the upper generator. The patent gives 1 to 10 megawatts as a design estimate.' },
-      { n: '400', name: 'Thermoelectric generator', at: [0.3, 0.535, 0.0], cut: true, text: 'Turns the reactor’s heat into the electricity that runs the motor, the Pelletrons and the PZT modules.' },
+      { n: '400', name: 'Thermoelectric generator', at: [0.3, 0.535, 0.0], cut: true, text: 'Claim 1 names a thermoelectric generator. The description also mentions a turbine and shaft. The model leaves the internal mechanism open.' },
       { n: '500', name: 'Electric motor', at: [0.245, 0.255, 0.0], cut: true, text: 'The annular motor sits just above the struts. Its shaft would turn the frame and shell. The patent uses 30,000 RPM in an example calculation.' },
       { n: '101', name: 'Support structure', at: [-0.135, -0.5, 0.135], cut: true, text: 'An insulated mount that carries all the subsystems inside the shell.' },
       { n: '102', name: 'Low friction bearings', at: [-0.16, -0.895, 0.16], cut: true, text: 'Couple the support structure to the spinning shell.' },
-      { n: '103', name: 'Cruciform strut framework', at: [-0.198, 0.115, 0.205], cut: true, text: 'Four struts fixed to the inside of the shell. Because the shell carries a huge charge they are made of strong non-conducting material, such as carbon nanotube or graphite-epoxy composite.' }
+      { n: '103', name: 'Cruciform strut framework', at: [-0.198, 0.115, 0.205], cut: true, text: 'Four struts connect the motor to the inside of the shell. The patent calls for electrical isolation but gives no measured resistance for the composites it suggests.' }
     ],
     steps: [
-      { d: 4, label: 'Reactor on', text: 'The pebble bed reactor 300 makes heat and the thermoelectric generator 400 turns it into electricity.' },
+      { d: 4, label: 'Reactor on', text: 'The proposed reactor 300 supplies heat to the power converter 400. The filing describes the conversion method inconsistently.' },
       { d: 4, label: 'Charging', text: 'The two Pelletron generators 200 charge the shell 100 to a very high voltage.' },
       { d: 4.5, label: 'Spin', text: 'The motor 500 drives the cruciform struts 103, spinning the charged shell faster and faster.' },
       { d: 4, label: 'Vibration', text: 'Voltage on the PZT crystal modules makes the shell vibrate at high frequency as it spins.' },

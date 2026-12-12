@@ -165,7 +165,30 @@
     q.select();
     document.getElementById('archive').scrollIntoView({behavior:canMove?'smooth':'instant'});
   });
-  window.Hero3D = {set, mode:() => mode};
+  // The parts register and the viewer use the same source and exhibit IDs.
+  function reference(key = keyOf(hero.dataset.exhibit)) {
+    const i = keys.findIndex(name => keyOf(name) === key);
+    if (i < 0) return null;
+    const name = keys[i];
+    const data = (pais ? patents : drawings)[name];
+    const filing = pais && window.PaisViz.list[i];
+    const post = !pais && data[3] && window.TMB.posts.find(p => p.id === data[3]);
+    return { key, name, title:data[0], index:i, filing, post, image:post && data[4],
+      id:filing ? filing.no : post ? 'TMB-' + data[2] : 'Archive illustration',
+      canLocate:!!webgl };
+  }
+  function locate(key, number) {
+    const info = reference(key);
+    if (!info || !webgl) return;
+    if (info.name !== hero.dataset.exhibit) buttons[info.index].click();
+    if (mode !== '3d') set('3d', true);
+    if (!instance) return;
+    instance.inspectPart(number);
+    const detail = stage.querySelector('.p3d-detail');
+    detail.querySelector('button').focus({preventScroll:true});
+    if (!stage.querySelector('.expanded')) stage.scrollIntoView({block:'center'});
+  }
+  window.Hero3D = {set, mode:() => mode, reference, locate};
   let pref;
   try { pref = localStorage.getItem('hero-viz'); } catch (_) {}
   describe();
