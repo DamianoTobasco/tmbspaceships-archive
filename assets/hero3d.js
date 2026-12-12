@@ -63,6 +63,7 @@
     strip.scrollTo({left: b.offsetLeft - (strip.clientWidth - b.offsetWidth)/2, behavior: canMove ? 'smooth' : 'instant'});
   }
 
+  let keep = new URLSearchParams(location.search).get('keep') === 'on';
   let side = !pais && hero.dataset.exhibit === 'pump' && new URLSearchParams(location.search).get('section') === 'side';
   let instance, shown, mode, inView = true, webgl = P3 && P3.ok;
   function run() {
@@ -82,7 +83,8 @@
         host.className = 'p3d hero3d';
         stage.appendChild(host);
         if (webgl) instance = P3.create(host,key,{
-          compact:true, side,
+          compact:true, side, keep,
+          onKeep(active) { keep = active; updateLink(); },
           onSide(active) { side = active; updateLink(); }
         });
         if (!instance) {
@@ -108,6 +110,8 @@
       const url = new URL(location.href);
       url.searchParams.set('exhibit', hero.dataset.exhibit);
       url.searchParams.set('viz',mode);
+      if (keep) url.searchParams.set('keep','on');
+      else url.searchParams.delete('keep');
       if (side) url.searchParams.set('section','side');
       else url.searchParams.delete('section');
       history.replaceState(history.state,'',url);

@@ -93,13 +93,27 @@ body::after {opacity:.027}
   background:radial-gradient(closest-side,#000000ef,transparent);filter:blur(10px);opacity:.7;pointer-events:none
 }
 .hero3d.p3d .p3d-cv {transition:opacity .28s}
-.camera-tools,.playback,.orbit-hint,.display-tools {position:absolute;z-index:4;bottom:22px;cursor:auto}
+.camera-tools,.transport,.orbit-hint,.display-tools {position:absolute;z-index:4;bottom:22px;cursor:auto}
 .camera-tools {right:var(--inset);top:44%;transform:translateY(-50%);bottom:auto;flex-direction:column;overflow:hidden}
 .hero3d .camera-tools button {width:40px;height:40px;padding:0;position:relative;color:#e1e5eb}
 .camera-tools button+button::before {content:'';position:absolute;inset:0 7px auto;height:1px;background:#ffffff1f}
 .camera-tools button:focus-visible {outline-offset:-3px}
 .camera-tools svg {width:19px;height:19px}
-.playback {left:var(--inset);overflow:hidden;padding:0 3px 0 0}
+.transport {left:var(--inset);display:flex;align-items:center;gap:9px}
+.playback {overflow:hidden;padding:0 3px 0 0}
+.keep-on {display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.keep-on svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hero3d .keep-on {height:44px;padding:0 14px;font:500 13.5px/1 var(--sans);border:1px solid #ffffff25;border-radius:9px;color:#e0e4e8;background:#0b1019dc}
+.keep-on:hover {color:#fff;border-color:#ffffff58}
+.p3d-stage .keep-on[aria-pressed=true] {background:#0a2b29;border-color:#64e2c391;color:#87f6d8}
+.keep-on[aria-pressed=true] svg {filter:drop-shadow(0 0 4px #41f6ce8c)}
+.transport:has(.keep-on[aria-pressed=true]) .step-open::after {display:none}
+@media(max-width:1050px) {
+  .orbit-hint {display:none}
+}
+@media(min-width:681px) and (max-width:810px) {
+  .step-open small {display:none}
+}
 .hero3d .playback [data-p3d=run] {height:42px;width:44px;padding:0;color:var(--ion);background:none}
 .playback [data-p3d=run] svg {width:17px;fill:currentColor}
 .hero3d .playback .step-open {height:42px;position:relative;padding:0 10px 0 0;gap:12px;outline-offset:-3px;color:#e7e9ec}
@@ -192,6 +206,8 @@ body .console-k,body.pais .console-k {color:var(--muted)}
 .pp-viz .p3d-steps {max-height:115px;overflow:auto;pointer-events:auto;cursor:auto}
 .pp-viz .p3d-cap {font-size:13px;min-height:0;padding:6px 8px}
 .pp-viz .p3d-ctl {top:12px;left:auto;right:10px;gap:4px}
+.pp-viz .keep-on {gap:5px}
+.pp-viz .keep-on svg {width:13px;height:13px}
 .pp-viz .p3d-legend {border-color:var(--line-2)}
 .pp-viz .p3d-legend li button {font-size:13px}
 #hero[data-viz="3d"] {grid-template-rows:104px clamp(400px,54svh,740px) auto}
@@ -266,9 +282,12 @@ body .console-k,body.pais .console-k {color:var(--muted)}
   .hero3d.expanded:has(.p3d-detail:not(:empty)) :is(.p3d-cv,.p3d-pins) {height:calc(100% - 232px)}
   .hero3d.expanded.p3d-compact .p3d-detail {max-height:128px;font-size:13px}
   .hero3d:not(.expanded) .p3d-stage::before {bottom:auto;top:calc(var(--mobile-stage) - 149px);height:36px}
-  .camera-tools {bottom:60px;top:auto;right:50%;transform:translateX(50%);flex-direction:row}
+  .transport {display:contents}
+  .hero3d .keep-on {position:absolute;z-index:4;bottom:60px;right:calc(50% + 45px);height:39px;width:92px;font-size:12px;gap:6px}
+  .camera-tools {bottom:60px;top:auto;right:calc(50% - 137px);transform:none;flex-direction:row}
   .hero3d .camera-tools button {width:43px;height:37px}
   .camera-tools button+button::before {inset:7px auto 7px 0;height:auto;width:1px}
+  .playback {position:absolute;z-index:4;left:var(--inset);cursor:auto}
   .display-tools,.playback {bottom:12px}
   .display-tools {gap:6px}
   .cut-select,.display-tools>button {height:38px;font-size:12px;padding:0 9px;gap:6px}
@@ -298,7 +317,8 @@ body .console-k,body.pais .console-k {color:var(--muted)}
   .toolbar .tabs button {padding:8px 10px}
   .lb-bar {flex-direction:column-reverse;gap:8px}
   .lb-cap {max-height:4.6em;overflow:auto}
-  .pp-viz .p3d-ctl {top:51px;left:10px;right:auto;flex-wrap:nowrap}
+  .pp-viz .p3d-ctl {top:51px;left:10px;right:10px;max-width:none;flex-wrap:nowrap;justify-content:flex-start}
+  .pp-viz .p3d-ctl .keep-on {position:absolute;right:0;top:-39px;height:32px}
   .pp-viz .p3d-ctl button {padding:6px 8px;min-width:0;white-space:nowrap}
   .pp-viz .p3d-ctl .p3d-zoom button {min-width:26px}
   .pp-viz .p3d-stage .p3d-cv,.pp-viz .p3d-pins {top:80px;height:calc(100% - 186px)}

@@ -264,6 +264,7 @@
 
   function icon(name) {
     const paths = {
+      power: 'M12 2v10m-5-7a9 9 0 1 0 10 0',
       zoom: 'M5 12h14M12 5v14', minus: 'M5 12h14',
       reset: 'M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.1 7',
       expand: 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
@@ -279,11 +280,14 @@
   function tool(action, name, label) {
     return '<button type="button" data-p3d="' + action + '" title="' + label + '" aria-label="' + label + '">' + icon(name) + '</button>';
   }
+  function keepButton(compact) {
+    return '<button class="keep-on' + (compact ? '' : ' p3d-btn') + '" type="button" data-p3d="keep" aria-pressed="false">' + icon('power') + 'Keep on</button>';
+  }
   function studioControls(modes) {
     return '<div class="camera-tools">' + tool('zin','zoom','Zoom in') + tool('zout','minus','Zoom out') +
       tool('reset','reset','Reset view') + tool('expand','expand','Expand viewer') + '</div>' +
-      '<div class="playback">' + tool('run','pause','Pause animation') +
-      '<button type="button" class="step-open" data-p3d="steps" aria-expanded="false"><span class="step-label"></span>' + icon('up') + '</button></div>' +
+      '<div class="transport">' + keepButton(true) + '<div class="playback">' + tool('run','pause','Pause animation') +
+      '<button type="button" class="step-open" data-p3d="steps" aria-expanded="false"><span class="step-label"></span>' + icon('up') + '</button></div></div>' +
       '<span class="orbit-hint">' + icon('orbit') + 'Drag to rotate</span>' +
       '<div class="display-tools"><button type="button" aria-pressed="false" data-p3d="labels" aria-label="Labels" title="Show or hide part labels">' + icon('pins') + 'Labels</button>' +
       '<label class="cut-select">' + icon('cut') + '<span data-p3d="cut"></span>' + icon('down') +
@@ -302,7 +306,7 @@
       '<div class="p3d-stage">' +
         '<canvas class="p3d-cv" role="img" aria-label="3D model of the ' + esc(S.title.toLowerCase()) + ', built from ' + esc(S.from || 'the patent’s description') + '"></canvas>' +
         '<div class="p3d-pins" aria-hidden="true">' + S.parts.map(function (p, i) { return '<button type="button" class="p3d-pin" data-part="' + i + '" tabindex="-1">' + esc(p.n) + '</button>'; }).join('') + '</div>' +
-        (compact ? studioControls(MODES) : '<div class="p3d-ctl">' +
+        (compact ? studioControls(MODES) : '<div class="p3d-ctl">' + keepButton(false) +
           '<button type="button" class="p3d-btn" data-p3d="cut" aria-pressed="true" title="Switch the cutaway view">' + esc(MODES[0].label) + '</button>' +
           '<button type="button" class="p3d-btn" data-p3d="run" aria-pressed="true">Running</button>' +
           '<button type="button" class="p3d-btn" data-p3d="reset">Reset view</button>' +
@@ -329,6 +333,7 @@
     var dots = Array.prototype.slice.call(host.querySelectorAll('.p3d-dots button'));
     var cap = host.querySelector('.p3d-cap'), detail = host.querySelector('.p3d-detail'), load = host.querySelector('.p3d-load');
     var cutBtn = host.querySelector('[data-p3d="cut"]'), runBtn = host.querySelector('[data-p3d="run"]');
+    var keepBtn = host.querySelector('[data-p3d="keep"]');
     var selectCut = host.querySelector('.cut-select select');
     var stepOpen = host.querySelector('.step-open'), stepLabel = host.querySelector('.step-label');
     var pinBox = host.querySelector('.p3d-pins'), stepBox = host.querySelector('.p3d-steps');
@@ -361,6 +366,20 @@
       runBtn.setAttribute('aria-pressed',String(st.run));
       if (compact) runBtn.innerHTML = icon(st.run ? 'pause':'play');
       else runBtn.textContent = st.run ? 'Pause' : 'Play';
+    }
+    function keepState() {
+      keepBtn.setAttribute('aria-pressed',String(st.keep));
+      keepBtn.title = st.keep ? 'Return to the automatic sequence' : 'Run continuously at the fully active stage';
+    }
+    function setKeep(on) {
+      if (st.keep === on) return;
+      st.keep = on;
+      if (on) st.run = true;
+      st.step = -1;
+      keepState();
+      playState();
+      if (opts && opts.onKeep) opts.onKeep(on);
+      poke();
     }
     function expand(on) {
       var b = host.querySelector('[data-p3d="expand"]');
@@ -417,6 +436,13 @@
         cutBtn.textContent = MODES[side].label;
       }
     }
+    // The sequence clock drives the walkthrough and idle camera. The animation
+    // clock keeps driving the moving parts even when the walkthrough is held.
+    st.sequence = st.time;
+    st.keep = !!(opts && opts.keep);
+    // All ten scenes reach their operating state just before the final fade.
+    var operating = S.levels(total - 1, total);
+    keepState();
     if (compact) selectCut.value = st.mode;
     playState();
     pins.forEach(function (el,i) { el.title = S.parts[i].name; });
@@ -472,7 +498,7 @@
     function camera() {
       var aspect = st.W / Math.max(1, st.H), narrow = aspect < 1.05;
       // until someone turns it, the model sways gently around a view that suits the stage's shape
-      var yaw = st.manual ? st.yaw : (narrow && S.cam.yawNarrow || S.cam.yaw) + (reduce ? 0 : S.cam.sway * Math.sin(st.time * 0.22));
+      var yaw = st.manual ? st.yaw : (narrow && S.cam.yawNarrow || S.cam.yaw) + (reduce ? 0 : S.cam.sway * Math.sin(st.sequence * 0.22));
       var pitch = st.pitch;
       if (MODES[st.mode].side) { yaw = 0; pitch = 0; }
       st.curYaw = yaw;
@@ -485,9 +511,10 @@
       var up = [ri[1] * fw[2] - ri[2] * fw[1], ri[2] * fw[0] - ri[0] * fw[2], ri[0] * fw[1] - ri[1] * fw[0]];
       return (st.cam = { ro: ro, fw: fw, ri: ri, up: up, D: D, D0: D0 });
     }
-    function levels() { return S.levels(st.time % total, total); }
+    function levels() { return st.keep ? operating : S.levels(st.sequence % total, total); }
     function stepAt() {
-      var tt = st.time % total, acc = 0;
+      if (st.keep) return { i: S.steps.length - 1, k: 1 };
+      var tt = st.sequence % total, acc = 0;
       for (var i = 0; i < S.steps.length; i++) { if (tt < acc + S.steps[i].d) return { i: i, k: (tt - acc) / S.steps[i].d }; acc += S.steps[i].d; }
       return { i: S.steps.length - 1, k: 1 };
     }
@@ -530,6 +557,7 @@
         el.classList.toggle('off',hidden);
         if (compact) el.tabIndex = hidden ? -1 : 0;
       });
+      if (st.keep && st.step === S.steps.length - 1) return;
       var s = stepAt();
       if (s.i !== st.step) {
         st.step = s.i;
@@ -577,7 +605,10 @@
       st.raf = 0;
       if (!st.running) return;
       var dt = Math.min(0.06, (now - (st.last || now)) / 1000); st.last = now;
-      if (st.run && !st.frozen) st.time += dt;
+      if (st.run && !st.frozen) {
+        st.time += dt;
+        if (!st.keep) st.sequence += dt;
+      }
       // keep it smooth: now and then time one frame for real (a 1-pixel read-back waits for the
       // graphics chip) and trade resolution for speed. Frame pacing alone can't tell a slow chip
       // from a browser that is throttling a background tab.
@@ -668,7 +699,8 @@
       else if (stepB) {
         var acc = 0, idx = +stepB.getAttribute('data-step');
         for (var i = 0; i < idx; i++) acc += S.steps[i].d;
-        st.time = acc + (st.run ? .05 : S.steps[idx].d*.6); st.step = -2;
+        setKeep(false);
+        st.sequence = acc + (st.run ? .05 : S.steps[idx].d*.6); st.step = -2;
         runBtn.setAttribute('aria-pressed', st.run ? 'true' : 'false');
         if (reduce) cap.textContent = S.steps[idx].text;
         poke();
@@ -682,6 +714,7 @@
         else if (act === 'labels') labelParts(pinBox.hidden);
         else if (act === 'expand') expand(!host.classList.contains('expanded'));
         else if (act === 'unpin') { select(st.sel); poke(); }
+        else if (act === 'keep') setKeep(!st.keep);
         else if (act === 'run') { st.run = !st.run; playState(); poke(); }
         else if (act === 'reset') { st.yaw = S.cam.yaw; st.pitch = S.cam.pitch; st.manual = false; home(); if (st.sel >= 0) select(st.sel); setCut(0); }
         else if (act === 'zin') zoomBy(1.4);
