@@ -300,13 +300,16 @@
     if (!S || !host) return null;
     var compact = !!(opts && opts.compact);
     host.classList.toggle('p3d-compact', compact);
+    var guide, guideChange = false;
+    var named = compact && window.ComponentGuide && window.ComponentData[key];
+    var parts = named ? window.ComponentGuide.parts(key,S.parts) : S.parts;
     var MODES = S.cutModes || CUT_MODES;
     var defaultMode = S.defaultMode || 0, initial = MODES[defaultMode];
     var total = S.steps.reduce(function (a, s) { return a + s.d; }, 0);
     host.innerHTML =
       '<div class="p3d-stage">' +
         '<canvas class="p3d-cv" role="img" aria-label="3D model of the ' + esc(S.title.toLowerCase()) + ', built from ' + esc(S.from || 'the patent’s description') + '"></canvas>' +
-        '<div class="p3d-pins" aria-hidden="true">' + S.parts.map(function (p, i) { return '<button type="button" class="p3d-pin" data-part="' + i + '" tabindex="-1">' + esc(p.n) + '</button>'; }).join('') + '</div>' +
+        '<div class="p3d-pins" aria-hidden="true">' + parts.map(function (p, i) { return '<button type="button" class="p3d-pin" data-part="' + i + '" tabindex="-1">' + esc(p.n) + '</button>'; }).join('') + '</div>' +
         (compact ? studioControls(MODES) : '<div class="p3d-ctl">' + keepButton(false) +
           '<button type="button" class="p3d-btn" data-p3d="cut" aria-pressed="true" title="Switch the cutaway view">' + esc(initial.label) + '</button>' +
           '<button type="button" class="p3d-btn" data-p3d="run" aria-pressed="true">Running</button>' +
@@ -344,13 +347,15 @@
       pinBox.hidden = true;
       stepBox.hidden = true;
     }
-    function labelParts(show) {
+    function labelParts(show, user) {
+      if (guide) guide.show(show);
+      if (user && opts && opts.onLabels) opts.onLabels(show);
       pinBox.hidden = !show;
       pinBox.setAttribute('aria-hidden',String(!show));
       if (compact) host.querySelector('[data-p3d="labels"]').setAttribute('aria-pressed',String(show));
       pins.forEach(function(el,i) {
-        el.title = S.parts[i].name;
-        el.setAttribute('aria-label',S.parts[i].name);
+        el.title = parts[i].name;
+        el.setAttribute('aria-label',parts[i].n + ' · ' + parts[i].name);
         el.tabIndex = show ? 0 : -1;
       });
       if (!show && st.sel >= 0) { select(st.sel); home(); }
@@ -451,7 +456,27 @@
     keepState();
     if (compact) selectCut.value = st.mode;
     playState();
-    pins.forEach(function (el,i) { el.title = S.parts[i].name; });
+    pins.forEach(function (el,i) { el.title = parts[i].name; });
+    if (named) {
+      guide = window.ComponentGuide.mount(host,key,parts,pins,S.parts.length,function(section, group) {
+        if (st.sel >= 0) select(st.sel);
+        if (compact) steps(false);
+        const mode = MODES[st.mode];
+        const full = group.some(p => p.cut === 'full');
+        const open = group.some(p => p.cut);
+        guideChange = true;
+        if (section && section !== mode.section) setCut(MODES.findIndex(m => m.section === section));
+        else if (!section && (mode.center || (full && mode.qt) || (open && !mode.cut))) {
+          const idx = MODES.findIndex(m => m.cut && !m.side && (!full || !m.qt));
+          setCut(idx < 0 ? defaultMode : idx);
+        }
+        guideChange = false;
+        home();
+        poke();
+      });
+      guide.section(MODES[st.mode].section);
+      labelParts(opts.labels == null ? !!MODES[st.mode].center : opts.labels);
+    }
     function init() {
       if (gl || failed) return !failed;
       try {
@@ -512,6 +537,13 @@
       var pad = compact && st.W > 680 && aspect < 2.6 && !host.classList.contains('expanded') ? 1.26 : 1.14;
       var bounds = MODES[st.mode].fit || S.fit;
       var D0 = FL * Math.max(1.14 * bounds.hh / 0.5, pad * (narrow && bounds.hwNarrow || bounds.hw) / (0.5 * aspect)), D = D0 / st.zoomCur, T = st.tgtCur;
+      if (guide && !pinBox.hidden) {
+        var space = guide.fit(st.W,st.H);
+        if (st.sel < 0) {
+          D0 = FL * 2.09 * st.H * Math.max(bounds.hh/space[1],bounds.hw/space[0]);
+          D = D0 / st.zoomCur;
+        }
+      }
       var dir = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
       var ro = [T[0] + D * dir[0], T[1] + D * dir[1], T[2] + D * dir[2]], fw = [-dir[0], -dir[1], -dir[2]];
       var ri = [-fw[2], 0, fw[0]], rl = Math.hypot(ri[0], ri[2]) || 1; ri = [ri[0] / rl, 0, ri[2] / rl];   // cross(fw, +Y)
@@ -534,14 +566,22 @@
       return part.track ? part.track(st.phase, st.time, lv, st.cutCur > .6 && st.qtCur < .4) : part.at;
     }
     function hud(C, lv) {
-      // Keep neighbouring labels legible while orbiting close-set parts.
-      var placed = [];
-      if (!pinBox.hidden) pins.forEach(function (el, i) {   // pins follow their parts
-        var p = S.parts[i], at = position(p, lv), v = [at[0] - C.ro[0], at[1] - C.ro[1], at[2] - C.ro[2]];
+      function project(i) {
+        var p = parts[i];
+        if (pinHidden(p)) return null;
+        var at = position(p, lv), v = [at[0] - C.ro[0], at[1] - C.ro[1], at[2] - C.ro[2]];
         var x = v[0] * C.ri[0] + v[1] * C.ri[1] + v[2] * C.ri[2], y = v[0] * C.up[0] + v[1] * C.up[1] + v[2] * C.up[2], z = v[0] * C.fw[0] + v[1] * C.fw[1] + v[2] * C.fw[2];
         if (MODES[st.mode].side) z = C.D;
         var left = st.W/2+x/z*FL*st.H, top = st.H/2-y/z*FL*st.H;
-        var hidden = z < .1 || pinHidden(p) || Math.abs(x/z*FL) > st.W/(st.H*2) || Math.abs(y/z*FL) > .5;
+        if (z < .1 || left<0 || top<0 || left>st.W || top>st.H) return null;
+        return {x:left,y:top};
+      }
+      if (guide && !pinBox.hidden) guide.frame(st.W,st.H,project);
+      // The embedded patent cards retain the compact numbered markers and key.
+      var placed = [];
+      if (!guide && !pinBox.hidden) pins.forEach(function (el, i) {
+        var p = parts[i], pt = project(i), hidden = !pt;
+        var left = pt && pt.x, top = pt && pt.y;
         if (!hidden) {
           var radius = String(p.n).length >= 3 ? 17 : 13;
           // Keep the leader vertical where possible. Try neighbouring columns
@@ -680,19 +720,25 @@
     }
     function home() { st.zoom = 1; st.tgt = (MODES[st.mode].center || [0, 0, 0]).slice(); }
 
-    function setCut(i) {
+    function setCut(i, orbiting) {
       var m = MODES[i];
       if (selectCut) selectCut.value = i;
       var previous = MODES[st.mode];
-      if (m.center || previous.center) {
+      if (!orbiting && (m.center || previous.center)) {
         if (st.sel >= 0) select(st.sel);
         st.tgt = (m.center || [0, 0, 0]).slice();
         st.tgtCur = st.tgt.slice();
         st.zoom = st.zoomCur = 1;
       }
       st.mode = i; st.cut = m.cut; st.qt = m.qt;
-      if (m.section !== previous.section && opts && opts.onSection) opts.onSection(m.section);
-      if (st.sel >= 0 && S.parts[st.sel].cut && (!m.cut || (S.parts[st.sel].cut === 'full' && m.qt))) select(st.sel);
+      if (m.section !== previous.section) {
+        if (opts && opts.onSection) opts.onSection(m.section);
+        if (guide && !guideChange && !orbiting) {
+          guide.section(m.section);
+          if (m.center) labelParts(true);
+        }
+      }
+      if (st.sel >= 0 && parts[st.sel].cut && (!m.cut || (parts[st.sel].cut === 'full' && m.qt))) select(st.sel);
       cutBtn.setAttribute('aria-pressed', m.cut ? 'true' : 'false'); cutBtn.textContent = m.label;
       poke();
     }
@@ -700,7 +746,9 @@
       st.sel = st.sel === i ? -1 : i;
       pins.forEach(function (el, k) { el.classList.toggle('on', k === st.sel); });
       rows.forEach(function (el, k) { el.classList.toggle('on', k === st.sel); });
-      var p = S.parts[st.sel];
+      if (guide) guide.select(st.sel);
+      var p = parts[st.sel];
+      if (opts && opts.onPart) opts.onPart(p && p.n);
       detail.innerHTML = p ? '<b>' + esc(p.n) + ' · ' + esc(p.name) + '</b>' + esc(p.text) : '';
       if (p && p.cut) {   // open the model far enough to show the part
         var need = function (m) { return m.cut && (p.cut !== 'full' || !m.qt); };
@@ -708,6 +756,13 @@
       }
       if (p) {
         focus(p);
+        if (p.parent) {
+          detail.insertAdjacentHTML('beforeend',
+            '<span class="part-origin" data-basis="' + p.basis + '">' +
+            esc(window.ComponentGuide.evidence[p.basis]) + '</span><span class="part-location">' + esc(p.source) + '</span>' +
+            '<button type="button" class="part-reference" aria-haspopup="dialog" data-engineering="' +
+            esc(key) + '" data-refnum="' + esc(p.n) + '">Engineering details <span aria-hidden="true">↗</span></button>');
+        }
         var record = window.EngineeringNotes?.[key]?.parts[p.n];
         if (record) {
           var ideas = window.MaterialIdeas?.parts[key]?.[p.n] || [];
@@ -718,6 +773,12 @@
             '<button type="button" class="part-reference" aria-haspopup="dialog" data-engineering="' +
             esc(key) + '" data-refnum="' + esc(p.n) + '">' + (ideas.length ? 'Compare materials' : 'Materials &amp; evidence') +
             ' <span aria-hidden="true">↗</span></button>');
+        }
+        if (compact && guide) {
+          const related = parts.map((item,idx) => item.parent === (p.parent || p.n) && p.n !== item.n ?
+            '<button type="button" data-related="' + idx + '">' + esc(item.short) + '</button>' : '').join('');
+          if (related) detail.insertAdjacentHTML('beforeend','<span class="part-related">' + related + '</span>');
+          detail.scrollTop = 0;
         }
         if (compact) {
           detail.insertAdjacentHTML('afterbegin',tool('unpin','x','Close part detail'));
@@ -730,6 +791,10 @@
       if (!t) return;
       var part = t.closest('[data-part]'), stepB = t.closest('[data-step]'), b = t.closest('[data-p3d]');
       if (part) { select(+part.getAttribute('data-part')); poke(); }
+      else if (t.closest('[data-related]')) {
+        inspectPart(parts[+t.closest('[data-related]').dataset.related].n);
+        detail.querySelector('[data-p3d="unpin"]').focus({preventScroll:true});
+      }
       else if (stepB) {
         var acc = 0, idx = +stepB.getAttribute('data-step');
         for (var i = 0; i < idx; i++) acc += S.steps[i].d;
@@ -745,7 +810,7 @@
           if (st.sel >= 0) { select(st.sel); poke(); }
           steps(stepBox.hidden);
         }
-        else if (act === 'labels') labelParts(pinBox.hidden);
+        else if (act === 'labels') labelParts(pinBox.hidden,true);
         else if (act === 'expand') expand(!host.classList.contains('expanded'));
         else if (act === 'unpin') { select(st.sel); poke(); }
         else if (act === 'keep') setKeep(!st.keep);
@@ -761,7 +826,7 @@
     function local(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; }
     function two() { var k = Object.keys(ptr); return k.length === 2 ? [ptr[k[0]], ptr[k[1]]] : null; }
     stage.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('button, label, .p3d-steps, .p3d-detail')) return;
+      if (e.target.closest('button, label, .p3d-steps, .p3d-detail, .component-nav')) return;
       if (compact) steps(false);
       if (host.classList.contains('expanded')) host.querySelector('[data-p3d=expand]').focus({preventScroll:true});
       ptr[e.pointerId] = local(e);
@@ -790,7 +855,7 @@
         if (half < 0) return;
         // Keep the inspection framing on the first drag out of a close-up.
         var view = st.cam, center = st.tgtCur.slice(), detailMode = MODES[st.mode].center;
-        setCut(half);
+        setCut(half,true);
         if (detailMode && view) {
           st.tgt = center;
           st.tgtCur = center.slice();
@@ -812,7 +877,7 @@
       zoomBy(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.012)), p[0], p[1]);
     }, { passive: false });
     stage.addEventListener('dblclick', function (e) {
-      if (e.target.closest('button, label, .p3d-steps, .p3d-detail')) return;
+      if (e.target.closest('button, label, .p3d-steps, .p3d-detail, .component-nav')) return;
       if (compact) steps(false);
       var p = local(e);
       zoomBy(e.shiftKey ? 1 / 1.8 : 1.8, p[0], p[1]);
@@ -827,12 +892,15 @@
     cv.addEventListener('webglcontextrestored', function () { st.drawn = false; start(); });
 
     function inspectPart(number) {
-      var i = S.parts.findIndex(function (p) { return p.n === number; });
+      var i = parts.findIndex(function (p) { return p.n === number; });
       if (i < 0) return;
-      if (MODES[st.mode].center) setCut(defaultMode);
+      const section = guide && guide.sectionFor(number, MODES[st.mode].section);
+      if (section && section !== MODES[st.mode].section) {
+        setCut(MODES.findIndex(m => m.section === section));
+      } else if (MODES[st.mode].center && !section) setCut(defaultMode);
       if (pinBox.hidden) labelParts(true);
       if (st.sel !== i) select(i);
-      else focus(S.parts[i]);
+      else focus(parts[i]);
       poke();
     }
     return { start: start, stop: stop, inspectPart: inspectPart, resize: function () { poke(); }, failed: function () { return failed; }, destroy: destroy };

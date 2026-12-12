@@ -71,6 +71,9 @@
     strip.scrollTo({left: b.offsetLeft - (strip.clientWidth - b.offsetWidth)/2, behavior: canMove ? 'smooth' : 'instant'});
   }
 
+  let selectedPart;
+  const initialLabels = new URLSearchParams(location.search).get('labels');
+  let labels = initialLabels === 'on' ? true : initialLabels === 'off' ? false : undefined;
   let keep = new URLSearchParams(location.search).get('keep') === 'on';
   const initialSection = new URLSearchParams(location.search).get('section');
   let section = !pais && hero.dataset.exhibit === 'pump' && ['side','inlet'].includes(initialSection) ? initialSection : null;
@@ -85,6 +88,7 @@
     const key = mode === '3d' ? keyOf(hero.dataset.exhibit) : null;
     if (key !== shown) {
       if (instance) instance.destroy();
+      selectedPart = null;
       instance = null;
       stage.replaceChildren();
       shown = key;
@@ -93,9 +97,11 @@
         host.className = 'p3d hero3d';
         stage.appendChild(host);
         if (webgl) instance = P3.create(host,key,{
-          compact:true, section, keep,
+          compact:true, section, keep, labels,
+          onPart(number) { selectedPart = number; updateLink(); },
+          onLabels(active) { labels = active; updateLink(); },
           onKeep(active) { keep = active; updateLink(); },
-          onSection(view) { section = view; describeView(); updateLink(); }
+          onSection(view) { section = view; if (view === 'inlet') labels = true; describeView(); updateLink(); }
         });
         if (!instance) {
           host.className = 'still-model';
@@ -120,6 +126,9 @@
       const url = new URL(location.href);
       url.searchParams.set('exhibit', hero.dataset.exhibit);
       url.searchParams.set('viz',mode);
+      if (labels != null) url.searchParams.set('labels',labels ? 'on' : 'off');
+      if (selectedPart) url.searchParams.set('part',selectedPart);
+      else url.searchParams.delete('part');
       if (keep) url.searchParams.set('keep','on');
       else url.searchParams.delete('keep');
       if (section) url.searchParams.set('section',section);
@@ -202,5 +211,8 @@
   let pref;
   try { pref = localStorage.getItem('hero-viz'); } catch (_) {}
   describe();
-  set(new URLSearchParams(location.search).get('viz') || pref || '3d');
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('part');
+  set(params.get('viz') || (requested ? '3d' : pref) || '3d');
+  if (instance && requested) instance.inspectPart(requested);
 })();

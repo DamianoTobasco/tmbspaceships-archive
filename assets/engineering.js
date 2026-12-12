@@ -78,19 +78,37 @@
           esc(source.label) + open + '</a></div>';
       }).join('') + '</div></div>';
   }
+  // Lettered IDs belong to the model. Keep their status separate from the
+  // material evidence and the original filing's numbers.
+  function features(parts) {
+    if (!parts.length) return '';
+    return '<section class="ref-features"><h4>Component details</h4>' +
+      '<p>Lettered labels identify details in this model.</p>' +
+      parts.map(part => {
+        const id = esc(part.n);
+        const origin = window.ComponentGuide.evidence[part.basis];
+        return '<div data-feature="' + id + '"><div><span>' + id + '</span><strong>' + esc(part.name) + '</strong>' +
+          (info.canLocate ? '<button data-locate="' + id + '" aria-label="Show ' + esc(part.name) + ' in 3D">' +
+          target + 'Show in 3D</button>' : '') +
+          '</div><p>' + esc(part.text) + '</p><small data-basis="' + part.basis + '">' + origin +
+          '</small> <small>· ' + esc(part.source) + '</small></div>';
+      }).join('') + '</section>';
+  }
   function partRow(p, i, selected) {
     const r = p.record;
     const id = esc(p.n);
     const qualifier = r.basis === 'unknown' ? '' : '<em>' + basis[r.basis] + '</em>';
+    const more = p.extras.length ? '<span class="ref-subnames">' +
+      p.extras.map(part => esc(part.short)).join(' · ') + '</span>' : '';
     const preview = p.ideas.length ? '<span class="ref-preview"><em>Suggested</em> ' +
       p.ideas.map(idea => esc(idea.name)).join(' / ') + '</span>' : '';
     return '<details class="ref-row" data-kind="' + r.basis + '" data-number="' + id + '"' + (i === selected ? ' open data-initial' : '') + '>' +
       '<summary><span class="ref-id">' + id + '</span><span class="ref-item"><strong>' + esc(p.name) + '</strong>' +
-      preview + '<span class="ref-material">' + qualifier + esc(r.material === 'Not specified' ? 'Material unspecified in source' : r.material) + '</span></span>' + expand + '</summary>' +
+      preview + '<span class="ref-material">' + qualifier + esc(r.material === 'Not specified' ? 'Material unspecified in source' : r.material) + '</span>' + more + '</span>' + expand + '</summary>' +
       '<div class="ref-description"><p>' + esc(r.role) + '</p><p><b>Limits</b> ' + esc(r.limit) + '</p>' +
       comparisons(p.ideas) +
       '<div class="ref-actions">' + citation(r) + (info.canLocate ? '<button class="ref-locate" data-locate="' + id + '">' + target + 'Show in 3D</button>' : '') +
-      '</div></div></details>';
+      '</div>' + features(p.extras) + '</div></details>';
   }
   function register(selected) {
     const options = Object.entries(basis).map(([k,v]) => {
@@ -120,7 +138,7 @@
   function downloadURL() {
     const choices = ['A','B'];
     const cols = ['Concept','Source','Ref','Entry','Material or medium','Evidence','Proposed role','Unresolved details','Source location','Source link','Reference link','Scope',
-      ...choices.flatMap(k => ['Suggestion ' + k, 'Rationale ' + k, 'Limitation ' + k, 'Property source ' + k])];
+      ...choices.flatMap(k => ['Suggestion ' + k, 'Rationale ' + k, 'Limitation ' + k, 'Property source ' + k]), 'Component details'];
     const doc = info.filing ? 'pais/pdf/' + info.filing.gp + '.pdf' : info.post ? sourceImage(info) : '?exhibit=reactor&viz=bp';
     const href = new URL(doc, location.href).href;
     const data = rows.map(p => {
@@ -131,7 +149,8 @@
         ...choices.flatMap((_,i) => {
           const idea = p.ideas[i];
           return idea ? [idea.name,idea.reason,idea.limit,materials.sources[idea.source].url] : ['','','',''];
-        })];
+        }),
+        p.extras.map(part => [part.n,part.name,window.ComponentGuide.evidence[part.basis],part.source,part.text].join(' · ')).join(' | ')];
     });
     const csv = [cols,...data].map(row => row.map(c => '"' + c.replace(/"/g,'""') + '"').join(',')).join('\r\n');
     return 'data:text/csv;charset=utf-8,%EF%BB%BF' + encodeURIComponent(csv);
@@ -143,11 +162,13 @@
     rows = window.Pais3D.scenes[info.key].parts.map(p => {
       const record = note.parts[p.n];
       const ideas = materials?.parts[info.key]?.[p.n] || [];
-      return {n:p.n, name:p.name, record, ideas,
-        search:normalize([p.n,p.name,record.material,record.role,record.limit,record.source,
+      const extras = window.ComponentData?.[info.key]?.extras.filter(part => part.parent === p.n) || [];
+      return {n:p.n, name:p.name, record, ideas, extras,
+        search:normalize([p.n,p.name,record.material,record.role,record.limit,record.source,window.ComponentData?.[info.key]?.short[p.n],
+          ...extras.flatMap(part => [part.n,part.name,part.short,part.source,part.text]),
           ...ideas.flatMap(idea => [idea.name,idea.reason,idea.limit])].join(' '))};
     });
-    const explicit = rows.findIndex(p => p.n === number);
+    const explicit = rows.findIndex(p => p.n === number || p.extras.some(part => part.n === number));
     const first = rows.findIndex(p => p.record.basis !== 'effect');
     const selected = explicit < 0 ? Math.max(0, first) : explicit;
     const type = info.filing ? (info.filing.gp.endsWith('A1') ? 'Application · ' : 'Patent · ') : '';
@@ -162,7 +183,12 @@
     filter();
     dialog.showModal();
     updateLink(explicit < 0 ? null : number);
-    if (explicit >= 0) rows[explicit].el.scrollIntoView({block:'start'});
+    if (explicit >= 0) {
+      const row = rows[explicit].el;
+      const feature = Array.from(row.querySelectorAll('[data-feature]')).find(el => el.dataset.feature === number);
+      if (feature) feature.classList.add('ref-feature-active');
+      (feature || row).scrollIntoView({block:feature ? 'center' : 'start'});
+    }
   }
   dialog.addEventListener('input', filter);
   dialog.addEventListener('keydown', e => e.stopPropagation());
