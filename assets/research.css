@@ -1,0 +1,63 @@
+/* Engineering overview. Each finding stays with its source at narrow widths. */
+.ref-research {
+  --research-line: var(--border,#a8c6ed26);
+  color:var(--ink,#c6d0dc);
+  border:1px solid #90cbff3b;
+  background:linear-gradient(135deg,#112033,#0c1726 65%);
+  border-radius:10px;
+  margin:15px 0;
+  overflow-wrap:anywhere;
+  font:400 14px/1.5 var(--sans,sans-serif);
+}
+.ref-research summary {
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:6px 8px;
+  align-items:center;
+  padding:13px 14px;
+  color:#f2f7ff;
+  cursor:pointer;
+  list-style:none;
+  border-radius:9px;
+}
+.ref-research summary::-webkit-details-marker {display:none}
+.ref-research summary:hover {background:#a0d9ff08}
+.ref-research summary:hover strong {color:var(--ice,#87dfff)}
+.ref-research summary strong {font-size:16px;font-weight:600;line-height:1.32;letter-spacing:-.02em}
+.ref-research svg {
+  width:17px;height:17px;display:block;flex:none;fill:none;
+  stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+}
+.ref-research[open] summary>svg {transform:rotate(180deg)}
+.research-count {font:500 11px/1.2 var(--mono,monospace);color:var(--ice,#87dfff);white-space:nowrap}
+.research-question {grid-column:1/-1;color:#bed0e2;font-size:13.5px;line-height:1.42}
+.research-body {margin:0 14px}
+.research-body>div {padding:13px 0;border-top:1px solid var(--research-line)}
+.research-body h4 {
+  color:#d9e4f2;
+  font:500 11px/1.4 var(--mono,monospace);
+  letter-spacing:.06em;text-transform:uppercase;
+  margin:0 0 6px;
+}
+.research-established h4 {color:#89e1bc}
+.research-experimental h4 {color:var(--ice,#87dfff)}
+.research-conjecture h4 {color:#ffc28d}
+.research-body p {margin:0}
+.research-finding+.research-finding {margin-top:9px}
+.ref-research .research-finding a {
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:5px;
+  color:var(--ice,#87dfff);
+  font:500 13px/1.45 var(--sans,sans-serif);
+  text-decoration:none;
+}
+#engineering .research-finding a:hover {color:#fff;text-decoration:underline;text-underline-offset:3px}
+#engineering .research-finding svg {width:14px;height:14px}
+@media (max-width:365px),(min-width:821px) and (max-width:930px) {
+  .ref-research summary {grid-template-columns:1fr auto}
+  .research-count {display:none}
+}
+@media (max-width:820px) {
+  .ref-research {margin:13px 0}
+  .ref-research .research-finding a {min-height:30px}
+}

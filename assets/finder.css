@@ -1,0 +1,146 @@
+/* Entry links beside the model and the two existing text searches. */
+.model-links [data-finder] {color:var(--ice)}
+.model-links [data-finder] svg {stroke:currentColor;width:15px;height:15px}
+.model-links [data-finder]:hover {color:white}
+.hints .find-shortcut {display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-weight:500;color:var(--ice);border-color:#92dff64a;background:#71d7ff08}
+.find-shortcut svg,#finder svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body:has(#finder[open]) {overflow:hidden}
+#finder {
+  --column:292px;--space:24px;--stroke:#a6c5e626;
+  width:min(1100px,95vw);height:min(816px,92dvh);max-width:none;max-height:none;
+  overflow:hidden;background:#0d1119;border:1px solid #aacbf836;border-radius:16px;
+  color:#f3f7fd;font:400 14px/1.45 var(--sans);box-shadow:0 36px 120px #000b
+}
+#finder[open] {display:flex;flex-direction:column;animation:rise .16s ease-out}
+#finder::backdrop {background:#02050cd6;backdrop-filter:blur(9px)}
+#finder :is(h2,h3,p,ul) {margin:0}
+#finder :is(button,a) {background:none;border:0;color:inherit;text-align:left;padding:0;text-decoration:none}
+#finder button:hover {color:white}
+#finder header {
+  display:grid;flex:none;grid-template-columns:calc(var(--column) - var(--space)) 1fr auto;
+  gap:var(--space);align-items:center;padding:20px var(--space);border-bottom:1px solid var(--stroke);
+  background:linear-gradient(105deg,#142032,#101926 48%,#0b111b)
+}
+#finder header small,#finder .find-collection span {
+  display:block;font:500 10.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--ion)
+}
+#finder h2 {font:600 30px/1.16 var(--sans);letter-spacing:-.04em;margin-top:4px}
+#finder header label {position:relative;display:flex;align-items:center;min-width:0}
+#finder label svg {width:21px;height:21px;color:var(--ice);position:absolute;left:14px;pointer-events:none}
+#finder input,#finder select {
+  min-width:0;background:#080f19;border:1px solid #a8d2ff40;border-radius:8px;color:#e0ebf7;
+  height:38px;padding:0 11px;font:400 14px/1.2 var(--sans)
+}
+#finder input {height:46px;padding-left:47px;width:100%;font-size:16px}
+#finder input::placeholder {color:#a6b7cc}
+#finder input:focus {outline:none;border-color:#87dcf9a8;box-shadow:0 0 0 3px #54cbff10}
+#finder input::-webkit-search-cancel-button {cursor:pointer}
+#finder select {cursor:pointer}
+#finder .find-close {width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:9px;color:#d5e0ed;background:#bce0ff08}
+#finder .find-close svg {width:21px;height:21px}
+#finder .find-close:hover {background:#91e5ff18;color:white}
+.find-body {flex:1;min-height:0;display:grid;grid-template-columns:var(--column) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#finder :is(aside,ul) {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#486076 transparent}
+#finder aside {padding:14px;background:#0c131e;border-right:1px solid var(--stroke)}
+#finder aside button {
+  width:100%;display:flex;align-items:center;gap:12px;min-height:46px;
+  margin:2px 0;padding:5px 10px;border:1px solid transparent;border-radius:8px;
+  font:500 14px/1.3 var(--sans);color:#c8d5e4
+}
+#finder aside button:hover {background:#94cbff0b;color:white}
+#finder aside button[aria-pressed=true] {background:#142c41;border-color:#79cfff59;color:#edfbff}
+#finder aside img {object-fit:contain;flex:none}
+#finder aside small {margin-left:auto;font:500 12px/1 var(--mono);color:#a8b9cf}
+#finder aside button[aria-pressed=true] small {color:var(--ice)}
+#finder .find-collection {margin-top:12px;min-height:35px}
+#finder .find-collection span {color:#a2c4df}
+#finder [data-model=""] {min-height:38px}
+#finder section {display:flex;flex-direction:column;min-width:0}
+.find-filters {display:flex;align-items:center;gap:15px;padding:12px var(--space);border-bottom:1px solid var(--stroke);background:#111925}
+.find-filters [role=status] {order:-1;color:#c5d3e5;font-size:14px;white-space:nowrap}
+.find-model {display:none}
+.find-scope {margin-left:auto;order:1}
+#finder .find-reset {font-size:13px;color:var(--ice);font-weight:500;white-space:nowrap}
+#finder .find-reset:hover {text-decoration:underline;text-underline-offset:3px}
+#finder ul {list-style:none;flex:1;padding:0}
+#finder li {
+  padding:17px var(--space);border-bottom:1px solid var(--stroke);display:flex;
+  gap:14px;align-items:center;justify-content:space-between;overflow-wrap:anywhere
+}
+#finder li:is(:hover,:focus-within) {background:linear-gradient(102deg,#142438,#101c2c);box-shadow:inset 3px 0 #83daff}
+#finder li small {display:flex;align-items:center;gap:9px;color:#a9bbcf;font:400 12px/1.35 var(--sans)}
+#finder li b {display:inline-block;background:#142538;border:1px solid #8edbfa3b;padding:4px 6px;min-width:31px;text-align:center;border-radius:5px;color:#a3e7ff;font:500 11.5px/1.1 var(--mono)}
+#finder li h3 {margin:5px 0;font:500 17px/1.3 var(--sans);letter-spacing:-.015em}
+#finder li p,.find-note {font:400 13.5px/1.45 var(--sans);color:#bdcadb}
+#finder li p {margin-top:6px}
+#finder mark {background:#ffc09126;color:#ffd0ad;border-radius:2px}
+.find-note span {font-weight:500;color:var(--bor)}
+.find-note [data-basis=unknown] {color:var(--ice)}
+.find-note :is([data-basis=model],[data-basis=option]) {color:#ffbf92}
+.find-note [data-basis=effect] {color:#d8b6ff}
+.find-actions {display:flex;align-items:center;flex:none;gap:18px}
+#finder .find-actions a {display:inline-flex;align-items:center;gap:6px;height:38px;white-space:nowrap;font:500 13px/1 var(--sans);color:var(--ice)}
+#finder .find-actions a:first-child {padding:0 11px;background:#10314896;border:1px solid #65cdfd61;border-radius:8px}
+#finder .find-actions a:hover {color:white}
+#finder .find-actions a:first-child:hover {background:#19415c;border-color:var(--ice)}
+#finder .find-actions a:last-child svg {width:15px}
+#finder .find-empty {display:block;border-bottom:0;padding-block:50px;text-align:center;background:none;box-shadow:none}
+#finder .find-empty .find-reset {padding:10px}
+@media(max-width:1030px) {
+  #finder {--column:250px;--space:17px}
+  #finder aside {padding:9px}
+  #finder aside button {gap:9px;padding-inline:8px}
+  #finder aside img {width:42px}
+  .find-actions {flex-direction:column;gap:0}
+}
+@media(max-width:820px) {
+  #finder {width:100%;height:100dvh;border:0;border-radius:0}
+  #finder header {grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
+  #finder h2 {font-size:24px}
+  .find-body {grid-template-columns:minmax(0,1fr)}
+  #finder aside {display:none}
+  .find-model {display:block;max-width:33%}
+  .find-filters {gap:9px}
+  .find-filters [role=status] {margin-right:auto}
+  .find-scope {margin:0;max-width:32%}
+  #finder ul {padding-bottom:env(safe-area-inset-bottom,0)}
+  .find-actions {flex-direction:row;gap:16px}
+}
+@media(max-width:680px) {
+  #finder header {grid-template-columns:minmax(0,1fr) auto;gap:12px;padding-block:15px}
+  #finder header label {grid-column:span 2;grid-row:2}
+  #finder input {height:42px}
+  #finder .find-close {order:-1;grid-row:1;grid-column:2}
+  #finder .find-filters {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:10px}
+  #finder .find-filters select {width:100%;max-width:none;padding:0 6px;font-size:13.5px;order:0}
+  #finder [role=status] {order:1;font-size:13px}
+  #finder .find-filters button {order:2;justify-self:end}
+  #finder li {flex-direction:column;align-items:stretch;gap:9px;padding-block:14px}
+  #finder li h3 {font-size:16px}
+  .find-actions {gap:20px}
+  #finder .find-actions a {height:36px}
+  #finder .find-actions a:last-child {padding-right:10px}
+}
+@media(max-width:420px),(min-width:681px) and (max-width:750px),(min-width:941px) and (max-width:980px) {
+  #hero .model-links {gap:10px}
+  .model-links #source::before {margin-right:4px}
+}
+@media(max-width:386px),(min-width:681px) and (max-width:750px) {
+  #hero .model-links {gap:8px}
+  #hero .model-links .source {font-size:12px;gap:4px}
+}
+@media(max-width:386px) {
+  #hero .model-links .source svg {display:none}
+}
+@media(max-width:342px) {
+  #hero .model-links {gap:7px}
+  #hero .model-links .source {font-size:11.5px}
+  #hero .model-links .source::before {display:none}
+}
+@media(max-height:520px) {
+  #finder header {padding-block:9px;gap:8px;grid-template-columns:minmax(0,1fr) auto}
+  #finder header>div {display:none}
+  #finder header label {grid-row:1;grid-column:1}
+  #finder input {height:40px}
+}
+@media(prefers-reduced-motion:reduce) {#finder[open] {animation:none}}

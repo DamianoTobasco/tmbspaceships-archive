@@ -14,6 +14,15 @@
     cam: { yaw: 0.48, pitch: 0.24, sway: 0.17, yawNarrow: 0.48 },
     fit: { hw: 1.23, hh: 1.185, hwNarrow: 1.21 },
     cutModes: [{ label: 'Quarter cut', cut: 1, qt: 1 }, { label: 'Half section', cut: 1, qt: 0 }, { label: 'Closed shell', cut: 0, qt: 0 }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { hw: 2.72, hh: 1.45, mode: 1, groups: [
+      {"name": "Outer shell", "move": [-1.36, 0, -0.16], "ref": "100", "members": ["100", "100a", "100b"], "at": [-0.64, 0.76, 0]},
+      {"name": "Support & bearings", "move": [0.61, 0, 0], "ref": "101", "members": ["101", "102", "102a"], "at": [-0.193, -0.5, 0]},
+      {"name": "Struts", "move": [1.62, -0.65, -0.56], "ref": "103", "members": ["103"]},
+      {"name": "Motor & converter", "move": [1.61, 0.025, 0], "ref": "400", "members": ["500", "400", "500a", "400a"]},
+      {"name": "Pebble bed", "move": [1.61, 0.22, 0], "ref": "300", "members": ["300", "300a"]},
+      {"name": "Charge loops", "move": [0.05, 0, 0], "ref": "200", "members": ["200", "200a", "200b"]}
+    ] },
     glsl: [
       '#define FAR 12.0',
       '#define GLOWK 3.0',
@@ -25,7 +34,8 @@
       '  if(l.y>h) return h+r*atan(l.y-h,l.x);',
       '  if(l.y<-h) return 3.0*h+r*PI+r*atan(-(l.y+h),-l.x);',
       '  return l.x>0.0 ? l.y : 2.0*h+r*PI-l.y; }',
-      'vec2 map(vec3 p){',
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       '  float cz=cutD(p); float r=length(p); float rx=length(p.xz);',
       '  vec3 q=p; q.xz=rot(uC.x)*q.xz;',                                                   // the frame that spins with the shell
       '  float th=atan(q.z,q.x); float la=asin(clamp(q.y/max(r,0.001),-1.0,1.0));',
@@ -36,12 +46,16 @@
       '  float skin=max(abs(r-(R-0.5*TS))-0.5*TS-vib,cz);',
       '  float insertL=abs(r-1.0)-max(0.0,tile)*smoothstep(0.02,0.064,0.98-abs(q.y));',
       '  vec2 res=vec2(min(skin,max(insertL,cz)),1.0);',
+      '  marked(res,1.); p=placed(world,2.);',
+      '  cz=cutD(p);',
       '  float d=max(ann(p,0.178,0.202,-0.949,0.949),cz); if(d<res.x) res=vec2(d,2.0);',
       // Shoulder and upper retaining ring on the lower bearing
       '  d=min(ann(p,0.206,0.282,-0.924,-0.844),ann(p,0.204,0.253,-0.849,-0.823))-0.004;',
       '  d=min(d,ann(p,0.21,0.24,-0.948,-0.919));',
       '  d=max(d,cz); if(d<res.x) res=vec2(d,3.0);',
       // Fold the four composite arms onto a single stepped strut, matching the shoulder in FIG. 1
+      '  marked(res,2.); p=placed(world,3.);',
+      '  cz=cutD(p); r=length(p); q=p; q.xz=rot(uC.x)*q.xz;',
       '  vec3 a=vec3(max(abs(q.x),abs(q.z)),abs(q.y),min(abs(q.z),abs(q.x)));',
       '  d=sdRBox(a-vec3(0.53,0.0,0.0),vec3(0.323,0.115,0.19),0.016);',
       '  d=min(d,sdRBox(a-vec3(0.901,0.0,0.0),vec3(0.08,0.067,0.185),0.01));',
@@ -50,21 +64,27 @@
       '  d=cylY(a-vec3(0.795,0.114,0.127),0.024,0.005)-0.003;',
       '  d=max(d,cz); if(d<res.x) res=vec2(d,11.0);',
       // Turned flanges on the motor, generator and pebble bed jacket
+      '  marked(res,3.); p=placed(world,4.);',
+      '  cz=cutD(p); rx=length(p.xz);',
       '  d=min(ann(p,0.21,0.277,0.13,0.414),ann(vec3(p.x,abs(p.y-0.27),p.z),0.211,0.292,0.111,0.134))-0.004;',
       '  d=max(d,cz); if(d<res.x) res=vec2(d,5.0);',
       '  float ribY=p.y-0.45-0.034*clamp(floor((p.y-0.433)/0.034),0.0,6.0);',
       '  d=min(ann(p,0.206,0.333,0.418,0.676),sdBox2(vec2(rx-0.345,ribY),vec2(0.015,0.005)))-0.003;',
       '  d=max(d,cz); if(d<res.x) res=vec2(d,6.0);',
+      '  marked(res,4.); p=placed(world,5.);',
+      '  cz=cutD(p);',
       '  d=max(ann(p,0.207,0.32,0.677,0.86)-0.004,-ann(p,0.22,0.307,0.685,0.845));',
       '  d=min(d,ann(p,0.209,0.328,0.833,0.857)-0.003);',
       '  d=max(d,cz); if(d<res.x) res=vec2(d,7.0);',
       '  vec3 c=mod(p+0.029,0.058)-0.029;',
       '  d=max(max(length(c)-0.026,ann(p,0.222,0.305,0.687,0.843)),cz); if(d<res.x) res=vec2(d,8.0);',   // the pebbles
       // electrostatic generators 200 (Pelletron): a chain of metal pellets running round two pulleys
+      '  marked(res,5.); p=placed(world,6.);',
       '  vec3 l=vec3(p.x,abs(p.y)-0.56,p.z); vec2 s=l.xy; s.y-=clamp(s.y,-0.2,0.2);',
       '  d=length(vec2(abs(length(s)-0.072),l.z))-0.013; if(d<res.x) res=vec2(d,9.0);',
       '  l.y=abs(l.y)-0.2;',
       '  d=min(cylZ(l,0.056,0.029)-0.003,cylZ(l,0.018,0.042)-0.002); if(d<res.x) res=vec2(d,10.0);',
+      '  marked(res,6.);',
       '  return res;',
       '}',
       'float glowStep(vec3 p){ float d=length(p)-R;',
@@ -158,7 +178,7 @@
       'vec3 bg(vec3 rd){ return studioBg(rd,0.0,0.0); }'
     ].join('\n'),
     parts: [
-      { n: '100', name: 'Shell', at: [-0.62, 0.45, 0.64], text: 'Pais proposes an epoxy-ceramic composite in aluminum with embedded PZT modules. The panel pattern is inferred. The patent also describes other shell shapes.' },
+      { n: '100', name: 'Shell', at: [-0.62, 0.45, 0.64], atFull: [-.64, .76, 0], text: 'Pais proposes an epoxy-ceramic composite in aluminum with embedded PZT modules. The panel pattern is inferred. The patent also describes other shell shapes.' },
       { n: '200', name: 'Electrostatic generators (Pelletron)', at: [0.072, 0.62, 0.013], cut: true, text: 'Figure 1 places one generator above the strut framework and the other below it. Each uses a loop of pellets on insulating links to carry charge.' },
       { n: '300', name: 'Pebble bed reactor', at: [0.285, 0.765, 0.0], cut: true, text: 'The proposed helium-cooled reactor forms a ring around the upper generator. The patent gives 1 to 10 megawatts as a design estimate.' },
       { n: '400', name: 'Thermoelectric generator', at: [0.3, 0.535, 0.0], cut: true, text: 'Claim 1 names a thermoelectric generator. The description also mentions a turbine and shaft. The model leaves the internal mechanism open.' },

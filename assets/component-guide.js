@@ -18,6 +18,7 @@
   }
   function mount(host,key,all,pins,primaryCount,choose) {
     const sheet = data[key];
+    const exploded = host.classList.contains("exploded");
     const byId = new Map(all.map((p,i) => [p.n,i]));
     const stage = host.querySelector('.p3d-stage');
     const box = host.querySelector('.p3d-pins');
@@ -73,7 +74,7 @@
       for (let i=0; i<names.length; i+=n) {
         overview.push({name:'Overview',ids:names.slice(i,i+n)});
       }
-      pages = overview.concat(sheet.groups);
+      pages = exploded ? overview : overview.concat(sheet.groups);
       current = pages.includes(current) ? current :
         pages.find(g => g.ids.includes(all[selected]?.n)) || pages[0];
       picker.replaceChildren();
@@ -213,7 +214,7 @@
       if (group.section === active || !names.includes(number) || number === group.primary) return group.section;
     }
     return {frame,fit,section,sectionFor,select,show(on) {
-      nav.hidden = !on;
+      nav.hidden = !on || exploded;
       host.classList.toggle('named-view',on);
     }};
   }

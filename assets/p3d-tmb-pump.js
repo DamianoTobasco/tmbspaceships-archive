@@ -19,6 +19,15 @@
     fit: { hw: 2.87, hh: 1.256, hwNarrow: 2.72 },
     cutModes: [{ label: 'Quarter cut', cut: 1, qt: 1 }, { label: 'Half section', cut: 1, qt: 0 }, { label: 'Closed', cut: 0, qt: 0 }, { label: 'Side section', cut: 1, qt: 0, side: true, section: 'side' },
       { label: 'Inlet detail', cut: 1, qt: 0, side: true, section: 'inlet', center: [-1.44, -.325, 0], fit: { hw: 1.03, hh: .79 } }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { hw: 4.32, hh: 2.04, mode: 0, groups: [
+      {"name": "Water jacket", "move": [1.53, 0.77, -1.06], "ref": "7", "members": ["7", "7a", "7b"]},
+      {"name": "Electrodes & mesh", "move": [-1.17, -0.045, 0.03], "ref": "3", "members": ["2", "2a", "3", "3a", "3b"]},
+      {"name": "Piston & rod", "move": [-0.04, -0.12, 0.1], "ref": "5", "members": ["5", "5a", "5b", "10a", "10b"]},
+      {"name": "Servo drive", "move": [1.04, -1.24, 0.18], "ref": "6", "members": ["6", "6a", "6b"]},
+      {"name": "Power & leads", "move": [-1.17, 0.49, 0.03], "ref": "1", "members": ["1", "4", "1a", "1b", "1c", "4a", "4b"]},
+      {"name": "Inlet & magnetron", "move": [-0.92, -0.65, 0.07], "ref": "9", "members": ["9", "9a", "9b", "9c", "9d", "9e", "8", "8a", "8b"]}
+    ] },
     glsl: [
       "#define FAR 16.0",
       "#define GLOWK 2.05",
@@ -51,7 +60,8 @@
       "  float x=a-.053*clamp(floor(a/.053+.5),-9.,p.y<-.12?1.:9.);",
       "  return vec2(x,middle-row*.063);",
       "}",
-      "vec2 map(vec3 p){",
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       "  float x=p.x, r=length(p.yz), cut=cutD(p), d;",
         // Continuous domed double wall, with a narrow coolant space and machined end rings.
       "  float dome=length(vec2(min(x-XA,0.),r));",
@@ -73,6 +83,9 @@
       "    d=max(d,jacket); if(d<res.x) res=vec2(d,13.);",
       "  }",
       // The two symbols in the drawing differ in diameter.
+      '  marked(res,1.); p=placed(world,2.);',
+      '  x=p.x; r=length(p.yz); cut=cutD(p);',
+      '  el=min(abs(x-XA),abs(x-XB));',
       "  float er=x< -1.265?RA:RB;",
       "  d=length(vec2(length(vec2(el,p.y))-er,p.z+.045))-.029;",
       "  if(d<res.x) res=vec2(d,3.);",
@@ -91,6 +104,8 @@
       "  float bus=cylX(vec3(x+1.265-sign(p.y)*.054,abs(p.y)-.093,p.z+.045),.013,.514);",
       "  if(bus<res.x) res=vec2(bus,10.);",
       // The cupped piston face and three grooves appear in the longitudinal section.
+      '  marked(res,2.); p=placed(world,3.);',
+      '  x=p.x; r=length(p.yz); cut=cutD(p);',
       "  float px=x-.162-pist();",
       "  d=cyl2(vec2(r-.311,abs(px+.092)-.294))-.025;",
       "  d=max(d,.322-length(vec2(x+.37-pist(),r)));",
@@ -101,6 +116,8 @@
       "  d=max(d,.036-length(vec2(abs(x-.817-pist())-.147,p.z)));",
       "  if(d<res.x) res=vec2(d,6.);",
         // Drive winding rows sit inside the jacket, alongside the hollow rod.
+      '  marked(res,3.); p=placed(world,4.);',
+      '  x=p.x; r=length(p.yz); cut=cutD(p);',
       "  float a=x-1.79;",
       "  d=max(abs(r-.238)-.10,abs(a)-.55);",
       "  d=min(d,sdBox2(vec2(abs(a)-.544,r-.238),vec2(.033,.103))-.011);",
@@ -113,11 +130,17 @@
       "  d=min(d,sdBox2(vec2(x-2.552,r-.132),vec2(.032,.05))-.009);",
       "  d=max(d,cut); if(d<res.x) res=vec2(d,13.);",
         // Keep the port and instrument geometry out of distant march iterations.
+      '  marked(res,4.); p=placed(world,5.);',
+      '  x=p.x; r=length(p.yz); cut=cutD(p);',
+      '  el=min(abs(x-XA),abs(x-XB)); bx=abs(abs(x+1.265)-.568);',
+      '  term=length(vec2(min(el,bx),p.z+.045)); er=x< -1.265?RA:RB;',
+      '#ifndef EXPLODED',
       "  float ports=max(abs(x+1.37)-1.147,max(abs(p.z)-.33,abs(p.y)-1.24));",
       "  if(ports>res.x) return res;",
       "  if(ports>.06) return vec2(ports,1.);",
       // The sketch places the ionizer above the output circuit. The physical
       // instrument housings, indicator traces and mounting rails are illustrative.
+      '#endif',
       "  vec3 box=vec3(panel(p),p.z);",
       "  d=sdRBox(box,vec3(.46,.13,.233),.019);",
       "  d=min(d,sdRBox(box-vec3(0.,0.,.225),vec3(.435,.109,.026),.011));",
@@ -140,6 +163,9 @@
       "  d=min(d,cyl2(vec2(term-.042,abs(p.y-.41)-.082)));",
       "  d=max(d,max(.021-term,cut)); if(d<res.x) res=vec2(d,15.);",
         // Lower magnetron port and seed-gas canister, including its vent and side feed.
+      '  marked(res,5.); p=placed(world,6.);',
+      '  x=p.x; r=length(p.yz); cut=cutD(p);',
+      '  feed=length(vec2(gasX(x),p.z+.045));',
       "  d=cyl2(vec2(feed-.076,abs(p.y+.508)-.174));",
       "  d=min(d,cyl2(vec2(feed-.119,abs(abs(p.y+.57)-.082)-.023))-.006);",
       "  d=max(d,max(.059-feed,x<-1.27 ? feedCut(p) : cut)); if(d<res.x) res=vec2(d,13.);",
@@ -176,6 +202,7 @@
       "  d=max(d,-cylX(gas-vec3(.228,0.,0.),.032,.114));",
       "  d=max(d,slice);",
       "  if(d<res.x) res=vec2(d,16.);",
+      '  marked(res,6.);',
       "  return res;",
       "}",
       // The discharge is visible between the rings, confined to the open bore.

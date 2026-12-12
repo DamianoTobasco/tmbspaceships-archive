@@ -42,6 +42,13 @@
     const name = hero.dataset.exhibit;
     const summary = document.getElementById('modelSummary');
     const inlet = section === 'inlet' && mode === '3d';
+    hero.dataset.layout = mode;
+    if (mode === 'exploded') {
+      hero.classList.remove('inlet-detail');
+      summary.textContent = webgl && !lite ? 'Illustrative spacing · Select a group to see its parts' :
+        'Illustrative spacing · Static exploded view';
+      return;
+    }
     hero.classList.toggle('inlet-detail',inlet);
     if (inlet) {
       summary.innerHTML = '<span>Seed gas</span><span>Ion feed</span><span>Discharge</span>';
@@ -71,7 +78,8 @@
     strip.scrollTo({left: b.offsetLeft - (strip.clientWidth - b.offsetWidth)/2, behavior: canMove ? 'smooth' : 'instant'});
   }
 
-  let selectedPart;
+  let selectedPart, spread = new URLSearchParams(location.search).get('spread');
+  let lite = new URLSearchParams(location.search).get('lite') === 'on';
   const initialLabels = new URLSearchParams(location.search).get('labels');
   let labels = initialLabels === 'on' ? true : initialLabels === 'off' ? false : undefined;
   let keep = new URLSearchParams(location.search).get('keep') === 'on';
@@ -85,39 +93,54 @@
   }
   function mount() {
     describeView();
-    const key = mode === '3d' ? keyOf(hero.dataset.exhibit) : null;
-    if (key !== shown) {
+    const key = mode !== 'bp' ? keyOf(hero.dataset.exhibit) : null;
+    const identity = [key,mode,lite].join('/');
+    if (identity !== shown) {
       if (instance) instance.destroy();
       selectedPart = null;
       instance = null;
       stage.replaceChildren();
-      shown = key;
+      shown = identity;
+      stage.classList.toggle('comparison',mode === 'compare');
+      if (mode === 'compare') stage.appendChild(window.Inspection.drawing(reference()));
       if (key) {
         const host = document.createElement('div');
         host.className = 'p3d hero3d';
         stage.appendChild(host);
-        if (webgl) instance = P3.create(host,key,{
-          compact:true, section, keep, labels,
-          onPart(number) { selectedPart = number; updateLink(); },
-          onLabels(active) { labels = active; updateLink(); },
+        if (webgl && !lite) instance = P3.create(host,key,{
+          compact:true, section, keep, labels, exploded:mode === 'exploded',spread,
+          onSpread(value) { spread = value; updateLink(); },
+          onLite() {
+            const current = selectedPart;
+            lite = true;
+            mount();
+            updateLink();
+            if (current) window.EngineeringReference.show(reference(),current);
+          },
+          onPart(number) {
+            selectedPart = number;
+            stage.querySelector('.sheet-view')?.locate(number);
+            updateLink();
+          },
+          onLabels(active) { if (mode !== 'exploded') labels = active; updateLink(); },
           onKeep(active) { keep = active; updateLink(); },
           onSection(view) { section = view; if (view === 'inlet') labels = true; describeView(); updateLink(); }
         });
         if (!instance) {
-          host.className = 'still-model';
-          const still = new Image();
-          still.alt = document.getElementById('modelName').textContent + (section === 'inlet' ? ' inlet detail' : section ? ' in side section' : ' in 3D');
-          still.src = imageFor(key + (section ? '-' + section + '-large' : '-large'));
-          const note = document.createElement('p');
-          note.textContent = 'Static view · WebGL unavailable';
-          host.append(still,note);
+          const variant = mode === 'exploded' ? 'exploded' : section;
+          window.Inspection.still(host,reference(),imageFor(key + (variant ? '-' + variant : '') + '-large'),lite && webgl ? () => {
+            lite = false;
+            mount();
+            updateLink();
+          } : null);
         }
       }
     }
     stage.setAttribute('aria-hidden', String(!key));
-    if (hero.dataset.viz !== mode) {
-      hero.dataset.viz = mode;
-      hero.dispatchEvent(new CustomEvent('heroviz', {detail:mode}));
+    const surface = key ? '3d' : 'bp';
+    if (hero.dataset.viz !== surface) {
+      hero.dataset.viz = surface;
+      hero.dispatchEvent(new CustomEvent('heroviz', {detail:surface}));
     }
     run();
   }
@@ -126,18 +149,22 @@
       const url = new URL(location.href);
       url.searchParams.set('exhibit', hero.dataset.exhibit);
       url.searchParams.set('viz',mode);
+      if (mode === 'exploded' && spread != null) url.searchParams.set('spread',spread);
+      else url.searchParams.delete('spread');
+      if (lite) url.searchParams.set('lite','on');
+      else url.searchParams.delete('lite');
       if (labels != null) url.searchParams.set('labels',labels ? 'on' : 'off');
       if (selectedPart) url.searchParams.set('part',selectedPart);
       else url.searchParams.delete('part');
       if (keep) url.searchParams.set('keep','on');
       else url.searchParams.delete('keep');
-      if (section) url.searchParams.set('section',section);
+      if (section && mode !== 'exploded') url.searchParams.set('section',section);
       else url.searchParams.delete('section');
       history.replaceState(history.state,'',url);
     } catch (_) { /* file URLs in private windows */ }
   }
   function set(m,save) {
-    mode = m === 'bp' ? 'bp' : '3d';
+    mode = ['bp','exploded','compare'].includes(m) ? m : '3d';
     for (const b of sw.querySelectorAll('button')) {
       b.setAttribute('aria-selected', String(b.dataset.viz === mode));
       b.tabIndex = b.dataset.viz === mode ? 0 : -1;
@@ -169,7 +196,13 @@
     });
   }
   hero.addEventListener('exhibit', () => { section = null; describe(); mount(); updateLink(); });
-  hero.addEventListener('p3d-fail', () => { webgl = false; shown = null; mount(); });
+  hero.addEventListener('p3d-fail', () => {
+    const current = selectedPart || new URLSearchParams(location.search).get('part');
+    webgl = false;
+    shown = null;
+    mount();
+    if (current && window.EngineeringReference) window.EngineeringReference.show(reference(),current);
+  });
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
     inView = entries[0].isIntersecting;
     run();
@@ -177,7 +210,10 @@
   document.addEventListener('visibilitychange',run);
   const modalWatcher = new MutationObserver(run);
   document.querySelectorAll('dialog').forEach(el => modalWatcher.observe(el,{attributeFilter:['open']}));
-  window.addEventListener('resize', () => { if (instance) instance.resize(); });
+  window.addEventListener('resize', () => {
+    if (instance) instance.resize();
+    stage.querySelector('.sheet-view')?.resize();
+  });
   document.querySelector('.jump-search').addEventListener('click', () => {
     const q = document.getElementById('q');
     q.focus({preventScroll:true});
@@ -194,13 +230,13 @@
     const post = !pais && data[3] && window.TMB.posts.find(p => p.id === data[3]);
     return { key, name, title:data[0], index:i, filing, post, image:post && data[4],
       id:filing ? filing.no : post ? 'TMB-' + data[2] : 'Archive illustration',
-      canLocate:!!webgl };
+      canLocate:!!webgl && !lite };
   }
   function locate(key, number) {
     const info = reference(key);
     if (!info || !webgl) return;
     if (info.name !== hero.dataset.exhibit) buttons[info.index].click();
-    if (mode !== '3d') set('3d', true);
+    if (mode !== '3d' && mode !== 'compare') set('3d', true);
     if (!instance) return;
     instance.inspectPart(number);
     const detail = stage.querySelector('.p3d-detail');
@@ -214,5 +250,5 @@
   const params = new URLSearchParams(location.search);
   const requested = params.get('part');
   set(params.get('viz') || (requested ? '3d' : pref) || '3d');
-  if (instance && requested) instance.inspectPart(requested);
+  if (instance && requested && mode !== 'exploded') instance.inspectPart(requested);
 })();

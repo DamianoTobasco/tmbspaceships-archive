@@ -18,6 +18,12 @@
     fit: { hw: 2.62, hh: 1.28, hwNarrow: 2.52 },
     defaultMode: 2,
     cutModes: [{ label: 'Closed', cut: 0, qt: 0 }, { label: 'Half section', cut: 1, qt: 0 }, { label: 'Quarter cut', cut: 1, qt: 1 }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { hw: 4.9, hh: 1.71, mode: 1, groups: [
+      {"name": "Chamber & bell", "move": [2.45, 0, -0.38], "ref": "2", "members": ["2", "2a", "6", "6b"]},
+      {"name": "Coil pack", "move": [-2.34, 0, 0.06], "ref": "1", "members": ["1", "1a", "1b", "1c", "1d", "6a"]},
+      {"name": "Injector pair", "move": [1.61, 0.12, 0.57], "ref": "4", "members": ["4", "4a", "4b"]}
+    ] },
     glsl: [
       '#define FAR 17.0',
       '#define GLOWK 1.45',
@@ -44,10 +50,13 @@
       '  if(x<XB+0.19*LEN)return vec2(XA+0.43*k,k);',
       '  return x<XB+0.615*LEN?vec2(XB+0.38*LEN,7.0):vec2(XB+0.85*LEN,8.0);',
       '}',
-      'vec2 map(vec3 p){',
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       '  float x=p.x,r=length(p.yz),cz=cutD(p);',
       '  float bound=max(abs(x)-2.31,r-1.34);',
+      '#ifndef EXPLODED',
       '  if(bound>0.11)return vec2(bound,1.0);',
+      '#endif',
       '  float w=wall(x);',
       '  float skin=(x<XA?length(vec2(x-XA,r)):r)-w;',
       '  vec2 b=beam(p);',
@@ -56,6 +65,9 @@
       // A rolled edge around the open nozzle and a shoulder at each mirror.
       '  float d=sdBox2(vec2(x-END+0.016,r-0.811),vec2(0.022,0.034))-0.009;',
       '  addPart(h,max(d,cz),4.0);',
+      '  marked(h,1.); p=placed(world,2.);',
+      '  x=p.x; r=length(p.yz); cz=cutD(p); w=wall(x);',
+      '  skin=(x<XA?length(vec2(x-XA,r)):r)-w;',
       '  vec2 c=coil(x); float u=x-c.x;',
       '  float wide=abs(c.y-6.0)<0.5?0.096:0.064;',
       '  float z=skin-0.039;',
@@ -73,6 +85,8 @@
       '  d=sdRBox(vec3(u,z-0.103,sector),vec3(wide+0.027,0.016,0.039),0.007);',
       '  addPart(h,max(d*0.75,cz),6.0);',
       // Opposed, inward-canted injectors enter between the first two windings.
+      '  marked(h,2.); p=placed(world,3.);',
+      '  b=beam(p);',
       '  d=sdBox2(vec2(b.x-0.352,b.y-0.05),vec2(0.392,0.007))-0.005;',
       '  d=min(d,sdBox2(vec2(b.x-0.031,b.y-0.068),vec2(0.022,0.023))-0.006);',
       '  d=min(d,sdBox2(vec2(b.x-0.747,b.y),vec2(0.146,0.126))-0.016);',
@@ -82,6 +96,7 @@
       '  float fin=0.5+clamp(floor((b.x-0.5)/0.039+0.5),-3.0,2.0)*0.039;',
       '  d=min(d,sdBox2(vec2(b.x-fin,b.y-0.082),vec2(0.007,0.024))-0.003);',
       '  addPart(h,d,7.0);',
+      '  marked(h,3.);',
       '  return h;',
       '}',
       'float glowStep(vec3 p){',

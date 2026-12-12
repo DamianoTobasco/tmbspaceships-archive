@@ -21,6 +21,14 @@
     cam: { yaw: 0.42, pitch: 0.3, sway: 0.16, yawNarrow: 0.32 },
     fit: { hw: 1.98, hh: 1.93, hwNarrow: 1.94 },
     cutModes: [{ label: 'Duct opened', cut: 1, qt: 1 }, { label: 'Full section', cut: 1, qt: 0 }, { label: 'Closed duct', cut: 0, qt: 0 }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { radial: true, hw: 4.02, hh: 4.12, mode: 1, groups: [
+      {"name": "Cross-duct", "move": [0, 0, 0], "ref": "100", "members": ["100", "110", "115", "116"]},
+      {"name": "Shaft flanges", "move": [0.19, 0, 0], "ref": "100a", "members": ["100a", "100b"], "at": [1.217, 0.28, 0]},
+      {"name": "Fusor cones", "move": [1.27, 0, 0], "ref": "200", "members": ["200", "201", "205", "210", "200a"], "at": [0.75, 0.242, 0]},
+      {"name": "Grids & coils", "move": [1.93, 0, 0], "ref": "203", "members": ["202", "203", "202a", "203a"]},
+      {"name": "Hollow shafts", "move": [2.08, 0, 0], "ref": "220", "members": ["220", "220a", "220b"]}
+    ] },
     glsl: [
       '#define FAR 15.0',
       '#define GLOWK 2.3',
@@ -35,11 +43,14 @@
       'float coneR(float x){ return 0.05+(x-CA)*SL; }',
       'float ductO(vec3 p){ return min(sdBox(p,vec3(LD,W,W)),sdBox(p,vec3(W,LD,W)))-0.012; }',
       'float ductI(vec3 p){ return min(sdBox(p,vec3(LD-TD,W-TD,W-TD)),sdBox(p,vec3(W-TD,LD-TD,W-TD))); }',
-      'vec2 map(vec3 p){',
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       '  float s; vec3 a=arm(p,s); float rr=length(a.yz); float cd=cutDuct(p); float cc=cutCone(p);',
       '  float d=max(max(ductO(p),-ductI(p)),-(rr-0.225));',                               // hollow cross-duct 100
       '  vec2 res=vec2(max(d,cd),1.0);',
       // Machined rim on the duct. Use the same collar profile on all four openings.
+      '  marked(res,1.); p=placed(world,2.);',
+      '  a=arm(world,s); a.x-=length(world-p);',
       '  float bearing=sdBox2(vec2(a.x-1.177,rr-0.266),vec2(0.028,0.048))-0.006;',
       '  bearing=min(bearing,sdBox2(vec2(a.x-1.218,rr-0.232),vec2(0.012,0.011))-0.004);',
       '  d=max(bearing,cc); if(d<res.x) res=vec2(d,6.0);',
@@ -50,6 +61,8 @@
       '  d=max(cyl2(vec2(hex-0.017,abs(a.x-1.217)-0.009))-0.003,cc);',
       '  if(d<res.x) res=vec2(d,7.0);',
       // dynamic fusor 200: a hollow cone with a smoothly curved apex 201
+      '  marked(res,2.); p=placed(world,3.);',
+      '  a=arm(world,s); a.x-=length(world-p);',
       '  float cone=sdCone2(vec2(a.x-0.5*(CA+CB),rr),0.5*(CB-CA)-0.03,0.02,CR-0.03)-0.03;',
       '  float sh=max(max(cone,-(cone+0.03)),min(a.x-0.98,0.12-rr));',
       '  float ph=an-s*uC.x; float sc=1.0471976; float pa=mod(ph+0.5*sc,sc)-0.5*sc;',
@@ -57,6 +70,8 @@
       '  sh=max(sh,-(length(h)-0.032));',                                                   // orifices 205 near the apex
       '  d=max(sh,cc); if(d<res.x) res=vec2(d,2.0);',
       // inside each cone: electrified grids 202 with a toroidal magnetic coil 203 between them
+      '  marked(res,3.); p=placed(world,4.);',
+      '  a=arm(world,s); a.x-=length(world-p);',
       '  float g=1e3;',
       '  g=min(g,max(abs(a.x-(CA+0.30))-0.006,rr-(coneR(CA+0.30)-0.034)));',
       '  g=min(g,max(abs(a.x-(CA+0.45))-0.006,rr-(coneR(CA+0.45)-0.034)));',
@@ -67,9 +82,12 @@
       '  d=max(g,cc); if(d<res.x) res=vec2(d,3.0);',
       '  d=max(length(vec2(a.x-(CA+0.54),rr-0.165))-0.037,cc); if(d<res.x) res=vec2(d,4.0);',
       // hollow shaft 220: carries the fuel gas and turns the cone
+      '  marked(res,4.); p=placed(world,5.);',
+      '  a=arm(world,s); a.x-=length(world-p);',
       '  float shaft=sdBox2(vec2(a.x-1.37,rr-0.165),vec2(0.357,0.041))-0.004;',
       '  float ring=sdBox2(vec2(abs(a.x-1.487)-0.16,rr-0.212),vec2(0.029,0.012))-0.005;',
       '  d=max(min(ring,shaft),cc); if(d<res.x) res=vec2(d,5.0);',
+      '  marked(res,5.);',
       '  return res;',
       '}',
       'float glowStep(vec3 p){',

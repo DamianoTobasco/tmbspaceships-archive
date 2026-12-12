@@ -28,14 +28,14 @@ body:has(#engineering[open]) {overflow:hidden}
 .ref-kicker {display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--ion);font:500 10.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
 .ref-kicker span {color:#b4c3d5;letter-spacing:.04em}
 #engineering h2 {font:600 clamp(24px,2.4vw,32px)/1.15 var(--sans);letter-spacing:-.035em;margin-top:5px}
-#engineering :is(.ref-export,.ref-close,.ref-locate) {display:inline-flex;align-items:center;justify-content:center;
+#engineering :is(.ref-export,.guide-pdf,.ref-close,.ref-locate) {display:inline-flex;align-items:center;justify-content:center;
   flex:none;border:1px solid var(--border);background:#a4d4ff07;font:500 13px/1 var(--sans);
   border-radius:8px;padding:0 12px;height:38px;color:#e1ebf5}
-#engineering .ref-export svg {margin-right:8px}
-.ref-export span {margin-right:3px}
+#engineering :is(.ref-export,.guide-pdf) svg {margin-right:8px}
+:is(.ref-export,.guide-pdf) span {margin-right:3px}
 #engineering .ref-close {width:38px;padding:0}
 #engineering .ref-close svg {width:21px;height:21px}
-#engineering :is(.ref-export,.ref-close,.ref-locate):hover {background:#a0dbff15;border-color:#78cfff70}
+#engineering :is(.ref-export,.guide-pdf,.ref-close,.ref-locate):hover {background:#a0dbff15;border-color:#78cfff70}
 .ref-body {min-height:0;flex:1;display:grid;grid-template-columns:37% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .ref-overview,.ref-list {overflow-y:auto;overscroll-behavior:contain}
 .ref-overview {background:#0c131e;border-right:1px solid var(--border)}
@@ -137,9 +137,9 @@ body:has(#engineering[open]) {overflow:hidden}
   #engineering .ref-top {padding:13px var(--pad);gap:8px}
   .ref-kicker {font-size:9px;letter-spacing:.045em;line-height:1.2;gap:3px 7px}
   #engineering h2 {font-size:20px}
-  #engineering .ref-export {padding:0 8px;font-size:12px}
-  #engineering .ref-export svg {margin-right:4px;width:15px}
-  .ref-export span {display:none}
+  #engineering :is(.ref-export,.guide-pdf) {padding:0 8px;font-size:12px}
+  #engineering :is(.ref-export,.guide-pdf) svg {margin-right:4px;width:15px}
+  :is(.ref-export,.guide-pdf) span {display:none}
   .ref-filters label {flex-grow:2}
   .ref-sources {gap:8px 11px}
   .ref-art {display:none}

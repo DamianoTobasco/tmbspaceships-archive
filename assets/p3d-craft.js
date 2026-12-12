@@ -13,6 +13,14 @@
     cam: { yaw: 0.39, pitch: 0.36, sway: 0.155, yawNarrow: 0.78 },
     fit: { hw: 2.08, hh: 1.04, hwNarrow: 1.94 },
     cutModes: [{ label: 'Quarter cut', cut: 1, qt: 1 }, { label: 'Half section', cut: 1, qt: 0 }, { label: 'Closed hull', cut: 0, qt: 0 }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { hw: 2.45, hh: 2.43, mode: 1, groups: [
+      {"name": "Outer shell", "move": [0, 1.3, -0.51], "ref": "100", "members": ["100", "25", "100a", "100b", "100c", "100d"]},
+      {"name": "Inner shell", "move": [0, -1.36, -0.35], "ref": "200", "members": ["200", "200a", "150", "150a"]},
+      {"name": "Emitters", "move": [0.16, 0.04, 0.06], "ref": "300", "members": ["300", "300a"]},
+      {"name": "Cabins & power", "move": [-0.22, -0.09, 0.06], "ref": "55", "members": ["55", "57", "56"]},
+      {"name": "Shield cages", "move": [1.06, -0.06, -0.13], "ref": "58", "members": ["58", "58a", "58b"]}
+    ] },
     glsl: [
       '#define FAR 14.0',
       '#define GLOWK 2.35',
@@ -25,7 +33,8 @@
       'float frame(vec3 p, vec3 b){',
       '  vec3 q=abs(p)-b;',
       '  return max(min(length(q.xy),min(length(q.yz),length(q.xz)))-0.009,max(q.x,max(q.y,q.z))-0.006); }',
-      'vec2 map(vec3 p){',
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       '  float cz=cutD(p); float d0=hull(p); float ang=atan(p.z,p.y);',
       '  float ax=abs(p.x); float r=length(p.yz);',
       '  float vib=uA.y*0.00055*sin(p.x*64.0+uT*33.0)*sin(ang*9.0-uT*19.0)*topMask(p);',
@@ -34,23 +43,31 @@
       '  float slot=min(seam-0.006,abs(ax-FX)-0.014);',
       '  float w1=max(d0-vib,-(d0+TW));',
       '  w1=max(w1,min(FX-ax+0.02,(d0-slot)*0.68));',
-      '  float w2=abs(d0+TW+GAP+TI*0.5)-TI*0.5;',
+
       '  vec2 res=vec2(max(w1,cz),ax>FX?7.0:1.0);',
+      '  marked(res,1.); p=placed(world,2.);',
+      '  cz=cutD(p); d0=hull(p); ax=abs(p.x); seam=abs(mod(ax+0.19,0.38)-0.19);',
+      '  float w2=abs(d0+TW+GAP+TI*0.5)-TI*0.5;',
       '  float d=max(w2,cz); if(d<res.x) res=vec2(d,2.0);',
       // A thin polished return on each inner panel follows the wall
       '  d=max(sdBox2(vec2(seam,d0+0.114),vec2(0.012,0.005))-0.004,cz);',
       '  if(d<res.x) res=vec2(d,10.0);',
       // The emitters are in the taper of the xenon cavity at both ends
+      '  marked(res,2.); p=placed(world,3.);',
+      '  cz=cutD(p); ax=abs(p.x); r=length(p.yz); ang=atan(p.z,p.y);',
       '  float sec=PI*0.25; float a=mod(ang+0.5*sec,sec)-0.5*sec;',
       '  float er=HR*(1.0-EX/HL)-(TW+GAP*0.5-0.015)*1.095;',
       '  vec3 e=vec3(ax-EX,r*cos(a)-er,r*sin(a)); e.xy=rot(-SLOPE)*e.xy;',
       '  d=min(sdRBox(e,vec3(0.032,0.021,0.014),0.004),cylX(e+vec3(0.061,0.0,0.0),0.007,0.03));',
       '  d=max(d,cz); if(d<res.x) res=vec2(d,3.0);',
       // FIG. 2, left to right, power plant 56 and crew compartment 55 with lower left cargo bay 57
+      '  marked(res,3.); p=placed(world,4.);',
       '  vec3 pp=p-vec3(-0.72,0.0,0.0); vec3 cp=p-vec3(-0.04,0.116,0.0);',
       '  d=sdRBox(cp,vec3(0.326,0.095,0.178),0.023); if(d<res.x) res=vec2(d,4.0);',
       '  d=sdRBox(cp+vec3(0.229,0.049,0.0),vec3(0.093,0.045,0.184),0.008); if(d<res.x) res=vec2(d,5.0);',
       '  d=min(sdRBox(pp,vec3(0.192,0.07,0.15),0.016),cylZ(pp,0.056,0.168)-0.004); if(d<res.x) res=vec2(d,6.0);',
+      '  marked(res,4.); p=placed(world,5.);',
+      '  pp=p-vec3(-0.72,0.0,0.0); cp=p-vec3(-0.04,0.116,0.0); d0=hull(p);',
       '  vec3 cb=vec3(0.37,0.14,0.21); vec3 pb=vec3(0.242,0.114,0.192);',
       '  d=min(cage(cp,cb,16.0,0.0022),cage(pp,pb,16.0,0.0022)); if(d<res.x) res=vec2(d,8.0);',
       '  d=min(frame(cp,cb),frame(pp,pb)); if(d<res.x) res=vec2(d,10.0);',
@@ -61,6 +78,7 @@
       '  d=min(d,sdRBox(support,vec3(0.018,0.018,0.203),0.004));',
       '  d=max(d,d0+TW+GAP+TI-0.003); if(d<res.x) res=vec2(d,10.0);',
       // The dashed axis 26 in FIG. 2 is a centerline, not a physical driveshaft.
+      '  marked(res,5.);',
       '  return res;',
       '}',
       'float glowStep(vec3 p){ float d0=hull(p);',

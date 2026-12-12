@@ -176,8 +176,12 @@
       for(int i=0;i<174;i++){
         vec3 p=origin+rd*t;
         vec2 h=map(p);
+        #ifdef EXPLODED
+        float cap=10.;
+        #else
         float cap=glowStep(p);
         vol+=glow(p)*clamp(min(h.x,cap),.002,.12);
+        #endif
         if(h.x<.00015*t+.00009){m=h.y; t+=max(.0,h.x)*.68;break;}
         t+=min(h.x*.95,cap);
         if(t>uFar)break;
@@ -187,12 +191,22 @@
         vec3 p=origin+rd*t;
         vec3 n=calcNormal(p);
         vec3 alb,emi; float met,rgh;
-        material(m,p,n,alb,met,rgh,emi);
+        vec3 localPoint=p;
+        #ifdef EXPLODED
+        localPoint=placed(p,floor(m/32.));
+        m=mod(m,32.);
+        #endif
+        material(m,localPoint,n,alb,met,rgh,emi);
         vec3 l=normalize(vec3(-.42,.81,.55)), v=-rd;
         float ao=calcAO(p,n);
         float sh=dot(n,l)>.0?softShadow(p+n*.002,l):0.;
+        #ifdef EXPLODED
+        vec3 scatter=vec3(0.);
+        emi=vec3(0.);
+        #else
         vec3 scatter=lit(p,alb,n);
-        finish(p,m,(uOrtho>0.?uOrtho:t/uFl)/uRes.y,n,alb,rgh,met);
+        #endif
+        finish(localPoint,m,(uOrtho>0.?uOrtho:t/uFl)/uRes.y,n,alb,rgh,met);
         vec3 r=reflect(rd,n);
         float fre=pow(1.-clamp(dot(n,v),.0,1.),5.);
         vec3 f0=mix(vec3(.042),alb,met);
@@ -212,6 +226,33 @@
       float alpha=m>0.?1.:max(col.r,max(col.g,col.b));
       gl_FragColor=vec4(col,alpha);
     }`;
+
+  // Each distance-field group is evaluated in its own translated coordinates.
+  // Tag the nearest material with the group until we compute the surface finish.
+  // The normal viewer compiles out all translations and material tagging.
+  function sceneShader(scene, exploded) {
+    const idle = '#define placed(pt,idx) (pt)\n#define marked(h,idx)\n';
+    let prelude = idle;
+    if (exploded) {
+      const offsets = scene.assembly.groups.map((group,i) =>
+        'if (index < '+(i+1.5)+') return vec3('+group.move.map(x=>x.toFixed(5)).join(',')+') * uSpread;'
+      ).join('\n');
+      prelude = `#define EXPLODED
+        uniform float uSpread;
+        vec3 offsetFor(float index) {
+          ${offsets}
+          return vec3(0.);
+        }
+        vec3 placed(vec3 pt,float index) {
+          vec3 delta=offsetFor(index);
+          ${scene.assembly.radial ? 'delta = abs(pt.x)>abs(pt.y) ? vec3(sign(pt.x)*delta.x,0.,0.) : vec3(0.,sign(pt.y)*delta.x,0.);' : ''}
+          return pt-delta;
+        }
+        void marked(inout vec2 h, float index) { if (h.y<32.) h.y+=32.*index; }
+      `;
+    }
+    return HEAD+'\n'+prelude+'\n'+scene.glsl+'\n'+MAIN;
+  }
 
   var VERT = 'attribute vec2 a; void main(){ gl_Position=vec4(a,0.0,1.0); }';
   var SCENES = {};
@@ -292,7 +333,7 @@
       '<div class="display-tools"><button type="button" aria-pressed="false" data-p3d="labels" aria-label="Labels" title="Show or hide part labels">' + icon('pins') + 'Labels</button>' +
       '<label class="cut-select">' + icon('cut') + '<span data-p3d="cut"></span>' + icon('down') +
       '<select aria-label="Section view">' + modes.map(function(m,i){return '<option value="' + i + '">' + esc(m.label) + '</option>';}).join('') +
-      '</select></label></div>';
+      '<option value="lite">Static view</option></select></label></div>';
   }
 
   function create(host, key, opts) {
@@ -302,9 +343,24 @@
     host.classList.toggle('p3d-compact', compact);
     var guide, guideChange = false;
     var named = compact && window.ComponentGuide && window.ComponentData[key];
-    var parts = named ? window.ComponentGuide.parts(key,S.parts) : S.parts;
+    var exploded = !!(compact && opts.exploded && S.assembly);
+    var catalog = named ? window.ComponentGuide.parts(key,S.parts) : S.parts;
+    var parts = catalog;
+    if (exploded) {
+      host.classList.add('exploded');
+      const records = new Map(catalog.map(p => [p.n,p]));
+      parts = S.assembly.groups.map((group,i) => {
+        const ref = records.get(group.ref);
+        const at = group.at || ref.at;
+        const move = S.assembly.radial && Math.abs(at[1]) > Math.abs(at[0]) ?
+          [0,Math.sign(at[1])*group.move[0],0] : group.move;
+        return {n:String.fromCharCode(65+i),name:group.name,short:group.name,at,move,
+          text:'Select a component to inspect it in the assembled model.',
+          members:group.members.map(n => records.get(n))};
+      });
+    }
     var MODES = S.cutModes || CUT_MODES;
-    var defaultMode = S.defaultMode || 0, initial = MODES[defaultMode];
+    var defaultMode = exploded ? S.assembly.mode : S.defaultMode || 0, initial = MODES[defaultMode];
     var total = S.steps.reduce(function (a, s) { return a + s.d; }, 0);
     host.innerHTML =
       '<div class="p3d-stage">' +
@@ -341,8 +397,25 @@
     var selectCut = host.querySelector('.cut-select select');
     var stepOpen = host.querySelector('.step-open'), stepLabel = host.querySelector('.step-label');
     var pinBox = host.querySelector('.p3d-pins'), stepBox = host.querySelector('.p3d-steps');
+    var spreadControl;
+    if (exploded) {
+      stage.querySelector('.transport').hidden = true;
+      stage.querySelector('.cut-select').hidden = true;
+      stage.insertAdjacentHTML('beforeend',
+        '<label class="spread-control">Separation <input type="range" min="0" max="100" value="100" step="1" aria-label="Assembly separation"><output>100%</output></label>');
+      spreadControl = stage.querySelector('.spread-control input');
+      spreadControl.addEventListener('input', function() {
+        st.spread = Number(spreadControl.value)/100;
+        spreadControl.nextElementSibling.textContent = spreadControl.value+'%';
+        if (opts.onSpread) opts.onSpread(spreadControl.value);
+        poke();
+      });
+    }
     if (compact) {
-      selectCut.addEventListener('change', function () { setCut(+selectCut.value); });
+      selectCut.addEventListener('change', function () {
+        if (selectCut.value === 'lite') { if (opts.onLite) opts.onLite(); return; }
+        setCut(+selectCut.value);
+      });
       cutBtn.textContent = initial.label;
       pinBox.hidden = true;
       stepBox.hidden = true;
@@ -407,14 +480,22 @@
       b.focus({preventScroll:true});
       poke();
     }
+    function closeSelection() {
+      const i = st.sel;
+      if (i < 0) return;
+      select(i);
+      poke();
+      const target = pins[i].hidden ? host.querySelector('[data-p3d="expand"]') : pins[i];
+      target?.focus({preventScroll:true});
+    }
     function viewerKey(e) {
       if (e.key === 'Escape') {
         if (!stepBox.hidden) { steps(false); stepOpen.focus(); }
-        else if (st.sel >= 0) { select(st.sel); home(); poke(); }
+        else if (st.sel >= 0) closeSelection();
         else if (host.classList.contains('expanded')) expand(false);
       }
       if (e.key === 'Tab' && host.classList.contains('expanded')) {
-        var focusable = Array.from(host.querySelectorAll('button,select')).filter(function(el) {
+        var focusable = Array.from(host.querySelectorAll('button,select,input')).filter(function(el) {
           return el.tabIndex>=0 && el.offsetWidth && !el.classList.contains('off');
         });
         var first = focusable[0], last = focusable[focusable.length-1];
@@ -429,14 +510,23 @@
     var st = { yaw: S.cam.yaw, pitch: S.cam.pitch, manual: false, mode: defaultMode, cut: initial.cut, cutCur: initial.cut, qt: initial.qt, qtCur: initial.qt,
                zoom: 1, zoomCur: 1, tgt: [0, 0, 0], tgtCur: [0, 0, 0],
                run: !reduce, time: key === "tmb-pump" ? 6.2 : total * 0.4, phase: [0, 0, 0, 0], scale: 1, frames: 0, interval: 0, W: 0, H: 0, sel: -1, step: -1, running: false, raf: 0, last: 0, drawn: false };
-    if (Q) {
+    if (exploded) {
+      st.run = false;
+      st.manual = true;
+      st.spread = clamp(Number(opts.spread ?? 100),0,100)/100;
+      if (!Number.isFinite(st.spread)) st.spread = 1;
+      st.spreadCur = reduce ? st.spread : 0;
+      spreadControl.value = Math.round(st.spread*100);
+      spreadControl.nextElementSibling.textContent = spreadControl.value+'%';
+    }
+    if (Q && !exploded) {
       st.time = Q[0] || 0; st.frozen = true; st.manual = true;
       if (Q.length > 1) st.yaw = Q[1];
       if (Q.length > 2) st.pitch = Q[2];
       if (Q.length > 3 && MODES[Q[3]]) { st.mode = Q[3]; st.cut = st.cutCur = MODES[Q[3]].cut; st.qt = st.qtCur = MODES[Q[3]].qt; cutBtn.textContent = MODES[Q[3]].label; }
     }
 
-    if (!Q && opts && (opts.section || opts.side)) {
+    if (!exploded && !Q && opts && (opts.section || opts.side)) {
       var side = MODES.findIndex(function(m) { return m.section === (opts.section || 'side'); });
       if (side >= 0) {
         st.mode = side; st.cutCur = st.cut = MODES[side].cut; st.qtCur = st.qt = MODES[side].qt;
@@ -458,7 +548,7 @@
     playState();
     pins.forEach(function (el,i) { el.title = parts[i].name; });
     if (named) {
-      guide = window.ComponentGuide.mount(host,key,parts,pins,S.parts.length,function(section, group) {
+      guide = window.ComponentGuide.mount(host,key,parts,pins,exploded ? parts.length : S.parts.length,function(section, group) {
         if (st.sel >= 0) select(st.sel);
         if (compact) steps(false);
         const mode = MODES[st.mode];
@@ -475,14 +565,14 @@
         poke();
       });
       guide.section(MODES[st.mode].section);
-      labelParts(opts.labels == null ? !!MODES[st.mode].center : opts.labels);
+      labelParts(exploded || (opts.labels == null ? !!MODES[st.mode].center : opts.labels));
     }
     function init() {
       if (gl || failed) return !failed;
       try {
         gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' }) || cv.getContext('experimental-webgl');
         if (!gl) throw new Error('no WebGL');
-        prog = program(gl, HEAD + '\n' + S.glsl + '\n' + MAIN);
+        prog = program(gl, sceneShader(S,exploded));
         resolve = program(gl, RESOLVE);
         pixel = gl.getUniformLocation(resolve, 'pixel');
         color = gl.createTexture();
@@ -497,7 +587,7 @@
         var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        ['uRes', 'uT', 'uRo', 'uRi', 'uUp', 'uFw', 'uFl', 'uOrtho', 'uCut', 'uA', 'uB', 'uC', 'uFar'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+        ['uRes', 'uT', 'uRo', 'uRi', 'uUp', 'uFw', 'uFl', 'uOrtho', 'uCut', 'uA', 'uB', 'uC', 'uFar', 'uSpread'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
       } catch (e) {
         failed = true; gl = null;
         if (window.console) console.warn('Pais3D: ' + key + ' could not start', e);
@@ -536,6 +626,16 @@
       // a little air round the model at zoom 1; zooming moves the camera along its line of sight to the target
       var pad = compact && st.W > 680 && aspect < 2.6 && !host.classList.contains('expanded') ? 1.26 : 1.14;
       var bounds = MODES[st.mode].fit || S.fit;
+      if (exploded) {
+        const a = S.assembly, f = st.spreadCur;
+        bounds = {hw:S.fit.hw*(1-f)+a.hw*f,hh:S.fit.hh*(1-f)+a.hh*f};
+        // Let the long axis swing into the vertical frame while orbiting.
+        // Once a group is selected, retain the requested close-up.
+        if (st.sel < 0) {
+          const incline = Math.sin(yaw)*Math.sin(pitch) - Math.sin(S.cam.yaw)*Math.sin(S.cam.pitch);
+          bounds.hh += bounds.hw * (.8*Math.abs(incline) + .15*Math.abs(Math.sin(yaw-S.cam.yaw)));
+        }
+      }
       var D0 = FL * Math.max(1.14 * bounds.hh / 0.5, pad * (narrow && bounds.hwNarrow || bounds.hw) / (0.5 * aspect)), D = D0 / st.zoomCur, T = st.tgtCur;
       if (guide && !pinBox.hidden) {
         var space = guide.fit(st.W,st.H);
@@ -550,7 +650,7 @@
       var up = [ri[1] * fw[2] - ri[2] * fw[1], ri[2] * fw[0] - ri[0] * fw[2], ri[0] * fw[1] - ri[1] * fw[0]];
       return (st.cam = { ro: ro, fw: fw, ri: ri, up: up, D: D, D0: D0 });
     }
-    function levels() { return st.keep ? operating : S.levels(st.sequence % total, total); }
+    function levels() { return exploded ? S.levels(0,total) : st.keep ? operating : S.levels(st.sequence % total, total); }
     function stepAt() {
       if (st.keep) return { i: S.steps.length - 1, k: 1 };
       var tt = st.sequence % total, acc = 0;
@@ -563,6 +663,8 @@
     }
     // A pin may ride a moving assembly. Project the same phase that the shader received.
     function position(part, lv) {
+      if (exploded) return part.at.map((x,i) => x + st.spreadCur*part.move[i]);
+      if (part.atFull && st.cutCur > .6 && st.qtCur < .4) return part.atFull;
       return part.track ? part.track(st.phase, st.time, lv, st.cutCur > .6 && st.qtCur < .4) : part.at;
     }
     function hud(C, lv) {
@@ -608,6 +710,7 @@
         el.classList.toggle('off',hidden);
         if (compact) el.tabIndex = hidden ? -1 : 0;
       });
+      if (exploded) return;
       if (st.keep && st.step === S.steps.length - 1) return;
       var s = stepAt();
       if (s.i !== st.step) {
@@ -624,6 +727,11 @@
       st.cutCur += (st.cut - st.cutCur) * Math.min(1, dt * 5); st.qtCur += (st.qt - st.qtCur) * Math.min(1, dt * 5);
       if (Math.abs(st.cut - st.cutCur) < .004) st.cutCur = st.cut;
       if (Math.abs(st.qt - st.qtCur) < .004) st.qtCur = st.qt;
+      if (exploded) {
+        st.spreadCur += (st.spread-st.spreadCur)*(reduce ? 1 : Math.min(1, dt*7));
+        if (Math.abs(st.spread-st.spreadCur)<.002) st.spreadCur=st.spread;
+        if (st.sel >= 0) st.tgt = position(parts[st.sel]);
+      }
       var ez = Math.min(1, dt * 9);
       st.zoomCur += (st.zoom - st.zoomCur) * ez;
       for (var j = 0; j < 3; j++) st.tgtCur[j] += (st.tgt[j] - st.tgtCur[j]) * ez;
@@ -635,6 +743,7 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER,target);
       }
       gl.viewport(0, 0, cv.width, cv.height);
+      if (exploded) gl.uniform1f(U.uSpread, st.spreadCur);
       gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uT, st.time);
       gl.uniform3fv(U.uRo, C.ro); gl.uniform3fv(U.uRi, C.ri); gl.uniform3fv(U.uUp, C.up); gl.uniform3fv(U.uFw, C.fw);
       gl.uniform1f(U.uOrtho, MODES[st.mode].side ? C.D / FL : 0);
@@ -672,7 +781,7 @@
         }
       }
       draw(dt);
-      if ((!st.run || st.frozen) && st.drawn && Math.abs(st.cut - st.cutCur) + Math.abs(st.qt - st.qtCur) + Math.abs(st.zoom - st.zoomCur) +
+      if ((!exploded || st.spread === st.spreadCur) && (!st.run || st.frozen) && st.drawn && Math.abs(st.cut - st.cutCur) + Math.abs(st.qt - st.qtCur) + Math.abs(st.zoom - st.zoomCur) +
           Math.abs(st.tgt[0] - st.tgtCur[0]) + Math.abs(st.tgt[1] - st.tgtCur[1]) + Math.abs(st.tgt[2] - st.tgtCur[2]) < 0.004 && !st.dirty) { st.running = false; return; }
       st.dirty = false;
       st.raf = requestAnimationFrame(frame);
@@ -748,7 +857,7 @@
       rows.forEach(function (el, k) { el.classList.toggle('on', k === st.sel); });
       if (guide) guide.select(st.sel);
       var p = parts[st.sel];
-      if (opts && opts.onPart) opts.onPart(p && p.n);
+      if (!exploded && opts && opts.onPart) opts.onPart(p && p.n);
       detail.innerHTML = p ? '<b>' + esc(p.n) + ' · ' + esc(p.name) + '</b>' + esc(p.text) : '';
       if (p && p.cut) {   // open the model far enough to show the part
         var need = function (m) { return m.cut && (p.cut !== 'full' || !m.qt); };
@@ -756,6 +865,12 @@
       }
       if (p) {
         focus(p);
+        if (exploded) {
+          const buttons = p.members.map(part =>
+            '<button type="button" data-assembled="' + esc(part.n) + '">' + esc(part.short) + '</button>').join('');
+          detail.insertAdjacentHTML('beforeend','<span class="part-related">'+buttons+'</span>');
+          detail.scrollTop = 0;
+        }
         if (p.parent) {
           detail.insertAdjacentHTML('beforeend',
             '<span class="part-origin" data-basis="' + p.basis + '">' +
@@ -774,7 +889,7 @@
             esc(key) + '" data-refnum="' + esc(p.n) + '">' + (ideas.length ? 'Compare materials' : 'Materials &amp; evidence') +
             ' <span aria-hidden="true">↗</span></button>');
         }
-        if (compact && guide) {
+        if (compact && guide && !exploded) {
           const related = parts.map((item,idx) => item.parent === (p.parent || p.n) && p.n !== item.n ?
             '<button type="button" data-related="' + idx + '">' + esc(item.short) + '</button>' : '').join('');
           if (related) detail.insertAdjacentHTML('beforeend','<span class="part-related">' + related + '</span>');
@@ -791,6 +906,9 @@
       if (!t) return;
       var part = t.closest('[data-part]'), stepB = t.closest('[data-step]'), b = t.closest('[data-p3d]');
       if (part) { select(+part.getAttribute('data-part')); poke(); }
+      else if (t.closest('[data-assembled]')) {
+        window.Hero3D.locate(key,t.closest('[data-assembled]').dataset.assembled);
+      }
       else if (t.closest('[data-related]')) {
         inspectPart(parts[+t.closest('[data-related]').dataset.related].n);
         detail.querySelector('[data-p3d="unpin"]').focus({preventScroll:true});
@@ -812,10 +930,15 @@
         }
         else if (act === 'labels') labelParts(pinBox.hidden,true);
         else if (act === 'expand') expand(!host.classList.contains('expanded'));
-        else if (act === 'unpin') { select(st.sel); poke(); }
+        else if (act === 'unpin') closeSelection();
         else if (act === 'keep') setKeep(!st.keep);
         else if (act === 'run') { st.run = !st.run; playState(); poke(); }
-        else if (act === 'reset') { st.yaw = S.cam.yaw; st.pitch = S.cam.pitch; st.manual = false; home(); if (st.sel >= 0) select(st.sel); setCut(defaultMode); }
+        else if (act === 'reset') {
+          if (exploded) {
+            spreadControl.value=100;
+            spreadControl.dispatchEvent(new Event('input'));
+          }
+          st.yaw = S.cam.yaw; st.pitch = S.cam.pitch; st.manual = exploded; home(); if (st.sel >= 0) select(st.sel); setCut(defaultMode); }
         else if (act === 'zin') zoomBy(1.4);
         else if (act === 'zout') zoomBy(1 / 1.4);
       }
@@ -911,7 +1034,7 @@
   function bench(key, w, h) {
     var S = SCENES[key], c = document.createElement('canvas'); c.width = w = w || 64; c.height = h = h || 64;
     var gl = c.getContext('webgl'), t0 = performance.now(), px = new Uint8Array(4);
-    var p = program(gl, HEAD + '\n' + SCENES[key].glsl + '\n' + MAIN);
+    var p = program(gl, sceneShader(SCENES[key],false));
     gl.useProgram(p);
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);

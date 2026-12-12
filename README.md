@@ -12,6 +12,12 @@ The [TMB collection](https://damianotobasco.github.io/tmbspaceships-archive/?viz
 
 With **Labels** on, use the arrows beneath a model to move through groups. The menu between the arrows lists every group and individual component. Select a name to focus on its location, read its description and explore related parts. Copy the URL to share the selected part, such as the [filament heater](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=3d&keep=on&part=9b) or [wire feed](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=3d&keep=on&part=9c).
 
+In [**Exploded** view](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=exploded&spread=100), drag **Separation** from 0% to 100% to see how the assemblies fit together. Select a group, then a part to inspect it in the assembled model. The 51 groups across the collection and their travel distances are illustrative. The drawings leave the disassembly sequence unspecified.
+
+Use **Compare** to [inspect the filament heater beside the original sketch](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=compare&section=inlet&part=9b&keep=on). Selecting a part zooms to the corresponding area of the four available TMB sketches. The Fusion Drive uses the archive illustration. On a Pais model, use the sheet menu to choose a patent drawing. You can pan and zoom the drawing independently.
+
+Choose **Static view** in the section menu to browse parts using a still image. This view opens automatically when WebGL is unavailable. Shared part links still open the corresponding description.
+
 Select **Keep on** in a 3D viewer to watch the fully active model continuously. Pause and play still work. Toggle **Keep on** again to resume the original sequence, or choose a step to go straight to it. The main viewer keeps the setting when you change models or share the URL. [Watch the pump in continuous operation](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=3d&keep=on).
 
 The first four TMB reconstructions follow drawings in archive posts 0566, 0712, 0403 and 1474. The fusion drive is based on the archive’s own illustration. The Pais collection follows the patent drawings and reference numbers in the accompanying patent library. All models interpret conceptual sources. Relative positions follow the drawings where possible. Unspecified dimensions, finishes and fittings are illustrative, and the animations do not establish physical performance.
@@ -21,6 +27,10 @@ The WebGL renderer in `assets/pais3d.js` uses signed distance fields defined in 
 Run `node --test tests/*.test.cjs` after editing a scene. The motion tests sample a full cycle and continuous playback, including moving labels. In a WebGL browser, check the opening view, each section and the transition from a paused frame to **Keep on**. The **Plasma Modulator** opens in **Diaphragm cut** and the **Fusion Drive** in **Quarter cut** to expose their inlets.
 
 ## Engineering reference
+
+**Find a part** searches all 218 entries across both collections by name, identifier or material, including suggested materials. Open a match in the viewer or read its engineering entry.
+
+In **Engineering details**, open [**Research & evidence**](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&details=research) for established physics, related experiments, the design's conjecture and the evidence needed to assess it. Choose **Guide PDF** to download an illustrated reference for the current design. The [pump guide](engineering/tmb-pump.pdf) includes labeled views and links back to the online component records.
 
 Open **Engineering details** under a model title, or choose **Compare materials** or **Materials & evidence** from a 3D label. The reference covers 97 entries across ten designs. Search within a design or filter by the evidence for a material or working medium. Each entry describes the intended role, a source location and what is uncertain. **Show in 3D** opens the relevant section and selects the matching label.
 
@@ -37,6 +47,10 @@ TMB entries use the archive’s own label numbers. The first four designs link t
 Named callouts live in `assets/component-data.js`. Their positions use the same local coordinates as each scene. The component tests check group membership, source status, moving anchors and links to the main register.
 
 The source entries in `assets/engineering-data.js` and editorial suggestions in `assets/material-ideas.js` share the same scene IDs and part numbers. The CSV keeps the evidence fields separate from each suggestion, rationale, limitation and property link. Run `node --test tests/engineering.test.cjs` to check coverage, source references, crop bounds and patent passage links after editing the data.
+
+### Regenerating the stills and guides
+
+Serve the repository root with `python3 -m http.server 8392 --bind 127.0.0.1`. The export tools use Chrome, Node and Playwright. The PDF builder also uses Python 3.10+ with `reportlab`, `pillow`, `pypdf` and `fonttools[woff]`. From a second terminal in the repository root, run `node tools/render-assemblies.cjs` for the static views and `python3 tools/build-references.py` for the guides. Run `node --test tests/*.test.cjs` to check the new files.
 
 ## Reading the ion pump drawing
 

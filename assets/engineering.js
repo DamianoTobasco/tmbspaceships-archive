@@ -48,6 +48,7 @@
       '<div class="ref-copy"><div class="ref-sources">' + sourceLinks() + '</div>' +
       '<h3>Proposed operation</h3><p>' + esc(note.overview) + '</p>' +
       '<h3>Reading the drawing</h3><p>' + esc(note.reading) + '</p>' +
+      (window.Research?.render(info.key) || '') +
       '<details class="ref-gaps"' + (matchMedia('(min-width: 821px)').matches ? ' open' : '') + '>' +
       '<summary>What’s missing for fabrication' + expand + '</summary><ul>' +
       note.gaps.map(gap => '<li>' + esc(gap) + '</li>').join('') + '</ul></details>' +
@@ -174,6 +175,8 @@
     const type = info.filing ? (info.filing.gp.endsWith('A1') ? 'Application · ' : 'Patent · ') : '';
     dialog.innerHTML = '<header class="ref-top"><div><div class="ref-kicker">Engineering reference <span>' + type + esc(info.id) + '</span></div>' +
       '<h2 id="ref-title">' + esc(info.title) + '</h2></div>' +
+      '<a class="guide-pdf" href="engineering/' + info.key + '.pdf" download aria-label="Download illustrated engineering guide PDF" title="Download illustrated engineering guide">' +
+      download + '<span>Guide </span>PDF</a>' +
       '<a class="ref-export" download="' + info.key + '-reference.csv" aria-label="Download all entries as CSV" title="Download all entries as CSV">' +
       download + '<span>Export </span>CSV</a><button class="ref-close" autofocus aria-label="Close engineering reference">' + close + '</button></header>' +
       '<div class="ref-body">' + overview(note) + register(selected) + '</div>';
@@ -182,7 +185,12 @@
     rows.forEach((p,i) => { p.el = elements[i]; });
     filter();
     dialog.showModal();
-    updateLink(explicit < 0 ? null : number);
+    const research = $('.ref-research');
+    if (number === 'research' && research) {
+      research.open = true;
+      research.scrollIntoView({block:'start'});
+    }
+    updateLink(explicit < 0 && number !== 'research' ? null : number);
     if (explicit >= 0) {
       const row = rows[explicit].el;
       const feature = Array.from(row.querySelectorAll('[data-feature]')).find(el => el.dataset.feature === number);
@@ -238,6 +246,9 @@
     const control = e.target.closest('[data-engineering]');
     if (control) show(viewer.reference(control.dataset.engineering || undefined), control.dataset.refnum);
   });
-  const request = new URLSearchParams(location.search).get('details');
+  window.EngineeringReference = {show};
+  // A shared part remains readable even on hardware without WebGL.
+  const params = new URLSearchParams(location.search);
+  const request = params.get('details') || (!viewer.reference().canLocate && params.get('part'));
   if (request && !document.querySelector('dialog[open]')) show(viewer.reference(), request);
 })();

@@ -20,6 +20,14 @@
     cam: { yaw: 0.23, pitch: 0.15, sway: 0.16, yawNarrow: 0.55 },
     fit: { hw: 1.85, hh: 1.2, hwNarrow: 1.7 },
     cutModes: [{ label: 'Half section', cut: 1, qt: 0 }, { label: 'Closed shell', cut: 0, qt: 0 }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { hw: 3.68, hh: 1.55, mode: 0, groups: [
+      {"name": "Shell", "move": [-1.82, 0, -0.24], "ref": "100", "members": ["100", "105", "106", "100a"]},
+      {"name": "Cavities", "move": [1.31, 0.14, 0], "ref": "300", "members": ["200", "300", "301"]},
+      {"name": "End emitters", "move": [1.79, 0, 0], "ref": "400", "members": ["400", "400a"]},
+      {"name": "Drive & support", "move": [1.79, 0, 0], "ref": "800", "members": ["600", "800", "800a", "800b", "600a"]},
+      {"name": "Wiring & source", "move": [1.79, -0.74, 0], "ref": "500", "members": ["500", "500a", "700", "700a", "700b", "700c"]}
+    ] },
     glsl: [
       '#define FAR 14.0',
       '#define GLOWK 2.6',
@@ -47,18 +55,22 @@
       'float loom(vec3 p,vec3 a,vec3 b){vec3 v=b-a,w=p-a; return length(w-v*clamp(dot(v,w)/dot(v,v),0.0,1.0))-0.012;}',
       'const vec3 supply=vec3(0.68,-0.36,-0.94);',
       'float gE; float gW;',                                                              // shell and cavity distances at the point just mapped, reused by the glow
-      'vec2 map(vec3 p){',
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       '  float cz=cutD(p); float e=ell(p,EL); gE=e;',
       '  float vib=uA.y*0.0014*sin(atan(p.z,p.x)*26.0+uT*31.0)*sin(p.y*30.0-uT*21.0);',
       '  vec2 res=vec2(max(max(e-vib,-(e+TS)),cz),1.0);',                                   // gas-filled shell 100
+      '  marked(res,1.); p=placed(world,2.);',
       '  vec3 qa=frameA(p); vec3 qb=frameB(p);',
       '  float d=min(wedge(qa,0.98,0.36),wedge(qb,0.86,0.44)); gW=d; if(d<res.x) res=vec2(d,2.0);',   // acoustic resonant cavities 300
       '  if(d<0.2){ d=min(sgens(qa,0.98,0.36),sgens(qb,0.86,0.44)); if(d<res.x) res=vec2(d,3.0); }',
       // Emitters sit within the rim. Faceplates and concentric shaft shoulders meet the support rails.
+      '  marked(res,2.); p=placed(world,3.);',
       '  vec3 m=vec3(abs(p.x)-1.565,p.y,p.z);',
       '  d=(abs(m.x)+abs(m.y)*0.48+abs(m.z)*0.5-0.037)*0.56;',
       '  d=min(d,cylX(m+vec3(0.037,0.0,0.0),0.07,0.01)-0.003);',
       '  if(d<res.x) res=vec2(d,4.0);',
+      '  marked(res,3.); p=placed(world,4.);',
       '  vec3 stem=vec3(p.x-sign(p.y)*AX,abs(p.y),p.z);',
       '  d=min(length(p)-0.13,ann(p,0.116,0.136,-0.024,0.024)-0.004);',
       '  d=min(d,cylY(stem-vec3(0.0,0.17,0.0),0.022,0.076));',
@@ -69,6 +81,7 @@
       '  d=min(d,sdRBox(vec3(abs(abs(p.x)-0.8)-0.609,p.y,p.z),vec3(0.027,0.052,0.054),0.006));',
       '  if(d<res.x) res=vec2(d,6.0);',
       // FIG. 1 source and cable route. Set the source back in depth to clear the lower rotating cavity.
+      '  marked(res,4.); p=placed(world,5.);',
       '  d=cylX(p,0.012,1.54);',
       '  vec3 a=vec3(0.05,-0.177,-0.082); vec3 b=vec3(supply.x,-0.177,supply.z);',
       '  d=min(d,loom(p,vec3(0.03,-0.065,-0.044),a));',
@@ -80,6 +93,7 @@
       '  d=sdRBox(box,vec3(0.145,0.091,0.105),0.009);',
       '  d=min(d,cylY(vec3(box.x,abs(box.y)-0.104,box.z),0.025,0.014)-0.002);',
       '  if(d<res.x) res=vec2(d,8.0);',
+      '  marked(res,5.);',
       '  return res;',
       '}',
       'float glowStep(vec3 p){ float e=gE;',

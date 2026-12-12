@@ -18,6 +18,14 @@
     cam: { yaw: 0.36, pitch: 0.23, sway: 0.16, yawNarrow: 0.27 },
     fit: { hw: 2.27, hh: 1.08, hwNarrow: 1.98 },
     cutModes: [{ label: 'Half section', cut: 1, qt: 0 }, { label: 'Quarter cut', cut: 1, qt: 1 }, { label: 'Skin on', cut: 0, qt: 0 }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { hw: 2.12, hh: 1.87, mode: 0, groups: [
+      {"name": "Hull", "move": [0, 1.04, -0.52], "ref": "10a", "members": ["10a", "2c"]},
+      {"name": "Diaphragms", "move": [0, 0.035, 0.05], "ref": "2", "members": ["2", "2a", "2b", "3", "3a"]},
+      {"name": "Antennas", "move": [0, -0.95, 0.81], "ref": "1", "members": ["1", "1a"]},
+      {"name": "Control modules", "move": [0, -0.08, 0], "ref": "5", "members": ["4", "5", "6", "7", "8"]},
+      {"name": "Gas circuit", "move": [0, -1.26, -0.08], "ref": "9", "members": ["9", "9a", "9b", "9c", "9d", "9e", "9f"]}
+    ] },
     glsl: [
       '#define FAR 15.0',
       '#define GLOWK 1.25',
@@ -33,10 +41,13 @@
       '  d=min(d,sdRBox(p-vec3(0.0,0.0,b.z),vec3(b.xy-0.012,0.012),0.009));',
       '  addPart(h,d,id);',
       '}',
-      'vec2 map(vec3 p){',
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       '  float cz=cutD(p),dp=pill(p),ax=abs(p.x),r=length(p.yz);',
+      '#ifndef EXPLODED',
       '  if(dp>0.08)return vec2(dp-0.035,1.0);',
       // Hollow end apertures and circumferential joining bands.
+      '#endif',
       '  float shell=max(abs(dp+0.014)-0.014,0.143-r);',
       '  float band=ringSection(ax-HX,r-RF+0.014,vec2(0.038,0.028),0.007);',
       '  band=min(band,ringSection(ax-0.4,r-RF+0.018,vec2(0.016,0.024),0.004));',
@@ -45,6 +56,8 @@
       // Paired 4130 annular diaphragms and concentric drive windings.
       // The inner opening and magnet travel together, but the thin outer
       // edge seats in the fixed support ring throughout the stroke.
+      '  marked(h,1.); p=placed(world,2.);',
+      '  ax=abs(p.x); r=length(p.yz); cz=cutD(p);',
       '  float x=ax-1.53-strokeX()*(1.0-smoothstep(0.205,0.37,r));',
       '  float profile=x+0.011*cos(r*121.0);',
       '  float d=max(0.55*abs(profile)-0.006,abs(r-0.262)-0.129);',
@@ -62,10 +75,14 @@
       '  d=min(d,ringSection(ax-1.734,r-0.166,vec2(0.05,0.032),0.009));',
       '  addPart(h,max(d,cz),7.0);',
       // Opposed antenna tips sit inside the end openings.
+      '  marked(h,2.); p=placed(world,3.);',
+      '  ax=abs(p.x);',
       '  d=cylX(vec3(ax-1.397,p.yz),0.03,0.337)-0.006;',
       '  d=min(d,cylX(vec3(ax-1.152,p.yz),0.084,0.096)-0.009);',
       '  d=min(d,cylX(vec3(abs(ax-1.36)-0.07,p.yz),0.049,0.029)-0.004);',
       '  addPart(h,d,4.0);',
+      '  marked(h,3.); p=placed(world,4.);',
+      '  ax=abs(p.x);',
       '  if(ax<1.45){',
       '    vec3 q=vec3(ax-0.785,p.yz);',
       '    moduleBox(h,q,vec3(0.307,0.147,0.177),5.0);',
@@ -77,6 +94,8 @@
       '    d=min(d,sdRBox(p-vec3(-0.779,0.195,-0.132),vec3(0.172,0.077,0.038),0.008));',
       '    addPart(h,d,7.0);',
       // Upper propane and lower helium reservoirs with feed lines and collars.
+      '  marked(h,4.); p=placed(world,5.);',
+      '  ax=abs(p.x);',
       '    vec3 t=vec3(p.x-0.853,abs(p.y)-0.392,p.z);',
       '    d=cylX(t,0.045,0.324)-0.027;',
       '    addPart(h,d,6.0);',
@@ -98,6 +117,7 @@
       '    d=min(d,cylZ(vec3(p.x-1.205,abs(p.y)-0.23,p.z),0.046,0.041)-0.005);',
       '    addPart(h,d,9.0);',
       '  }',
+      '  marked(h,5.);',
       '  return h;',
       '}',
       'float glowStep(vec3 p){',

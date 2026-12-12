@@ -1,0 +1,168 @@
+/* Drawing, exploded assembly and comparison controls. */
+#hero .view-switch button {padding-inline:13px;gap:7px}
+#hero[data-layout=exploded] #modelSummary {font-size:14px}
+#hero .spread-control {display:flex;gap:12px;align-items:center;position:absolute;z-index:5;left:var(--inset);bottom:22px;
+  color:#dcebf6;background:#0b1422ed;border:1px solid #98c8ea42;border-radius:9px;height:43px;
+  font:500 13px/1 var(--sans);padding:0 15px;cursor:auto}
+.spread-control input {accent-color:var(--ion);cursor:ew-resize;width:clamp(120px,16vw,222px);height:35px;touch-action:none}
+.spread-control output {min-width:4ch;font:500 12px var(--mono);color:var(--ion);text-align:right}
+#hero .exploded .orbit-hint {display:none}
+#hero .hero3d.exploded.named-view .p3d-stage {--foot:75px}
+#engineering .guide-pdf {color:var(--ice);background:#113146;border-color:#80d6ff54}
+@media(max-width:940px){
+  #hero .view-switch button {padding-inline:9px;gap:5px;font-size:12.5px}
+  #hero .view-switch button svg {display:none}
+  #hero .worktop {gap:6px}
+}
+@media(min-width:681px) and (max-width:815px){
+  #hero .worktop .model-title {min-width:0}
+  #hero .view-switch button {padding-inline:6px;font-size:12px}
+  #hero h1 {font-size:26px}
+  #hero #modelSummary {font-size:13px}
+}
+@media(max-width:680px){
+  #hero .worktop {flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px}
+  #hero .view-switch {position:static;display:grid;grid-template-columns:repeat(4,1fr);padding:3px}
+  #hero .view-switch button {justify-content:center;padding:0 2px;font-size:12px;height:32px}
+  #hero h1 {margin:0}
+  #hero[data-viz="3d"] {grid-template-rows:188px minmax(var(--mobile-stage),auto) auto}
+  #hero[data-viz="bp"] {grid-template-rows:164px clamp(355px,55svh,500px) auto}
+  #hero[data-layout=exploded] #modelSummary {font-size:12.5px}
+  #hero .spread-control {bottom:12px;left:50%;transform:translateX(-50%);height:38px;gap:9px;width:calc(100% - 32px);max-width:410px}
+  .spread-control input {flex:1;min-width:0}
+  .hero3d.exploded .display-tools {bottom:60px;right:calc(50% + 45px)}
+  #hero .hero3d.exploded .display-tools>button {width:92px;font-size:12px;justify-content:center}
+  #hero .hero3d.exploded:not(.expanded) .p3d-stage {padding:calc(var(--mobile-stage) - 108px) 0 108px}
+  #hero .hero3d.exploded:not(.expanded) .p3d-stage :is(.p3d-cv,.p3d-pins) {height:calc(var(--mobile-stage) - 108px)}
+}
+@media(max-width:480px){
+  #engineering .ref-top {display:grid;grid-template-columns:1fr auto auto}
+  #engineering .ref-top>div {grid-column:1/3}
+  #engineering .ref-close {grid-column:3;grid-row:1}
+  #engineering :is(.ref-export,.guide-pdf) {height:30px}
+  #engineering :is(.ref-export,.guide-pdf) span {display:inline}
+  #engineering .guide-pdf {justify-self:start}
+  #engineering .ref-export:last-of-type {grid-column:2/4;justify-self:end}
+}
+
+/* Independent original drawing beside a fully interactive model. */
+#hero[data-layout=compare] {grid-template-rows:178px auto auto}
+#stage.comparison {
+  --compare-height:clamp(454px,54vh,708px);display:grid;align-items:stretch;
+  grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:16px;
+  margin-inline:var(--inset);margin-bottom:18px
+}
+#stage.comparison :is(.hero3d:not(.expanded),.still-model) {
+  --inset:12px;position:relative;min-width:0;min-height:var(--compare-height);
+  border:1px solid #99c4f22b;border-radius:13px;background:#0a101d52
+}
+.sheet-view {position:relative;display:flex;flex-direction:column;align-self:start;width:100%;height:var(--compare-height);
+  border:1px solid #9bc1e942;background:#0b1523;overflow:hidden;border-radius:13px;min-width:0}
+.sheet-bar,.sheet-caption {display:flex;gap:9px;align-items:center;padding:0 12px;color:#b3c6d9;font:500 13px/1.3 var(--sans)}
+.sheet-bar {min-height:47px}
+.sheet-bar strong {color:#eef6ff;font-weight:500}
+.sheet-bar select {min-width:0;font:500 12.5px var(--sans);color:var(--ice);background:#142438;border:1px solid #7ecdef40;
+  border-radius:6px;cursor:pointer;height:30px;padding-inline:5px}
+.sheet-bar>div {margin-left:auto;display:flex;align-items:center;gap:3px}
+.sheet-bar :is(a,button) {display:grid;place-items:center;background:transparent;border:0;color:#dce9fa;border-radius:6px;width:32px;height:33px;cursor:pointer;padding:0}
+.sheet-bar svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sheet-bar :is(a,button):hover {color:var(--ice);background:#254260}
+.sheet-bar button:disabled {opacity:.4;cursor:auto}
+.sheet-caption {justify-content:space-between;min-height:38px;font-size:12.5px;font-weight:400;padding-block:6px}
+.sheet-caption output {font:500 11px var(--mono);color:var(--ice)}
+.paper {flex:1;position:relative;overflow:hidden;user-select:none;cursor:zoom-in;background:#e8e8e7}
+.archive-art .paper {background:#101a29}
+.paper:focus-visible {outline:2px solid var(--ion);outline-offset:-3px}
+.paper.magnified {cursor:grab;touch-action:none}
+.paper.magnified:active {cursor:grabbing}
+.paper img {position:absolute;top:50%;left:50%;max-width:none;max-height:none;height:auto;pointer-events:none}
+#stage.comparison .hero3d:not(.expanded) .orbit-hint {display:none}
+#stage.comparison .hero3d:not(.expanded) .step-label small {display:none}
+@media(min-width:681px) {
+  #stage.comparison .hero3d:not(.expanded) .p3d-stage {
+    --cap:10px;--foot:74px;--start:10px;--end:54px;--pane:0px;
+    height:var(--compare-height)
+  }
+  #stage.comparison .hero3d.named-view:not(.expanded) .p3d-stage {--foot:123px}
+  #stage.comparison .hero3d:not(.expanded) .p3d-stage :is(.p3d-pins,.p3d-cv) {
+    left:var(--start);width:calc(100% - var(--start) - var(--end));top:var(--cap);
+    height:calc(100% - var(--cap) - var(--foot))
+  }
+  #stage.comparison .hero3d:not(.expanded) .component-nav {bottom:70px}
+  #stage.comparison .hero3d:not(.expanded) :is(.transport,.display-tools) {bottom:13px;gap:6px}
+  #stage.comparison .hero3d:not(.expanded) .camera-tools {right:9px}
+  #stage.comparison .hero3d:not(.expanded) :is(.p3d-steps,.p3d-detail) {
+    top:calc(100% + 8px);bottom:auto;left:0;width:100%;max-width:100%;max-height:192px;overflow:auto
+  }
+  #stage.comparison:has(.hero3d:not(.expanded) :is(.p3d-detail:not(:empty),.p3d-steps:not([hidden]))) {padding-bottom:206px}
+  #stage.comparison .hero3d:not(.expanded) :is(.keep-on,.cut-select,.display-tools>button,.playback .step-open) {font-size:12px;padding-inline:9px;gap:5px}
+  #stage.comparison .hero3d:not(.expanded) .step-label {display:block;max-width:clamp(60px,calc(50vw - 419px),145px);text-overflow:ellipsis;overflow:hidden}
+}
+@media(min-width:941px) and (max-width:1190px){
+  #stage.comparison .hero3d:not(.expanded) .display-tools>button {font-size:0;gap:0}
+  #stage.comparison .hero3d:not(.expanded) .keep-on {width:auto;padding:0 8px}
+  #stage.comparison .hero3d:not(.expanded) .playback [data-p3d=run] {width:31px}
+}
+@media(max-width:940px){
+  #stage.comparison {grid-template-columns:minmax(0,1fr);gap:12px;--compare-height:408px}
+  .sheet-view {height:clamp(275px,60vw,400px)}
+}
+@media(max-width:680px){
+  #hero[data-layout=compare] {grid-template-rows:188px auto auto}
+  #stage.comparison {--compare-height:var(--mobile-stage);margin-inline:8px;margin-bottom:10px}
+  #stage.comparison .hero3d:not(.expanded) {--inset:8px}
+  .sheet-bar {padding:0 8px;gap:5px;font-size:12px}
+  .sheet-bar :is(a,button) {width:30px}
+  .sheet-bar select {padding:0 2px;font-size:12px}
+  .sheet-caption {font-size:11.5px;min-height:32px}
+  #stage.comparison .hero3d:not(.expanded) .step-label {max-width:calc(100vw - 348px)}
+}
+@media(max-width:389px) {
+  .sheet-bar:has(select) strong {display:none}
+}
+/* The same register is always reachable without a graphics context. */
+#hero .still-model {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:12px 12px 18px}
+#hero .still-model img {flex:1;min-height:0;min-width:0;max-width:95%;object-fit:contain}
+.still-tools {display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#adbbcc;font:400 13px var(--sans)}
+.still-tools :is(select,button) {padding:8px 10px;border-radius:7px;border:1px solid #7ecdf34a;
+  color:var(--ice);background:#0f1d2d;cursor:pointer;max-width:min(72vw,275px);font:500 13px var(--sans)}
+@media(max-width:680px) {
+  .still-tools {gap:6px}
+  .still-tools>span {width:100%}
+  #hero .still-model {height:var(--mobile-stage)}
+  .still-tools select {max-width:60vw}
+}
+/* Short displays need the caption next to the object instead of over it. */
+@media(max-width:680px) {
+  #hero .hero3d.exploded.expanded .p3d-stage :is(.p3d-cv,.p3d-pins) {height:calc(100% - 108px)}
+  #hero .hero3d.exploded.expanded:has(.p3d-detail:not(:empty)) .p3d-stage :is(.p3d-cv,.p3d-pins) {height:calc(100% - 238px)}
+  #hero .hero3d.exploded.expanded .p3d-detail {bottom:108px}
+}
+@media(max-width:680px) and (max-height:450px) and (orientation:landscape) {
+  #hero .hero3d.expanded {--lift:108px}
+  #hero .hero3d.expanded.named-view:not(.exploded) {--lift:156px}
+  #hero .hero3d.p3d-compact.expanded:has(.p3d-detail:not(:empty),.p3d-steps:not([hidden])) .p3d-stage :is(.p3d-cv,.p3d-pins) {
+    left:44%;width:56%;height:calc(100% - var(--lift))
+  }
+  #hero .hero3d.expanded :is(.p3d-detail,.p3d-steps) {width:40%;bottom:var(--lift);max-height:calc(100% - var(--lift) - 10px)}
+}
+@media(min-width:1151px) and (min-aspect-ratio:7/5) {
+  #hero #stage:not(.comparison) .still-model {padding-top:66px}
+  #hero[data-layout=compare]:has(.close-up) .model-title {display:flex;gap:7px;align-items:flex-start}
+  #hero[data-layout=compare]:has(.close-up) h1 {font-size:clamp(34px,3.15vw,54px)}
+  #hero[data-layout=compare]:has(.close-up) #modelSummary {display:block}
+}
+@media(min-width:681px) {
+  #stage.comparison .hero3d:not(.expanded) .p3d-stage {overflow:visible}
+}
+@media(min-width:941px) {
+  #stage.comparison:has(.hero3d:not(.expanded) :is(.p3d-detail:not(:empty),.p3d-steps:not([hidden]))) {
+    --compare-height:clamp(365px,43vh,560px)
+  }
+  #stage.comparison .hero3d:not(.expanded) :is(.p3d-detail,.p3d-steps) {
+    left:auto;right:-1px;width:calc((100% + 2px) / .56 + 16px);max-width:none
+  }
+  #stage.comparison .hero3d:not(.expanded) :is(.part-origin,.part-material) {padding-top:6px;margin-top:6px}
+  #stage.comparison .hero3d:not(.expanded) .part-origin {display:inline-block;border:0;margin:0 10px;padding-top:0}
+  #stage.comparison .hero3d:not(.expanded) .part-reference {display:inline-flex;margin:0 0 0 12px}
+}

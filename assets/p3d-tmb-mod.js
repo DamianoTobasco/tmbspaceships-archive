@@ -24,6 +24,15 @@
     fit: { hw: 2.73, hh: 1.185, hwNarrow: 2.54 },
     defaultMode: 2,
     cutModes: [{ label: 'Plume in section', cut: 1, qt: 0 }, { label: 'Whole plume', cut: 0, qt: 0 }, { label: 'Diaphragm cut', cut: 1, qt: 1 }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { hw: 3.05, hh: 1.67, mode: 0, groups: [
+      {"name": "Diaphragm", "move": [-1.25, 0, 0], "ref": "1", "members": ["1", "1a"]},
+      {"name": "Rim & fasteners", "move": [-0.68, 0, 0], "ref": "1b", "members": ["1b", "1c"]},
+      {"name": "Magnet & coils", "move": [-0.26, 0, 0], "ref": "3", "members": ["3", "3a", "3b"]},
+      {"name": "Antenna", "move": [-1.68, 0, 0], "ref": "2", "members": ["2"]},
+      {"name": "Feed & insulation", "move": [0.28, -0.48, 0.17], "ref": "5", "members": ["5", "5a", "5b", "6"]},
+      {"name": "Support frame", "move": [0.42, 0.48, -0.16], "ref": "4", "members": ["4", "4a", "4b", "4c", "4d"]}
+    ] },
     glsl: [
       "#define FAR 16.0",
       "#define GLOWK 2.35",
@@ -39,7 +48,8 @@
       "  return vec2(v.x-1.004,v.y);",
       "}",
       "float spacer(float x){ return min(abs(x-.996),abs(x-1.864)); }",
-      "vec2 map(vec3 p){",
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       "  float r=length(p.yz), x=p.x, xs=strokeX();",
         // Pressed 4130 disc. Only the centre translates, the rolled edge stays captive.
       "  float flex=1.-smoothstep(.655,.93,r);",
@@ -50,6 +60,8 @@
       "  d=min(d,sdTorus2(vec2(x-xs-.058,r),RH+.01,.019));",
       "  vec2 res=vec2(d,1.);",
         // Split clamp on the rim with paired socket-head screws.
+      '  marked(res,1.); p=placed(world,2.);',
+      '  x=p.x;',
       "  float flange=sdBox2(vec2(abs(x)-.05,r-1.),vec2(.027,.05))-.016;",
       "  d=min(flange,sdBox2(vec2(x,r-.981),vec2(.048,.036))-.008);",
       "  if(abs(r-1.)<.16&&abs(x)<.23){",
@@ -59,6 +71,8 @@
       "  if(d<res.x) res=vec2(d,2.);",
         // The magnet faces the coil packs in the drawing. The circumferential
         // continuation is inferred. Its base follows the moving sheet.
+      '  marked(res,2.); p=placed(world,3.);',
+      '  x=p.x; sheet=x-xs*flex-.069*(1.-r/RD);',
       "  float wind=x-xs-.105;",
       "  d=sdBox2(vec2(wind,r-.501),vec2(.058,.135))-.01;",
       "  d=min(d,sdBox2(vec2(abs(wind)-.056,r-.501),vec2(.01,.145))-.006);",
@@ -68,8 +82,11 @@
       // intact to reveal the clearance and the opposed magnet and windings.
       "  res.x=max(res.x,p.z-mix(1.2,0.,uB.w));",
         // Rounded antenna and flared ceramic insulating collar.
+      '  marked(res,3.); p=placed(world,4.);',
       "  d=cylX(p+vec3(.434,0.,0.),.031,.472)-.014;",
       "  if(d<res.x) res=vec2(d,4.);",
+      '  marked(res,4.); p=placed(world,5.);',
+      '  x=p.x; r=length(p.yz);',
       "  d=cylX(p-vec3(.24,0.,0.),.068,.31)-.008;",
       "  float ins=x-.268-.044*clamp(floor((x-.268)/.044+.5),-3.,3.);",
       "  d=min(d,length(vec2(ins,r-.084))-.015);",
@@ -81,6 +98,8 @@
       "  d=min(d,cyl2(vec2(r-.138,abs(abs(x-1.169)-.682)-.054))-.008);",
       "  if(d<res.x) res=vec2(d,6.);",
         // Mirrored pillars bolt to the rear support and the stiff outside of the rim.
+      '  marked(res,5.); p=placed(world,6.);',
+      '  x=p.x;',
       "  vec3 q=vec3(x-1.412,abs(p.y)-.58,p.z);",
       "  d=sdRBox(q,vec3(.535,.187,.227),.034);",
       "  d=min(d,sdRBox(vec3(x-2.011,p.y,p.z),vec3(.078,.818,.303),.032));",
@@ -101,6 +120,7 @@
       "  float cx=x-.399-.033*clamp(floor((x-.399)/.033+.5),-2.,2.);",
       "  d=sdRBox(vec3(cx,q.y,q.z),vec3(.016,.211,.267),.013);",
       "  if(d<res.x) res=vec2(d,10.);",
+      '  marked(res,6.);',
       "  return res;",
       "}",
       // Flowing nested zones along the antenna. Short volume steps start just outside

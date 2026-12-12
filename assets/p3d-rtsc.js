@@ -14,6 +14,14 @@
     cam: { yaw: 0.43, pitch: 0.255, sway: 0.13, yawNarrow: 0.958 },
     fit: { hw: 2.34, hh: 1.42, hwNarrow: 1.97 },
     cutModes: [{ label: 'Layers peeled', cut: 1, qt: 1 }, { label: 'Whole wire', cut: 0, qt: 0 }],
+    // Part anchors and displacements share scene coordinates. Separation is illustrative.
+    assembly: { hw: 4.78, hh: 2.08, mode: 0, groups: [
+      {"name": "Coating", "move": [2.21, 0.155, 0], "ref": "120", "members": ["120", "120a"]},
+      {"name": "Core", "move": [2.16, -0.53, 0], "ref": "110", "members": ["100", "110"]},
+      {"name": "Helical coil", "move": [2.18, 1.0, -0.1], "ref": "200", "members": ["200", "200a"]},
+      {"name": "Wire terminals", "move": [2.18, -1.13, 0], "ref": "100a", "members": ["100a", "100b", "100c"]},
+      {"name": "Leads & supplies", "move": [-2.14, -0.1, 0], "ref": "V", "members": ["V", "V*", "Va", "Vb", "V*a", "V*b"]}
+    ] },
     glsl: [
       '#define FAR 14.0',
       '#define GLOWK 2.8',
@@ -30,13 +38,18 @@
       'float helix(vec3 p){ float a=atan(p.z,p.y); float t=p.x-PT*(a/TAU+0.5); t=mod(t+0.5*PT,PT)-0.5*PT;',
       '  float ends=max(abs(p.x)-1.292,min(abs(p.x)-1.14,sign(p.x)*p.z));',
       '  return max(length(vec2(length(p.yz)-RH,t*0.983))-0.029,ends); }',
-      'vec2 map(vec3 p){',
+      'vec2 map(vec3 world){',
+      '  vec3 p=placed(world,1.);',
       '  vec3 w=p; w.y-=pluck(p.x); float r=length(w.yz);',
       '  float d=max(max(abs(r-0.5*(RC+RO))-0.5*(RO-RC),abs(w.x)-HW),peel(w,-0.3));',       // coating 120
       '  vec2 res=vec2(d,1.0);',
+      '  marked(res,1.); p=placed(world,2.);',
+      '  w=p; w.y-=pluck(p.x); r=length(w.yz);',
       '  d=max(max(r-RC,abs(w.x)-HW),peel(w,0.72)); if(d<res.x) res=vec2(d,2.0);',          // insulator core 110
+      '  marked(res,2.); p=placed(world,3.);',
       '  d=helix(p); if(d<res.x) res=vec2(d,3.0);',                                         // helical EM coil 200
       // Turned end caps and the crimp at the mouth of each lead
+      '  marked(res,3.); p=placed(world,4.);',
       '  vec3 l=vec3(abs(p.x),p.y,p.z);',
       '  float rr=length(l.yz);',
       '  d=sdCone2(vec2(l.x-(HW+0.15),rr),0.15,RO,0.045)-0.004;',
@@ -44,6 +57,8 @@
       '  d=min(d,cylX(l-vec3(1.985,0.0,0.0),0.067,0.033)-0.004);',
       '  if(d<res.x) res=vec2(d,4.0);',
       // Leads follow the schematic with radiused bends at the corners
+      '  marked(res,4.); p=placed(world,5.);',
+      '  l=vec3(abs(p.x),p.y,p.z);',
       '  vec2 b=l.xy-vec2(1.92,-0.88); b.y=-b.y;',
       '  float feed=max(abs(length(max(b,vec2(0.0)))-0.1),max(-b.x-1.74,-b.y-0.881));',
       '  vec2 u=l.xy-vec2(1.168,0.918);',
@@ -61,6 +76,7 @@
       '  box.x=l.x-0.31;',
       '  d=min(cylX(box,0.058,0.037)-0.005,cylX(box-vec3(0.043,0.0,0.0),0.035,0.06)-0.003);',
       '  if(d<res.x) res=vec2(d,7.0);',
+      '  marked(res,5.);',
       '  return res;',
       '}',
       // field lines of an outside magnetic field, drawn in one slice near the left end of the wire

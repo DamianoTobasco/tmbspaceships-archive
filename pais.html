@@ -25,8 +25,11 @@
 <link rel="icon" href="assets/orbit.svg?v=a7d2156ff5">
 <link rel="stylesheet" href="assets/style.css?v=40988e4ca9">
 <link rel="stylesheet" href="assets/studio.css?v=77698ee751">
-<link rel="stylesheet" href="assets/engineering.css?v=b45a27668d">
+<link rel="stylesheet" href="assets/engineering.css?v=72d2eb8b9d">
 <link rel="stylesheet" href="assets/components.css?v=5d3c975352">
+<link rel="stylesheet" href="assets/finder.css?v=170a5f3ba3">
+<link rel="stylesheet" href="assets/research.css?v=fc4ac71966">
+<link rel="stylesheet" href="assets/inspection.css?v=055065d6a6">
 </head>
 <body class="pais">
 <a class="skip" href="#overview">Skip to the patents</a>
@@ -69,14 +72,21 @@
           Engineering details
         </button>
         <button type="button" id="source" class="source"></button>
+        <button type="button" class="source" data-finder aria-haspopup="dialog">Find a part</button>
       </div>
     </div>
     <div class="view-switch" id="viewmode" role="tablist" aria-label="Drawing style">
       <button type="button" role="tab" data-viz="3d" aria-selected="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5"/></svg>3D model
       </button>
+      <button type="button" role="tab" data-viz="exploded" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l10-4 10 4-10 4zm0 6 10 4 10-4M2 18l10 4 10-4M12 10v2m0 4v2"/></svg>Exploded
+      </button>
       <button type="button" role="tab" data-viz="bp" aria-selected="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h15v15H5zM2 5h3V2m15 20v-2h2M9 9h7v7H9zM6 19l3-3m7-7 3-3"/></svg>Blueprint
+      </button>
+      <button type="button" role="tab" data-viz="compare" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6"/></svg>Compare
       </button>
     </div>
   </div>
@@ -172,15 +182,20 @@
 <script src="assets/engineering-data.js?v=43717cf829"></script>
 <script src="assets/material-ideas.js?v=ee8cd7bde8"></script>
 <script src="assets/component-data.js?v=a78a144439"></script>
-<script src="assets/component-guide.js?v=45986fb28b"></script>
-<script src="assets/pais3d.js?v=4991743f7c"></script>
-<script src="assets/p3d-craft.js?v=146750992d"></script>
-<script src="assets/p3d-heem.js?v=3204ba7c66"></script>
-<script src="assets/p3d-rtsc.js?v=81ba13b01c"></script>
-<script src="assets/p3d-fusion.js?v=6ba2f3ad48"></script>
-<script src="assets/p3d-hfgw.js?v=caca5aff37"></script>
+<script src="assets/component-guide.js?v=77ec1fd372"></script>
+<script src="assets/pais3d.js?v=bd32a73618"></script>
+<script src="assets/p3d-craft.js?v=1c5f97c6fe"></script>
+<script src="assets/p3d-heem.js?v=896dafc3c6"></script>
+<script src="assets/p3d-rtsc.js?v=9742c372f3"></script>
+<script src="assets/p3d-fusion.js?v=55bfa969d2"></script>
+<script src="assets/p3d-hfgw.js?v=02b68a1135"></script>
 <script src="assets/pais.js?v=5ef2d15ec7"></script>
-<script src="assets/hero3d.js?v=dad7fe05f2"></script>
-<script src="assets/engineering.js?v=eaeea7867b"></script>
+<script src="assets/finder-data.js?v=68c10bf0b4"></script>
+<script src="assets/finder.js?v=99a2a33343"></script>
+<script src="assets/research-data.js?v=e8ca0f0aa0"></script>
+<script src="assets/research.js?v=e05d355fbb"></script>
+<script src="assets/inspection.js?v=5c3cf2052e"></script>
+<script src="assets/hero3d.js?v=7cdb448843"></script>
+<script src="assets/engineering.js?v=df26b880b0"></script>
 </body>
 </html>
