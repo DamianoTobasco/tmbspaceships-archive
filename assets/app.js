@@ -403,7 +403,7 @@
     var items = [
       ['Posts', META.count, fmt],
       ['Span', first.ym.replace('-', '.') + ' → ' + lastP.ym.replace('-', '.')],
-      ['Σ Views', totalViews, compact],
+      ['Views', totalViews, compact],
       ['Media', META.media_files, fmt],
       ['Followers', META.followers, fmt]
     ];
@@ -494,8 +494,8 @@
     SP.W = W; SP.step = (W - SP.padL - SP.padR) / n;
     var bw = Math.max(2, Math.min(SP.step * 0.6, 16)), span = SP.base - SP.top;
     var s = '<svg viewBox="0 0 ' + W + ' ' + SP.H + '" role="img" aria-label="Posts per month, ' + MONTHS[0] + ' to ' + MONTHS[n - 1] + '">';
-    s += '<defs><linearGradient id="spGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0feff"/><stop offset=".3" stop-color="#59f3ff"/><stop offset="1" stop-color="#59f3ff" stop-opacity=".35"/></linearGradient>' +
-      '<filter id="spGlow" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+    s += '<defs><linearGradient id="spGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbc93"/><stop offset=".3" stop-color="#ff905a"/><stop offset="1" stop-color="#ff905a" stop-opacity=".35"/></linearGradient>' +
+      '<filter id="spGlow" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="0.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
     s += '<rect id="spSel" class="sp-sel" rx="4" style="display:none"/>';
     s += '<line class="sp-axis" x1="0" x2="' + W + '" y1="' + (SP.base + 0.5) + '" y2="' + (SP.base + 0.5) + '"/>';
     var bars = '', ghosts = '', axis = '', hits = '';
@@ -665,7 +665,7 @@
         '<span class="tok" aria-hidden="true"><b>' + T.sp + '</b></span>' +
         '<div class="shot-id">' +
           '<div class="shot-kind"><span class="k">' + T.label + '</span><span class="shot-no"><i>SHOT</i> ' + pad(p.n) + '</span>' +
-            (p.m[0] >= HI_VIEWS ? '<span class="hi" title="Top 5% of the archive by impressions">⚡ High flux</span>' : '') +
+            (p.m[0] >= HI_VIEWS ? '<span class="hi" title="Top 5% of the archive by impressions">Top 5%</span>' : '') +
           '</div>' +
           '<time datetime="' + p.t + '" title="' + esc(p.t.replace('.000Z', ' UTC').replace('T', ' ')) + '">' + p.ymd + ' · ' + p.hm + ' ET</time>' +
         '</div>' +
@@ -975,6 +975,7 @@
     var it = lb.items[lb.k], p = it.p, m = p.md[it.i];
     var src = PATH.media + m.f;
     var alt = esc(m.alt || 'Image from post ' + pad(p.n));
+    var drawing = ['1863076717251719301_01.jpg', '1865838548815053118_03.jpg', '1819639375367377026_01.jpg', '1963368183693201644_01.jpg'].includes(m.f);
     if (MODE === 'web') {
       // hosted build: videos ship as files; photos show the packed thumbnail and link to the original on X
       $('#lbStage').innerHTML = m.ty === 'v'
@@ -990,11 +991,11 @@
     } else {
       // 'local' shows the full-size file from ../media; 'public' ships only thumbnails for
       // photos, so it shows the thumbnail and links to the full-size original on X
-      var shown = MODE === 'local' || m.ty === 'v' ? src : (m.th ? PATH.thumbs + m.th : src);
+      var shown = drawing || MODE === 'local' || m.ty === 'v' ? src : (m.th ? PATH.thumbs + m.th : src);
       $('#lbStage').innerHTML = m.ty === 'v'
         ? '<video src="' + esc(src) + '" controls autoplay playsinline' + (m.th ? ' poster="' + esc(PATH.thumbs + m.th) + '"' : '') + '></video>'
         : '<img src="' + esc(shown) + '" alt="' + alt + '">';
-      if (MODE !== 'local' && m.ty !== 'v') src = m.u || xurl(p);
+      if (!drawing && MODE !== 'local' && m.ty !== 'v') src = m.u || xurl(p);
     }
     $('#lbCap').innerHTML = '<span class="shot-no">SHOT ' + pad(p.n) + ' · ' + p.ymd + '</span>' + esc(excerpt(p.body || '', 140)) +
       ' <button type="button" class="act" data-act="lb-inspect">Inspect</button>';
@@ -1129,6 +1130,10 @@
     if (actEl) {
       var act = actEl.dataset.act;
       switch (act) {
+        case 'drawing':
+          var original = BY_ID.get(actEl.dataset.id);
+          if (original) openLightbox(original.md.map(function (_, i) { return {p: original, i: i}; }), +actEl.dataset.index);
+          return;
         case 'home': e.preventDefault(); resetAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
         case 'reset': resetAll(); return;
         case 'clear-range': state.range = null; update({ scroll: false }); return;

@@ -67,61 +67,148 @@
     'float cage(vec3 p, vec3 b, float n, float w){ float s=abs(sdBox(p,b))-w; vec3 f=(floor(b*n)+0.5)/b;',
     '  vec3 g=abs(fract(p*f+0.5)-0.5)/f; return max(s, min(min(g.x,g.y),g.z)-w); }',
     'float hatchF(vec3 p){ return smoothstep(0.35,0.5,abs(fract((p.x+p.y+p.z)*42.0)-0.5)); }',
-    'vec3 env(vec3 r){ vec3 c=mix(vec3(0.02,0.03,0.07), vec3(0.10,0.16,0.30), smoothstep(-0.3,0.8,r.y));',
-    '  c+=vec3(1.0,0.98,0.95)*smoothstep(0.55,0.8,r.y)*smoothstep(0.8,0.1,abs(r.x))*1.05;',   // overhead softbox
-    '  c+=vec3(0.45,0.75,1.0)*smoothstep(0.16,0.0,abs(r.y+0.04))*0.4;',                          // horizon strip
-    '  c+=vec3(1.0,0.78,0.55)*smoothstep(0.72,0.96,r.z)*0.45;',                                  // warm front fill
-    '  c+=vec3(0.5,0.6,1.0)*smoothstep(0.75,0.97,-r.x)*0.3;',
-    '  c+=vec3(0.75,0.85,1.0)*smoothstep(0.35,0.85,r.z)*smoothstep(0.15,-0.5,r.y)*smoothstep(-0.95,-0.6,r.y)*0.75;',  // low front softbox
-    '  c+=vec3(0.10,0.14,0.24)*smoothstep(0.1,-0.7,r.y); return c; }',
-    // dark studio backdrop; fine dust that streaks past when the machine is said to move
-    'vec3 studioBg(vec3 rd, float travel, float speed){',
-    '  vec3 c=mix(vec3(0.0025,0.005,0.018),vec3(0.008,0.02,0.062),smoothstep(-0.7,0.9,rd.y));',
-    '  c+=vec3(0.012,0.03,0.08)*exp(-abs(rd.y+0.05)*5.0);',
-    '  for(int k=0;k<2;k++){ float sc=k==0?9.0:17.0; vec2 q=vec2(atan(rd.x,rd.z)*sc*0.6, rd.y*sc+travel*(k==0?1.0:1.7));',
-    '    vec2 id=floor(q); vec2 f=fract(q)-0.5; float h=hash1(vec3(id,float(k)+3.0)); f-=(vec2(h,fract(h*7.3))-0.5)*0.7;',
-    '    f.y/=1.0+speed*(k==0?7.0:12.0); f.x*=1.0+speed*2.0; c+=vec3(0.5,0.72,1.0)*smoothstep(0.03,0.0,length(f))*step(0.62,h)*(0.035+0.16*speed); }',
-    '  return c; }'
+    // Travelling specks and grid distortion belong to the claimed effects, not the studio.
+    `vec3 studioBg(vec3 rd, float travel, float speed) {
+      if (speed<.01) return vec3(0.);
+      vec2 q=vec2(atan(rd.x,rd.z)*12.,rd.y*25.+travel);
+      float h=hash1(vec3(floor(q),3.));
+      vec2 f=fract(q)-vec2(h,fract(h*7.3));
+      f.y/=1.+speed*9.;
+      return vec3(.3,.55,.8)*(1.-smoothstep(.0,.016,length(f)))*step(.76,h)*.15*speed;
+    }`
   ].join('\n');
 
-  var MAIN = [
-    'vec3 calcNormal(vec3 p){ const vec2 e=vec2(1.0,-1.0)*0.0009;',
-    '  return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x); }',
-    'float softShadow(vec3 ro, vec3 rd){ float res=1.0; float t=0.02;',
-    '  for(int i=0;i<22;i++){ float h=map(ro+rd*t).x; res=min(res,9.0*h/t); t+=clamp(h,0.02,0.25); if(res<0.01||t>4.0) break; }',
-    '  return clamp(res,0.0,1.0); }',
-    'float calcAO(vec3 p, vec3 n){ float o=0.0; float s=1.0;',
-    '  for(int i=0;i<5;i++){ float h=0.01+0.07*float(i); o+=(h-map(p+n*h).x)*s; s*=0.75; } return clamp(1.0-2.2*o,0.0,1.0); }',
-    'void main(){',
-    '  vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;',
-    '  vec3 rd=normalize(uRi*uv.x+uUp*uv.y+uFw*uFl); vec3 ro=uRo;',
-    '  float t=0.02*hash1(vec3(gl_FragCoord.xy,uT)); float m=-1.0; vec3 vol=vec3(0.0);',
-    '  for(int i=0;i<150;i++){',
-    '    vec3 p=ro+rd*t; vec2 h=map(p); float cap=glowStep(p);',
-    '    vol+=glow(p)*clamp(min(h.x,cap),0.006,0.12);',
-    '    if(h.x<0.0007*t+0.0003){ m=h.y; break; }',
-    '    t+=min(h.x*0.92,cap); if(t>uFar) break;',
-    '  }',
-    '  vec3 col;',
-    '  if(m>0.0){',
-    '    vec3 p=ro+rd*t; vec3 n=calcNormal(p);',
-    '    vec3 alb; float met; float rgh; vec3 emi; material(m,p,n,alb,met,rgh,emi);',
-    '    vec3 L=normalize(vec3(0.36,0.74,0.58));',
-    '    float dif=max(dot(n,L),0.0); float sh=softShadow(p+n*0.003,L); float ao=calcAO(p,n);',
-    '    vec3 r=reflect(rd,n); float fre=pow(1.0-max(dot(n,-rd),0.0),5.0);',
-    '    vec3 F0=mix(vec3(0.04),alb,met); vec3 F=F0+(1.0-F0)*fre;',
-    '    vec3 ev=mix(env(r), vec3(0.12,0.16,0.26), rgh*rgh*0.85);',
-    '    float hl=pow(max(dot(normalize(L-rd),n),0.0), mix(180.0,14.0,rgh))*(1.0-rgh*0.6);',
-    '    vec3 dcol=alb*(1.0-met)*(dif*sh*vec3(1.05,1.0,0.94)*1.5+ao*(vec3(0.07,0.09,0.16)+0.14*max(dot(n,vec3(-0.6,0.2,0.5)),0.0)+0.12*max(dot(n,vec3(0.1,-0.5,0.85)),0.0)));',
-    '    col=dcol+ev*F*ao*(0.55+0.45*sh)+vec3(1.0)*hl*sh*F*1.6+emi+lit(p,alb,n);',
-    '    col=mix(col,bg(rd),smoothstep(uFar*0.85,uFar,t));',
-    '  } else col=bg(rd);',
-    '  col+=vol*GLOWK;',
-    '  col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);',
-    '  col*=1.0-0.28*dot(uv,uv);',
-    '  gl_FragColor=vec4(pow(clamp(col,0.0,1.0),vec3(0.4545)),1.0);',
-    '}'
-  ].join('\n');
+  // A studio rig in world space. Roughness widens the softboxes and reflections
+  // rotate over the surfaces as the viewer moves. Work in linear light until output.
+  var MAIN = `
+    vec3 calcNormal(vec3 p) {
+      const vec2 e=vec2(1.,-1.)*.00065;
+      return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);
+    }
+    float softShadow(vec3 p,vec3 l){
+      float visibility=1., t=.006;
+      for(int i=0;i<23;i++){
+        float d=map(p+l*t).x;
+        visibility=min(visibility,7.*d/t);
+        t+=clamp(d,.005,.24);
+        if(visibility<.01||t>3.)break;
+      }
+      return smoothstep(.0,1.,visibility);
+    }
+    float calcAO(vec3 p, vec3 n) {
+      float o=0., h=.009;
+      for(int i=0;i<5;i++){
+        o+=clamp(1.-map(p+n*h).x/h,0.,1.);
+        h*=2.6;
+      }
+      return exp(-o*.49);
+    }
+    float panel(vec3 r, vec3 dir, vec3 across, vec2 extent, float b){
+      float facing=dot(r,dir);
+      vec2 q=abs(vec2(dot(r,across),dot(r,cross(dir,across))));
+      vec2 f=1.-smoothstep(extent-b,extent+b,q);
+      return f.x*f.y*smoothstep(0.,.33,facing);
+    }
+    vec3 studio(vec3 r, float rough) {
+      float b=.026+rough*rough*.54;
+      vec3 c=mix(vec3(.026,.031,.04),vec3(.21,.255,.31),smoothstep(-.08,.8,r.y));
+      c+=vec3(.105,.11,.13)*(1.-smoothstep(-.78,-.26,r.y));
+      c+=vec3(1.,.965,.89)*panel(r,vec3(0.,.882,.471),vec3(1.,0.,0.),vec2(.88,.245),b)*3.25;
+      c+=vec3(.86,.94,1.)*panel(r,vec3(-.94,0.,.342),vec3(0.,1.,0.),vec2(.74,.2),b)*2.45;
+      c+=vec3(1.,.84,.65)*panel(r,vec3(.94,0.,.342),vec3(0.,1.,0.),vec2(.72,.125),b)*1.55;
+      c+=vec3(.68,.815,1.)*panel(r,vec3(0.,.46,-.888),vec3(1.,0.,0.),vec2(.93,.17),b)*4.;
+      c+=vec3(.83,.9,1.)*panel(r,vec3(0.,-.48,.877),vec3(1.,0.,0.),vec2(.85,.052),b)*1.12;
+      return mix(c,vec3(.29,.31,.35),rough*rough*.67);
+    }
+    // Cone trace visibility along the reflection. The cone broadens with the finish,
+    // keeping walls of recesses from reflecting the full studio through other parts.
+    float glossVisibility(vec3 p, vec3 r, float rough){
+      float visibility=1., t=.012;
+      for(int i=0; i<9; i++){
+        float h=map(p+r*t).x;
+        float cone=.002+(.12+rough*.77)*t;
+        visibility=min(visibility,h/cone);
+        if(visibility<.04 || t>.83)break;
+        t+=clamp(h,.012,.25);
+      }
+      return smoothstep(.01,1.,visibility);
+    }
+    // Grain is anchored in part coordinates. Blend lathe lines on turned
+    // surfaces with a finer abrasive finish on end faces and milled panels.
+    void finish(vec3 p, float m, float footprint, inout vec3 n, inout vec3 base, inout float rough,float metal){
+      float axisWeight=abs(n.x);
+      vec3 q=p+vec3(.6,.1,.8)*m;
+      vec3 tangent=normalize(mix(vec3(1.,0.,0.),vec3(0.,1.,0.),smoothstep(.66,.96,axisWeight)));
+      tangent=normalize(tangent-dot(n,tangent)*n);
+      vec3 bitangent=cross(n,tangent);
+      float along=mix(p.x,length(p.yz),smoothstep(.75,.96,axisWeight));
+      float amp=1.-smoothstep(.003,.018,footprint);
+      float turn=vnoise(vec3(along*176.,p.yz*4.))-.5;
+      float brush=vnoise(q*vec3(9.,152.,133.))-.5;
+      float grit=vnoise(q*247.)-.5;
+      float haze=vnoise(q*13.)-.5;
+      float fine=mix(brush,turn,.58)+grit*.56;
+      float striation=(fine+turn*.42)*amp;
+      base*=1.+haze*.085+amp*grit*.1+striation*(.056+.21*metal);
+      rough=clamp(rough+striation*.13+grit*.07*amp+haze*.074,.12,.9);
+      n=normalize(n+(tangent*striation+bitangent*(grit*.39+brush*.22)*amp)*(.019+.047*metal));
+    }
+    float specular(vec3 n,vec3 v,vec3 l,float rough){
+      vec3 h=normalize(v+l);
+      float nh=max(dot(n,h),0.),nv=max(.01,dot(n,v)),nl=max(.0,dot(n,l));
+      float a=rough*rough+.038, a2=a*a;
+      float k=.5*a;
+      float d=nh*nh*(a2-1.)+1.;
+      return .08*a2*nl/(d*d*mix(nv,1.,k)*mix(nl,1.,k));
+    }
+    vec3 grade(vec3 c){
+      c=max(c,vec3(0.));
+      return pow(clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.),vec3(.454545));
+    }
+    void main(){
+      vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
+      vec3 rd=normalize(uRi*uv.x+uUp*uv.y+uFw*uFl);
+      float t=.001, m=-1.;
+      vec3 vol=vec3(0.);
+      for(int i=0;i<174;i++){
+        vec3 p=uRo+rd*t;
+        vec2 h=map(p);
+        float cap=glowStep(p);
+        vol+=glow(p)*clamp(min(h.x,cap),.002,.12);
+        if(h.x<.00015*t+.00009){m=h.y; t+=max(.0,h.x)*.68;break;}
+        t+=min(h.x*.95,cap);
+        if(t>uFar)break;
+      }
+      vec3 col;
+      if(m>0.){
+        vec3 p=uRo+rd*t;
+        vec3 n=calcNormal(p);
+        vec3 alb,emi; float met,rgh;
+        material(m,p,n,alb,met,rgh,emi);
+        vec3 l=normalize(vec3(-.42,.81,.55)), v=-rd;
+        float ao=calcAO(p,n);
+        float sh=dot(n,l)>.0?softShadow(p+n*.002,l):0.;
+        vec3 scatter=lit(p,alb,n);
+        finish(p,m,t/(uRes.y*uFl),n,alb,rgh,met);
+        vec3 r=reflect(rd,n);
+        float fre=pow(1.-clamp(dot(n,v),.0,1.),5.);
+        vec3 f0=mix(vec3(.042),alb,met);
+        vec3 f=f0+(max(vec3(1.-rgh),f0)-f0)*fre;
+        float key=max(0.,dot(n,l))*sh;
+        vec3 edge=normalize(vec3(.32,.61,-.84));
+        float rim=max(0.,dot(n,edge));
+        vec3 fill=mix(vec3(.092,.101,.12),vec3(.3,.345,.4),n.y*.5+.5);
+        vec3 diffuse=alb*(1.-met*.92)*(fill*ao+key*vec3(1.5,1.42,1.32)+rim*ao*vec3(.51,.65,.74));
+        float visible=met>.25 ? glossVisibility(p+n*.004,r,rgh) : 1.;
+        vec3 reflected=mix(fill*.53,studio(r,rgh),.18+.82*visible)*f*ao*mix(.63,1.,sh);
+        reflected+=f*(vec3(1.,.95,.88)*specular(n,v,l,rgh)*sh+vec3(.68,.8,1.)*specular(n,v,edge,rgh)*ao*.76);
+        col=(diffuse+reflected)*.87+emi*.84+scatter*.65;
+      } else col=bg(rd);
+      col=grade(col+vol*GLOWK*.84);
+      // Premultiplied highlights composite over the same backdrop as the static preview.
+      float alpha=m>0.?1.:max(col.r,max(col.g,col.b));
+      gl_FragColor=vec4(col,alpha);
+    }`;
 
   var VERT = 'attribute vec2 a; void main(){ gl_Position=vec4(a,0.0,1.0); }';
   var SCENES = {};
@@ -139,9 +226,66 @@
     }
     var p = gl.createProgram();
     gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fragSrc));
+    gl.bindAttribLocation(p, 0, 'a');
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     return p;
+  }
+
+  // WebGL multisampling cannot see edges inside a distance field. Resolve high
+  // contrast diagonals in a second pass, leaving low contrast metal grain intact.
+  const RESOLVE = `
+    precision highp float;
+    uniform sampler2D frame;
+    uniform vec2 pixel;
+    const vec4 lum = vec4(.265,.55,.115,.07);
+    void main(){
+      vec2 uv=gl_FragCoord.xy*pixel;
+      vec4 mid=texture2D(frame,uv);
+      float c=dot(mid,lum);
+      float nw=dot(texture2D(frame,uv+vec2(-1.,1.)*pixel),lum);
+      float ne=dot(texture2D(frame,uv+pixel),lum);
+      float sw=dot(texture2D(frame,uv-pixel),lum);
+      float se=dot(texture2D(frame,uv+vec2(1.,-1.)*pixel),lum);
+      float lo=min(c,min(min(nw,ne),min(sw,se)));
+      float hi=max(c,max(max(nw,ne),max(sw,se)));
+      if(hi-lo<max(.048,hi*.115)){gl_FragColor=mid;return;}
+      vec2 edge=vec2(nw+ne-sw-se,nw+sw-ne-se);
+      float spread=max(.016,(ne+nw+se+sw)*.045);
+      edge=clamp(edge/(min(abs(edge.x),abs(edge.y))+spread),-5.,5.)*pixel;
+      vec4 pair=.5*(texture2D(frame,uv-edge/6.)+texture2D(frame,uv+edge/6.));
+      vec4 wide=.5*pair+.25*(texture2D(frame,uv-edge*.5)+texture2D(frame,uv+edge*.5));
+      float value=dot(wide,lum);
+      gl_FragColor=mix(mid,value<lo||value>hi?pair:wide,.88);
+    }`;
+
+  function icon(name) {
+    const paths = {
+      zoom: 'M5 12h14M12 5v14', minus: 'M5 12h14',
+      reset: 'M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.1 7',
+      expand: 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+      shrink: 'M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6',
+      pause: 'M7 5h3v14H7zm7 0h3v14h-3z', play: 'M7 4l13 8-13 8Z',
+      up: 'm6 15 6-6 6 6', down: 'm6 9 6 6 6-6',
+      orbit: 'M5 16C.5 14 .5 10 6 8s16-1 16 4-8.5 5.7-12 5m3-3-3 3 3 3M8 7a5 5 0 0 1 9 4M9 11v.01',
+      cut: 'm12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5',
+      pins: 'M3 4h9l9 9-8 8-10-10Zm4 4h1v1H7Z', x: 'M6 6l12 12M18 6 6 18'
+    };
+    return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + paths[name] + '"/></svg>';
+  }
+  function tool(action, name, label) {
+    return '<button type="button" data-p3d="' + action + '" title="' + label + '" aria-label="' + label + '">' + icon(name) + '</button>';
+  }
+  function studioControls(modes) {
+    return '<div class="camera-tools">' + tool('zin','zoom','Zoom in') + tool('zout','minus','Zoom out') +
+      tool('reset','reset','Reset view') + tool('expand','expand','Expand viewer') + '</div>' +
+      '<div class="playback">' + tool('run','pause','Pause animation') +
+      '<button type="button" class="step-open" data-p3d="steps" aria-expanded="false"><span class="step-label"></span>' + icon('up') + '</button></div>' +
+      '<span class="orbit-hint">' + icon('orbit') + 'Drag to rotate</span>' +
+      '<div class="display-tools"><button type="button" aria-pressed="false" data-p3d="labels" aria-label="Labels" title="Show or hide part labels">' + icon('pins') + 'Labels</button>' +
+      '<label class="cut-select">' + icon('cut') + '<span data-p3d="cut"></span>' + icon('down') +
+      '<select aria-label="Section view">' + modes.map(function(m,i){return '<option value="' + i + '">' + esc(m.label) + '</option>';}).join('') +
+      '</select></label></div>';
   }
 
   function create(host, key, opts) {
@@ -155,17 +299,19 @@
       '<div class="p3d-stage">' +
         '<canvas class="p3d-cv" role="img" aria-label="3D model of the ' + esc(S.title.toLowerCase()) + ', built from ' + esc(S.from || 'the patent’s description') + '"></canvas>' +
         '<div class="p3d-pins" aria-hidden="true">' + S.parts.map(function (p, i) { return '<button type="button" class="p3d-pin" data-part="' + i + '" tabindex="-1">' + esc(p.n) + '</button>'; }).join('') + '</div>' +
-        '<div class="p3d-ctl">' +
+        (compact ? studioControls(MODES) : '<div class="p3d-ctl">' +
           '<button type="button" class="p3d-btn" data-p3d="cut" aria-pressed="true" title="Switch the cutaway view">' + esc(MODES[0].label) + '</button>' +
           '<button type="button" class="p3d-btn" data-p3d="run" aria-pressed="true">Running</button>' +
           '<button type="button" class="p3d-btn" data-p3d="reset">Reset view</button>' +
           '<span class="p3d-zoom"><button type="button" class="p3d-btn" data-p3d="zout" aria-label="Zoom out" title="Zoom out">−</button>' +
           '<button type="button" class="p3d-btn" data-p3d="zin" aria-label="Zoom in" title="Zoom in">+</button></span>' +
-        '</div>' +
+        '</div>') +
         '<p class="p3d-load">Building the 3D model…</p>' +
-        '<div class="p3d-steps"><div class="p3d-dots" role="tablist" aria-label="How it is claimed to work">' +
+        '<div class="p3d-steps">' + (compact ? '<div class="step-heading">Concept sequence' + tool('steps','x','Close sequence') + '</div>' : '') +
+        '<div class="p3d-dots" role="tablist" aria-label="How it is claimed to work">' +
           S.steps.map(function (s, i) { return '<button type="button" role="tab" data-step="' + i + '" aria-selected="false"><b>' + (i + 1) + '</b><span>' + esc(s.label) + '</span><i></i></button>'; }).join('') +
-        '</div><p class="p3d-cap" aria-live="polite"></p></div>' +
+        '</div><p class="p3d-cap"></p>' +
+        (compact ? '<p class="concept-note">Illustrative reconstruction. Some dimensions and finishes are inferred. The sequence shows the proposed behavior.</p>' : '') + '</div>' +
         (compact ? '<p class="p3d-detail"></p>' : '') +
       '</div>' +
       (compact ? '' : '<aside class="p3d-legend">' +
@@ -180,11 +326,80 @@
     var dots = Array.prototype.slice.call(host.querySelectorAll('.p3d-dots button'));
     var cap = host.querySelector('.p3d-cap'), detail = host.querySelector('.p3d-detail'), load = host.querySelector('.p3d-load');
     var cutBtn = host.querySelector('[data-p3d="cut"]'), runBtn = host.querySelector('[data-p3d="run"]');
+    var selectCut = host.querySelector('.cut-select select');
+    var stepOpen = host.querySelector('.step-open'), stepLabel = host.querySelector('.step-label');
+    var pinBox = host.querySelector('.p3d-pins'), stepBox = host.querySelector('.p3d-steps');
+    if (compact) {
+      selectCut.addEventListener('change', function () { setCut(+selectCut.value); });
+      cutBtn.textContent = MODES[0].label;
+      pinBox.hidden = true;
+      stepBox.hidden = true;
+    }
+    function labelParts(show) {
+      pinBox.hidden = !show;
+      pinBox.setAttribute('aria-hidden',String(!show));
+      if (compact) host.querySelector('[data-p3d="labels"]').setAttribute('aria-pressed',String(show));
+      pins.forEach(function(el,i) {
+        el.title = S.parts[i].name;
+        el.setAttribute('aria-label',S.parts[i].name);
+        el.tabIndex = show ? 0 : -1;
+      });
+      if (!show && st.sel >= 0) { select(st.sel); home(); }
+      poke();
+    }
+    function steps(open) {
+      stepBox.hidden = !open;
+      stepOpen.setAttribute('aria-expanded',String(open));
+    }
+    function playState() {
+      var label = st.run ? 'Pause animation' : 'Play animation';
+      runBtn.title = label;
+      runBtn.setAttribute('aria-label',label);
+      runBtn.setAttribute('aria-pressed',String(st.run));
+      if (compact) runBtn.innerHTML = icon(st.run ? 'pause':'play');
+      else runBtn.textContent = st.run ? 'Pause' : 'Play';
+    }
+    function expand(on) {
+      var b = host.querySelector('[data-p3d="expand"]');
+      host.classList.toggle('expanded',on);
+      document.body.classList.toggle('inspecting-model',on);
+      b.title = on ? 'Exit expanded view' : 'Expand viewer';
+      b.setAttribute('aria-label',b.title);
+      b.innerHTML = icon(on ? 'shrink':'expand');
+      if (on) {
+        host.setAttribute('role','dialog');
+        host.setAttribute('aria-modal','true');
+        host.setAttribute('aria-label',S.title);
+      } else {
+        host.removeAttribute('role');
+        host.removeAttribute('aria-modal');
+        host.removeAttribute('aria-label');
+      }
+      b.focus({preventScroll:true});
+      poke();
+    }
+    function viewerKey(e) {
+      if (e.key === 'Escape') {
+        if (!stepBox.hidden) { steps(false); stepOpen.focus(); }
+        else if (st.sel >= 0) { select(st.sel); home(); poke(); }
+        else if (host.classList.contains('expanded')) expand(false);
+      }
+      if (e.key === 'Tab' && host.classList.contains('expanded')) {
+        var focusable = Array.from(host.querySelectorAll('button,select')).filter(function(el) {
+          return el.tabIndex>=0 && el.offsetWidth && !el.classList.contains('off');
+        });
+        var first = focusable[0], last = focusable[focusable.length-1];
+        if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+        if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+      }
+    }
+    if (compact) host.addEventListener('keydown', viewerKey);
+    var color, target, resolve, pixel, surfaceOK;
     var gl = null, prog = null, U = {}, failed = false, PX = new Uint8Array(4);
     var q = (location.search.match(/[?&]p3d=([-\d.,]+)/) || [])[1], Q = q ? q.split(',').map(Number) : null;
     var st = { yaw: S.cam.yaw, pitch: S.cam.pitch, manual: false, mode: 0, cut: MODES[0].cut, cutCur: MODES[0].cut, qt: MODES[0].qt, qtCur: MODES[0].qt,
                zoom: 1, zoomCur: 1, tgt: [0, 0, 0], tgtCur: [0, 0, 0],
-               run: !reduce, time: reduce ? 0 : 0.2, phase: [0, 0, 0, 0], scale: 1, slow: 0, frames: 0, W: 0, H: 0, sel: -1, step: -1, running: false, raf: 0, last: 0, drawn: false };
+               run: !reduce, time: key === "tmb-pump" ? 6.2 : total * 0.4, phase: [0, 0, 0, 0], scale: 1, slow: 0, frames: 0, W: 0, H: 0, sel: -1, step: -1, running: false, raf: 0, last: 0, drawn: false };
     if (Q) {
       st.time = Q[0] || 0; st.frozen = true; st.manual = true;
       if (Q.length > 1) st.yaw = Q[1];
@@ -192,12 +407,25 @@
       if (Q.length > 3 && MODES[Q[3]]) { st.mode = Q[3]; st.cut = st.cutCur = MODES[Q[3]].cut; st.qt = st.qtCur = MODES[Q[3]].qt; cutBtn.textContent = MODES[Q[3]].label; }
     }
 
+    if (compact) selectCut.value = st.mode;
+    playState();
+    pins.forEach(function (el,i) { el.title = S.parts[i].name; });
     function init() {
       if (gl || failed) return !failed;
       try {
-        gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) || cv.getContext('experimental-webgl');
+        gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' }) || cv.getContext('experimental-webgl');
         if (!gl) throw new Error('no WebGL');
         prog = program(gl, HEAD + '\n' + S.glsl + '\n' + MAIN);
+        resolve = program(gl, RESOLVE);
+        pixel = gl.getUniformLocation(resolve, 'pixel');
+        color = gl.createTexture();
+        target = gl.createFramebuffer();
+        gl.bindTexture(gl.TEXTURE_2D,color);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        surfaceOK = null;
         gl.useProgram(prog);
         var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -212,12 +440,22 @@
       return true;
     }
     function resize() {
-      var r = stage.getBoundingClientRect();
-      if (!r.width) return false;
+      var r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
       st.W = r.width; st.H = r.height;
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * st.scale;
+      // Keep inspection frames sharp when motion stops. Cap storage on large monitors.
+      var dpr = !st.run || st.frozen ? 2.25 : Math.min(1.65, Math.max(window.devicePixelRatio || 1,1.35)) * st.scale;
+      dpr = Math.min(dpr,Math.sqrt((st.run && !st.frozen ? 2000000 : 5200000)/(r.width * r.height)));
       var w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      if (surfaceOK === null || cv.width !== w || cv.height !== h) {
+        cv.width = w; cv.height = h;
+        gl.bindTexture(gl.TEXTURE_2D,color);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,color,0);
+        surfaceOK = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      }
       return true;
     }
     var FL = 1.7;
@@ -228,14 +466,15 @@
       var pitch = st.pitch;
       st.curYaw = yaw;
       // a little air round the model at zoom 1; zooming moves the camera along its line of sight to the target
-      var D0 = 1.14 * FL * Math.max(S.fit.hh / 0.5, (narrow && S.fit.hwNarrow || S.fit.hw) / (0.5 * aspect)), D = D0 / st.zoomCur, T = st.tgtCur;
+      var pad = compact && st.W > 680 && aspect < 2.6 && !host.classList.contains('expanded') ? 1.26 : 1.14;
+      var D0 = FL * Math.max(1.14 * S.fit.hh / 0.5, pad * (narrow && S.fit.hwNarrow || S.fit.hw) / (0.5 * aspect)), D = D0 / st.zoomCur, T = st.tgtCur;
       var dir = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
       var ro = [T[0] + D * dir[0], T[1] + D * dir[1], T[2] + D * dir[2]], fw = [-dir[0], -dir[1], -dir[2]];
       var ri = [-fw[2], 0, fw[0]], rl = Math.hypot(ri[0], ri[2]) || 1; ri = [ri[0] / rl, 0, ri[2] / rl];   // cross(fw, +Y)
       var up = [ri[1] * fw[2] - ri[2] * fw[1], ri[2] * fw[0] - ri[0] * fw[2], ri[0] * fw[1] - ri[1] * fw[0]];
       return (st.cam = { ro: ro, fw: fw, ri: ri, up: up, D: D, D0: D0 });
     }
-    function levels() { return st.run ? S.levels(st.time % total, total) : S.rest; }
+    function levels() { return S.levels(st.time % total, total); }
     function stepAt() {
       var tt = st.time % total, acc = 0;
       for (var i = 0; i < S.steps.length; i++) { if (tt < acc + S.steps[i].d) return { i: i, k: (tt - acc) / S.steps[i].d }; acc += S.steps[i].d; }
@@ -246,34 +485,78 @@
       return st.cutCur < 0.6 || (p.cut === 'full' && st.qtCur > 0.4);
     }
     function hud(C) {
-      pins.forEach(function (el, i) {   // pins follow their parts
+      // Keep neighbouring labels legible while orbiting close-set parts.
+      var placed = [];
+      if (!pinBox.hidden) pins.forEach(function (el, i) {   // pins follow their parts
         var p = S.parts[i], v = [p.at[0] - C.ro[0], p.at[1] - C.ro[1], p.at[2] - C.ro[2]];
         var x = v[0] * C.ri[0] + v[1] * C.ri[1] + v[2] * C.ri[2], y = v[0] * C.up[0] + v[1] * C.up[1] + v[2] * C.up[2], z = v[0] * C.fw[0] + v[1] * C.fw[1] + v[2] * C.fw[2];
-        el.style.transform = 'translate(' + (st.W / 2 + x / z * FL * st.H).toFixed(1) + 'px,' + (st.H / 2 - y / z * FL * st.H).toFixed(1) + 'px) translate(-50%,-50%)';
-        el.classList.toggle('off', z < 0.1 || pinHidden(p));
+        var left = st.W/2+x/z*FL*st.H, top = st.H/2-y/z*FL*st.H;
+        var hidden = z < .1 || pinHidden(p) || Math.abs(x/z*FL) > st.W/(st.H*2) || Math.abs(y/z*FL) > .5;
+        if (!hidden) {
+          var radius = String(p.n).length >= 3 ? 17 : 13;
+          // Keep the leader vertical where possible. Try neighbouring columns
+          // for the dense part clusters at the centre of the patent figures.
+          var tx = clamp(left,radius,st.W-radius), ty = clamp(top,13,st.H-13);
+          var best = Infinity;
+          for (var col=0; col<5 && best > .01; col++) {
+            var cx = clamp(left+Math.ceil(col/2)*(col%2 ? 37 : -37),radius,st.W-radius);
+            var occupied = placed.filter(function(b){return Math.abs(cx-b.x)<radius+b.r+1;});
+            var ys = [clamp(top,13,st.H-13)];
+            occupied.forEach(function(b){ys.push(b.y+26,b.y-26);});
+            for (var j=0;j<ys.length;j++) {
+              var cy = ys[j];
+              if (cy < 13 || cy > st.H-13 || occupied.some(function(b){return Math.abs(cy-b.y)<25;})) continue;
+              var cost = Math.hypot((cx-left)*1.28,cy-top);
+              if (cost < best) {best = cost; tx = cx; ty = cy;}
+            }
+          }
+          placed.push({x:tx,y:ty,r:radius});
+          el.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) translate(-50%,-50%)';
+          el.style.setProperty('--leader',Math.max(0,Math.hypot(left-tx,top-ty)-12).toFixed(1)+'px');
+          el.style.setProperty('--bearing',Math.atan2(top-ty,left-tx).toFixed(3)+'rad');
+        }
+        el.classList.toggle('off',hidden);
+        if (compact) el.tabIndex = hidden ? -1 : 0;
       });
-      var s = st.run ? stepAt() : { i: -1, k: 0 };
+      var s = stepAt();
       if (s.i !== st.step) {
         st.step = s.i;
         dots.forEach(function (d, i) { d.setAttribute('aria-selected', i === s.i ? 'true' : 'false'); d.classList.toggle('done', s.i >= 0 && i < s.i); });
-        cap.textContent = s.i >= 0 ? S.steps[s.i].text : 'Paused with everything running. Press Running to replay the sequence step by step.';
+        cap.textContent = S.steps[s.i].text;
+        if (stepLabel) stepLabel.innerHTML = '<small>' + String(s.i+1).padStart(2,'0') + ' / ' + String(S.steps.length).padStart(2,'0') + '</small>' + esc(S.steps[s.i].label);
       }
-      if (s.i >= 0) dots[s.i].style.setProperty('--k', s.k.toFixed(3));
+      dots[s.i].style.setProperty('--k', s.k.toFixed(3));
+      if (stepLabel) stepLabel.parentNode.style.setProperty('--progress', (s.k * 100).toFixed(2) + '%');
     }
     function draw(dt) {
       if (!gl || !resize()) return;
       st.cutCur += (st.cut - st.cutCur) * Math.min(1, dt * 5); st.qtCur += (st.qt - st.qtCur) * Math.min(1, dt * 5);
+      if (Math.abs(st.cut - st.cutCur) < .004) st.cutCur = st.cut;
+      if (Math.abs(st.qt - st.qtCur) < .004) st.qtCur = st.qt;
       var ez = Math.min(1, dt * 9);
       st.zoomCur += (st.zoom - st.zoomCur) * ez;
       for (var j = 0; j < 3; j++) st.tgtCur[j] += (st.tgt[j] - st.tgtCur[j]) * ez;
       var lv = levels(), C = camera(), B = lv.B || [0, 0, 0], rate = lv.rate || [0, 0, 0, 0], i;
-      for (i = 0; i < 4; i++) st.phase[i] = st.frozen ? (rate[i] || 0) * st.time : st.phase[i] + (reduce ? 0 : (rate[i] || 0) * dt);
+      for (i = 0; i < 4; i++) st.phase[i] = st.frozen ? (rate[i] || 0) * st.time : st.phase[i] + (!st.run ? 0 : (rate[i] || 0) * dt);
+      gl.useProgram(prog);
+      if (surfaceOK) {
+        gl.bindTexture(gl.TEXTURE_2D,null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+      }
       gl.viewport(0, 0, cv.width, cv.height);
       gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uT, st.time);
       gl.uniform3fv(U.uRo, C.ro); gl.uniform3fv(U.uRi, C.ri); gl.uniform3fv(U.uUp, C.up); gl.uniform3fv(U.uFw, C.fw);
       gl.uniform1f(U.uFl, FL); gl.uniform1f(U.uCut, st.cutCur); gl.uniform1f(U.uFar, C.D + S.fit.hw * 1.3 + 3.5);
       gl.uniform4fv(U.uA, lv.A); gl.uniform4f(U.uB, B[0] || 0, B[1] || 0, B[2] || 0, st.qtCur); gl.uniform4fv(U.uC, st.phase);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (surfaceOK) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        gl.bindTexture(gl.TEXTURE_2D,color);
+        gl.useProgram(resolve);
+        gl.uniform2f(pixel,1/cv.width,1/cv.height);
+        gl.drawArrays(gl.TRIANGLES,0,3);
+      }
+      if (compact) host.classList.toggle('close-up', st.zoomCur > 1.075 || Math.abs(st.pitch-S.cam.pitch) > .22);
       hud(C);
       if (!st.drawn) { st.drawn = true; load.hidden = true; host.classList.add('ready'); }
     }
@@ -281,20 +564,20 @@
       st.raf = 0;
       if (!st.running) return;
       var dt = Math.min(0.06, (now - (st.last || now)) / 1000); st.last = now;
-      if (!reduce && !st.frozen) st.time += dt;
+      if (st.run && !st.frozen) st.time += dt;
       // keep it smooth: now and then time one frame for real (a 1-pixel read-back waits for the
       // graphics chip) and trade resolution for speed. Frame pacing alone can't tell a slow chip
       // from a browser that is throttling a background tab.
-      var probe = gl && st.frames % 60 === 24, t0 = probe ? performance.now() : 0;   // not the first frames: the chip is still warming the shader up
+      var probe = st.run && gl && st.frames % 50 === 15, t0 = probe ? performance.now() : 0;   // not the first frames: the chip is still warming the shader up
       draw(dt);
       st.frames++;
       if (probe && gl) {
         gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, PX);
         var ms = performance.now() - t0;
-        if (ms > 19 && st.scale > 0.4) { if (++st.slow >= 2) { st.scale = Math.max(0.4, st.scale * Math.sqrt(13 / ms)); st.slow = 0; } }   // two slow readings in a row, so one hiccup changes nothing
+        if (ms > 35 && st.scale > 0.58) { if (++st.slow >= 2) { st.scale = Math.max(0.58, st.scale * Math.sqrt(27 / ms)); st.slow = 0; } }   // two slow readings in a row, so one hiccup changes nothing
         else { st.slow = 0; if (ms < 9 && st.scale < 1) st.scale = Math.min(1, st.scale * 1.2); }
       }
-      if (reduce && st.drawn && Math.abs(st.cut - st.cutCur) + Math.abs(st.qt - st.qtCur) + Math.abs(st.zoom - st.zoomCur) +
+      if ((!st.run || st.frozen) && st.drawn && Math.abs(st.cut - st.cutCur) + Math.abs(st.qt - st.qtCur) + Math.abs(st.zoom - st.zoomCur) +
           Math.abs(st.tgt[0] - st.tgtCur[0]) + Math.abs(st.tgt[1] - st.tgtCur[1]) + Math.abs(st.tgt[2] - st.tgtCur[2]) < 0.004 && !st.dirty) { st.running = false; return; }
       st.dirty = false;
       st.raf = requestAnimationFrame(frame);
@@ -304,7 +587,7 @@
       st.running = true; st.last = 0; st.raf = requestAnimationFrame(frame);
     }
     function stop() { st.running = false; if (st.raf) cancelAnimationFrame(st.raf); st.raf = 0; }
-    function poke() { st.dirty = true; if (reduce && !st.running && gl) start(); }
+    function poke() { st.dirty = true; if (!st.running && gl) start(); }
 
     /* ── zoom and pan ── */
     function hold() { if (!st.manual) { st.manual = true; st.yaw = st.curYaw == null ? st.yaw : st.curYaw; } }   // stop the idle sway where it is
@@ -338,6 +621,7 @@
 
     function setCut(i) {
       var m = MODES[i];
+      if (selectCut) selectCut.value = i;
       st.mode = i; st.cut = m.cut; st.qt = m.qt;
       cutBtn.setAttribute('aria-pressed', m.cut ? 'true' : 'false'); cutBtn.textContent = m.label;
       poke();
@@ -352,7 +636,13 @@
         var need = function (m) { return m.cut && (p.cut !== 'full' || !m.qt); };
         if (!need(MODES[st.mode])) for (var k = 0; k < MODES.length; k++) if (need(MODES[k])) { setCut(k); break; }
       }
-      if (p) focus(p);   // and bring it close
+      if (p) {
+        focus(p);
+        if (compact) {
+          detail.insertAdjacentHTML('afterbegin',tool('unpin','x','Close part detail'));
+          steps(false);
+        }
+      } else home();
     }
     host.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target : null;
@@ -362,14 +652,21 @@
       else if (stepB) {
         var acc = 0, idx = +stepB.getAttribute('data-step');
         for (var i = 0; i < idx; i++) acc += S.steps[i].d;
-        st.time = acc + 0.05; st.run = !reduce; st.step = -2;
+        st.time = acc + (st.run ? .05 : S.steps[idx].d*.6); st.step = -2;
         runBtn.setAttribute('aria-pressed', st.run ? 'true' : 'false');
         if (reduce) cap.textContent = S.steps[idx].text;
         poke();
       } else if (b) {
         var act = b.getAttribute('data-p3d');
-        if (act === 'cut') setCut((st.mode + 1) % MODES.length);
-        else if (act === 'run') { st.run = !st.run && !reduce; b.setAttribute('aria-pressed', st.run ? 'true' : 'false'); st.step = -2; poke(); }
+        if (act === 'cut' && !compact) setCut((st.mode + 1) % MODES.length);
+        else if (act === 'steps') {
+          if (st.sel >= 0) { select(st.sel); poke(); }
+          steps(stepBox.hidden);
+        }
+        else if (act === 'labels') labelParts(pinBox.hidden);
+        else if (act === 'expand') expand(!host.classList.contains('expanded'));
+        else if (act === 'unpin') { select(st.sel); poke(); }
+        else if (act === 'run') { st.run = !st.run; playState(); poke(); }
         else if (act === 'reset') { st.yaw = S.cam.yaw; st.pitch = S.cam.pitch; st.manual = false; home(); if (st.sel >= 0) select(st.sel); setCut(0); }
         else if (act === 'zin') zoomBy(1.4);
         else if (act === 'zout') zoomBy(1 / 1.4);
@@ -378,10 +675,12 @@
     // one pointer turns the model (Shift or the right button pans it); two fingers pinch to zoom and pan.
     // On touch only sideways movement turns it, so a vertical swipe still scrolls the page.
     var ptr = {}, drag = null, pinch = null;
-    function local(e) { var r = stage.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; }
+    function local(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; }
     function two() { var k = Object.keys(ptr); return k.length === 2 ? [ptr[k[0]], ptr[k[1]]] : null; }
     stage.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('button')) return;
+      if (e.target.closest('button, label, .p3d-steps, .p3d-detail')) return;
+      if (compact) steps(false);
+      if (host.classList.contains('expanded')) host.querySelector('[data-p3d=expand]').focus({preventScroll:true});
       ptr[e.pointerId] = local(e);
       try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
       var t = two();
@@ -404,7 +703,7 @@
       if (!drag) return;
       if (drag.pan) { panBy(e.clientX - drag.x, e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY; return; }
       st.yaw = drag.yaw - (e.clientX - drag.x) * 0.008;
-      if (!drag.touch) st.pitch = clamp(drag.pitch + (e.clientY - drag.y) * 0.006, -1.2, 1.3);
+      if (!drag.touch || host.classList.contains('expanded')) st.pitch = clamp(drag.pitch + (e.clientY - drag.y) * 0.006, -1.2, 1.3);
       poke();
     });
     function drop(e) { delete ptr[e.pointerId]; pinch = null; drag = null; stage.classList.remove('grab'); }
@@ -417,11 +716,13 @@
       zoomBy(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.012)), p[0], p[1]);
     }, { passive: false });
     stage.addEventListener('dblclick', function (e) {
-      if (e.target.closest('button')) return;
+      if (e.target.closest('button, label, .p3d-steps, .p3d-detail')) return;
+      if (compact) steps(false);
       var p = local(e);
       zoomBy(e.shiftKey ? 1 / 1.8 : 1.8, p[0], p[1]);
     });
     function destroy() {
+      if (host.classList.contains('expanded')) expand(false);
       stop();
       try { var ex = gl && gl.getExtension('WEBGL_lose_context'); if (ex) ex.loseContext(); } catch (err) { /* ignore */ }
       gl = null; prog = null; host.innerHTML = ''; host.classList.remove('ready', 'p3d-compact');

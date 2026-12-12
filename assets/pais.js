@@ -115,7 +115,7 @@
     c.setTransform(HS.dpr, 0, 0, HS.dpr, 0, 0);
     c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.setLineDash([]);
     c.clearRect(0, 0, HS.W, HS.H);
-    var rev = reduce ? 1 : smooth(0, 1.5, HS.age), rx = s.sx + (s.sw + 2) * rev;
+    var rev = reduce ? 1 : smooth(0, 0.42, HS.age), rx = s.sx + (s.sw + 2) * rev;
     if (HS.snap && rev < 1) {   // the plotter wipes the previous sheet away as it draws the new one
       c.save(); c.beginPath(); c.rect(rx, 0, HS.W - rx, HS.H); c.clip();
       c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(HS.snap, 0, 0); c.restore();
@@ -149,19 +149,7 @@
     if (want && !HS.running) { HS.running = true; HS.last = 0; HS.raf = requestAnimationFrame(heroFrame); }
     else if (!want && HS.running) { HS.running = false; if (HS.raf) cancelAnimationFrame(HS.raf); HS.raf = 0; }
   }
-  var heroAuto = !reduce;
-  var SHORT = { craft: 'Craft', heem: 'Field generator', rtsc: 'Superconductor', fusion: 'Fusion device', hfgw: 'Gravity waves' };
-  function heroLineHTML(r) {
-    var n = r.nums || [];
-    var st = r.status === 'abandoned' ? 'ABANDONED' : 'LAPSED';
-    return '<span class="rx e">' + esc(r.no) + '</span>' +
-      (n[0] ? '<span class="op opt">·</span><span class="rx opt">' + esc(n[0][1]) + '</span>' : '') +
-      (n[1] ? '<span class="op opt">·</span><span class="rx b opt">' + esc(n[1][1]) + '</span>' : '') +
-      '<span class="rx-sep"></span><span class="rx-k">status</span><span class="rx-v ' + r.status + '">' + st + '</span>' +
-      '<span class="rx-sep"></span><button class="rx-link" type="button" data-act="read" data-doc="' + r.gp + '"><span class="opt">Read the </span>patent →</button>';
-  }
-  function heroSet(i, byUser) {
-    if (byUser) heroAuto = false;
+  function heroSet(i) {
     if (i === HS.cur || !P[i]) return;
     if (HS.ctx && HS.s && HS.cur >= 0 && !reduce) {   // keep the outgoing sheet to wipe over
       HS.snap = document.createElement('canvas'); HS.snap.width = hcv.width; HS.snap.height = hcv.height;
@@ -171,8 +159,6 @@
     hero.setAttribute('data-exhibit', P[i].key);
     hero.dispatchEvent(new CustomEvent('exhibit', { detail: P[i].key }));
     $$('#exhibits button').forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-    var line = $('#heroLine');
-    if (line) { line.innerHTML = heroLineHTML(P[i]); replay(line, 'swap'); }
     HS.age = reduce || (HS.first && !live) ? 99 : 0;
     HS.first = false;
     heroBuild(); heroRender(); heroLoop();
@@ -181,11 +167,11 @@
     if (!hero) return;
     $('#exhibits').innerHTML = P.map(function (r, i) {
       return '<button type="button" role="tab" aria-selected="false" data-pick="' + i + '" aria-label="' + esc(r.viz.hand) + '" title="' + esc(r.viz.hand) + '"><span>0' + (i + 1) + '</span>' +
-        '<b><i class="xl">' + esc(r.viz.hand) + '</i><i class="xs">' + esc(SHORT[r.key] || r.viz.hand) + '</i></b></button>';
+        '<b>' + esc(r.viz.hand) + '</b></button>';
     }).join('');
     $('#exhibits').addEventListener('click', function (e) {
       var b = e.target.closest('[data-pick]');
-      if (b) heroSet(+b.getAttribute('data-pick'), true);
+      if (b) heroSet(+b.getAttribute('data-pick'));
     });
     HS.ctx = hcv && hcv.getContext ? hcv.getContext('2d') : null;
     var key = '', t = 0;
@@ -203,21 +189,15 @@
     document.addEventListener('visibilitychange', heroLoop);
     hero.addEventListener('heroviz', function (e) {   // the header switch (hero3d.js)
       HS.viz3d = e.detail === '3d';
-      if (HS.viz3d) heroAuto = false;
-      else { HS.snap = null; HS.age = reduce ? 99 : 0; heroBuild(); heroRender(); }
+      if (!HS.viz3d) { HS.snap = null; HS.age = reduce ? 99 : 0; heroBuild(); heroRender(); }
       heroLoop();
     });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { HS.inView = en[0].isIntersecting; heroLoop(); }, { threshold: 0 }).observe(hero);
     }
-    // until someone picks, step through the machines while the hero is on screen
-    setInterval(function () {
-      if (!heroAuto || document.hidden || hero.getBoundingClientRect().bottom < 160) return;
-      heroSet((HS.cur + 1) % P.length, false);
-    }, 17000);
     var want = (location.search.match(/[?&]exhibit=(\w+)/) || [])[1], wi = -1;
     P.forEach(function (r, i) { if (r.key === want) wi = i; });
-    heroSet(wi >= 0 ? wi : 0, wi >= 0);
+    heroSet(wi >= 0 ? wi : 0);
   }
 
   /* ════════════ readouts + hints ════════════ */
@@ -482,7 +462,7 @@
       if (!P3.scenes[key]) return;
       var sw = document.createElement('div'), box = document.createElement('div');
       sw.className = 'pp-mode'; sw.setAttribute('role', 'tablist'); sw.setAttribute('aria-label', 'Drawing style');
-      sw.innerHTML = '<button type="button" role="tab" data-mode="3d">3D working model</button><button type="button" role="tab" data-mode="bp">Blueprint</button>';
+      sw.innerHTML = '<button type="button" role="tab" data-mode="3d">3D model</button><button type="button" role="tab" data-mode="bp">Blueprint</button>';
       box.className = 'p3d'; box.hidden = true;
       viz.appendChild(box); viz.appendChild(sw);
       var m = { viz: viz, box: box, inst: null, mode: 'bp', on: false, bp: viz.querySelector('canvas[data-viz]') };
@@ -814,5 +794,5 @@
       vizzes.forEach(function (v) { v.key = ''; if (v.on) { vSize(v); vDraw(v, 0); } });
     }, function () { /* fallback faces */ });
   }
-  window.PaisPage = { open: openReader, search: setQuery, exhibit: function (i) { heroSet(i, true); } };
+  window.PaisPage = { open: openReader, search: setQuery, exhibit: function (i) { heroSet(i); } };
 })();

@@ -41,7 +41,7 @@
     c.beginPath(); c.moveTo(px, py); c.lineTo(lx, ly); c.lineTo(lx + (right ? 14 : -14), ly); c.stroke();
     c.fillStyle = rgba(rgb || C.grn, 0.95); c.beginPath(); c.arc(px, py, 2, 0, TAU); c.fill();
     var tx = lx + (right ? 18 : -18), al = right ? 'left' : 'right';
-    text(c, label, tx, ly, mono(s.small ? 8 : 9), rgba(rgb || C.grn, 0.98), al);
+    text(c, label, tx, ly, mono(s.labelPx || (s.small ? 8 : 9)), rgba(rgb || C.grn, 0.98), al);
     if (note) text(c, note, tx, ly + (s.small ? 12 : 14), hand(s.small ? 11.5 : 13), rgba(rgb || C.grn, 0.78), al);
   }
 
@@ -72,131 +72,109 @@
   }
 
   /* ════════════ 1 · CRAFT USING AN INERTIAL MASS REDUCTION DEVICE ════════════ */
-  // a lens-shaped hull: leading (top) and trailing (bottom) portions mirror each other
-  function lens(c, cx, cy, A, B, wob) {
-    var n = 120;
-    c.beginPath();
-    for (var i = 0; i <= n; i++) {
-      var a = i / n * TAU, ca = Math.cos(a), sa = Math.sin(a);
-      var x = A * Math.sign(ca) * Math.pow(Math.abs(ca), 0.9), y = B * Math.sign(sa) * Math.pow(Math.abs(sa), 1.25);
-      var w = wob ? wob(i / n) : 0, nx = x / A, ny = y / B, nl = Math.hypot(nx, ny) || 1;
-      x += nx / nl * w; y += ny / nl * w;
-      if (i) c.lineTo(cx + x, cy + y); else c.moveTo(cx + x, cy + y);
-    }
-    c.closePath();
+  // Both sections reserve space for the sheet title and the patent number. At
+  // phone widths the leaders move above and below the section instead of vanishing.
+  function sectionLayout(s, ratio) {
+    s.cx = s.W / 2; s.cy = s.H / 2 + 7;
+    s.labelPx = s.W >= 980 ? 11.5 : (s.W >= 730 ? 10 : 9.5);
+    s.sideNotes = s.W >= 605 && s.H >= 210;
+    var margin = s.sideNotes ? (s.W >= 980 ? 231 : (s.W >= 730 ? 178 : 139)) : 22;
+    s.A = Math.max(1, Math.min(s.W / 2 - margin, (s.W - 18) / 2.21, (s.H - 76) * 0.445 / ratio));
+    s.B = s.A * ratio;
+    s.endNotes = !s.sideNotes && s.H / 2 - s.B >= 50 && s.W >= 288;
+    s.endY = Math.min(s.H / 2 - 44, s.B + 66);
   }
+
   var CRAFT = {
-    no: 'US 10,144,532 B2', stamp: 'AFTER FIG. 1', hand: 'Inertial Mass Reduction Craft',
+    no: 'US 10,144,532 B2', stamp: 'AFTER FIG. 2', hand: 'Inertial Mass Reduction Craft',
     fig: 'CRAFT · CROSS-SECTION · RESONANT CAVITY SHROUD 156', figShort: 'CRAFT · CROSS-SECTION',
     layout: function (s) {
-      s.cx = s.W * (s.small ? 0.5 : 0.42); s.cy = s.H * 0.56;
-      s.A = Math.min(s.W * (s.small ? 0.34 : 0.24), s.H * 0.62); s.B = s.A * 0.36;
+      sectionLayout(s, 0.447);
       var r = rng(7); s.gas = [];
-      for (var i = 0; i < 70; i++) s.gas.push({ a: r() * TAU, f: 0.79 + r() * 0.17, v: (r() - 0.5) * 0.5 });
-      s.dip = [];
-      for (var gx = 12; gx < s.W; gx += 22) for (var gy = 40; gy < s.H - 20; gy += 22) s.dip.push([gx, gy]);
+      for (var i = 0; i < 84; i++) s.gas.push({ a: r(), f: 0.89 + r() * 0.10, v: (r() - 0.5) * 0.084 });
     },
     draw: function (c, s, t) {
-      var cx = s.cx, cy = s.cy, A = s.A, B = s.B, ai = 0.8, bi = 0.66, i;
-      // the polarized vacuum: little dipoles line up with the field around the hull
-      var pulse = 0.65 + 0.35 * Math.sin(t * 1.7);
-      c.lineWidth = 1.2;
-      for (i = 0; i < s.dip.length; i++) {
-        var px = s.dip[i][0], py = s.dip[i][1], dx = (px - cx) / (A * 1.0), dy = (py - cy) / (B * 1.9);
-        var d = Math.hypot(dx, dy);
-        if (d < 1.06) continue;
-        var str = clamp(1.9 / (d * d) * pulse, 0, 1), ang = Math.atan2(py - cy, (px - cx) * 0.55);
-        var jitter = (1 - str) * Math.sin(px * 0.7 + py * 0.3 + t * 2.2) * 1.6;
-        var a = ang * str + jitter, L = 3 + 4 * str;
-        c.strokeStyle = rgba(str > 0.45 ? C.ion : C.ink, 0.12 + 0.55 * str);
-        c.beginPath(); c.moveTo(px - Math.cos(a) * L, py - Math.sin(a) * L); c.lineTo(px + Math.cos(a) * L, py + Math.sin(a) * L); c.stroke();
-        c.fillStyle = rgba(C.alp, 0.5 * str); c.fillRect(px + Math.cos(a) * L - 1, py + Math.sin(a) * L - 1, 2, 2);
-      }
-      c.setLineDash([4, 6]); c.strokeStyle = rgba(C.ion, 0.35 + 0.2 * pulse); c.lineWidth = 1;
-      lens(c, cx, cy, A * 1.32, B * 1.62); c.stroke(); c.setLineDash([]);
-      // outer resonant cavity wall 100 (charged, vibrating) and inner wall 200 (insulated)
-      lens(c, cx, cy, A, B); c.fillStyle = 'rgba(14,30,92,0.95)'; c.fill();
-      c.save(); lens(c, cx, cy, A, B); c.clip();
-      c.fillStyle = rgba(C.vio, 0.16); c.fillRect(cx - A, cy - B, A * 2, B * 2);   // xenon 155 in the cavity 150
-      c.restore();
-      // microwave waves crossing the cavity
-      c.save(); lens(c, cx, cy, A, B); lens(c, cx, cy, A * ai, B * bi); c.clip('evenodd');
-      for (i = 0; i < 8; i++) {
-        var ea = i / 8 * TAU + 0.2, ex = cx + Math.cos(ea) * A * ai * 0.96, ey = cy + Math.sin(ea) * B * bi * 0.96;
-        for (var k = 0; k < 3; k++) {
-          var rr = ((t * 60 + k * 18 + i * 7) % 54);
-          c.strokeStyle = rgba(C.amb, (1 - rr / 54) * 0.7); c.lineWidth = 1.2;
-          c.beginPath(); c.arc(ex, ey, rr, 0, TAU); c.stroke();
+      var cx = s.cx, cy = s.cy, A = s.A, B = s.B, i;
+      function section(f, pulse) {
+        c.beginPath();
+        for (var j = 0; j <= 4; j++) {
+          var x = j % 2 ? 0 : (j === 2 ? -1 : 1);
+          var y = j % 2 ? (j === 1 ? -1 : 1) : 0;
+          if (!j) { c.moveTo(cx + A * f, cy); continue; }
+          if (pulse) {
+            for (var k = 1; k < 42; k++) {
+              var u = k / 42, wt = 3 * Math.sin(u * TAU * 4 - t * 2.7) * Math.sin(u * Math.PI);
+              c.lineTo(cx + (A * f + wt) * (x * u - y * (1 - u)), cy + (B * f + wt) * (y * u + x * (1 - u)));
+            }
+          }
+          c.lineTo(cx + A * f * x, cy + B * f * y);
         }
+        c.closePath();
       }
+      // FIG. 2 mirrors both conical portions of the shroud. A thin annulus of
+      // xenon separates the outer charged wall and the inner insulating wall.
+      c.save(); c.lineJoin = 'round'; c.lineWidth = 1;
+      section(1.105, true); c.strokeStyle = rgba(C.ion, 0.55 + 0.18 * Math.cos(t * 2)); c.stroke();
+      section(1); c.fillStyle = rgba(C.vio, 0.23); c.fill();
+      c.strokeStyle = 'rgba(229,247,255,0.96)'; c.lineWidth = 1.7; c.stroke();
+      section(0.974); c.strokeStyle = rgba(C.ink, 0.6); c.lineWidth = 0.9; c.stroke();
       for (i = 0; i < s.gas.length; i++) {
-        var gp = s.gas[i], ga = gp.a + t * gp.v;
-        c.fillStyle = rgba(C.vio, 0.85);
-        c.beginPath(); c.arc(cx + Math.cos(ga) * A * gp.f * 0.99, cy + Math.sin(ga) * B * gp.f * 0.99 * (0.9 + 0.1 * Math.sin(t * 3 + i)), 1.3, 0, TAU); c.fill();
+        var point = s.gas[i], u = (point.a + t * point.v) % 1;
+        if (u < 0) u += 1;
+        var x = 1 - 4 * Math.min(u, 1 - u), y = (u < 0.5 ? -1 : 1) * (1 - Math.abs(x));
+        c.fillStyle = rgba(C.vio, 0.84); c.beginPath();
+        c.arc(cx + A * x * point.f, cy + B * y * point.f, 1.1, 0, TAU); c.fill();
+      }
+      section(0.885); c.fillStyle = '#0b1c48'; c.fill(); c.strokeStyle = rgba(C.ink, 0.88); c.lineWidth = 1.3; c.stroke();
+      c.setLineDash([8, 5, 2, 5]); c.strokeStyle = rgba(C.ink, 0.48); c.lineWidth = 0.9;
+      c.beginPath(); c.moveTo(cx - A * 1.04, cy); c.lineTo(cx + A * 1.04, cy);
+      c.moveTo(cx, cy - B); c.lineTo(cx, cy + B); c.stroke(); c.setLineDash([]);
+      [-1, 1].forEach(function (side) {
+        [-1, 1].forEach(function (dir) {
+          // Microwave fronts travel through each cavity from its emitter at the apex.
+          var ex = cx + side * A * 0.894, ey = cy + dir * B * 0.05;
+          c.save(); c.translate(ex, ey); c.rotate(-side * dir * Math.atan2(B, A));
+          c.fillStyle = rgba(C.amb, 0.98); c.fillRect(-A * 0.016, -B * 0.026, A * 0.032, B * 0.052); c.restore();
+          for (var j = 0; j < 8; j++) {
+            var u = (t * 0.15 + j / 8) % 1;
+            var x = ex - side * A * 0.893 * u, y = ey + dir * B * 0.879 * u;
+            c.strokeStyle = rgba(C.amb, 0.86 * (1 - u)); c.lineWidth = 1.1;
+            c.beginPath(); c.moveTo(x - side * B * 0.021, y - dir * B * 0.039);
+            c.quadraticCurveTo(x - side * B * 0.02, y, x + side * B * 0.021, y + dir * B * 0.039); c.stroke();
+          }
+        });
+      });
+      function module(x, y, w, h, number, color) {
+        var px = cx + A * x, py = cy + B * y;
+        c.fillStyle = '#102553'; c.fillRect(px, py, w * A, h * B);
+        c.strokeStyle = rgba(color, 0.94); c.lineWidth = 1.05; c.strokeRect(px, py, w * A, h * B);
+        if (h * B > 8 && !s.sideNotes && !s.endNotes) text(c, number, px + 0.5 * A * w, py + 0.5 * B * h, mono(clamp(B * 0.085, 7, 11)), rgba(color, 1), 'center');
+      }
+      // 58 encloses the power plant separately from the crew and cargo, as drawn in FIG. 2.
+      module(-0.505, -0.132, 0.254, 0.264, '', C.ink);
+      module(-0.218, -0.307, 0.392, 0.338, '', C.ink);
+      module(-0.481, -0.083, 0.205, 0.166, '56', C.amb);
+      module(-0.195, -0.256, 0.344, 0.228, '55', C.blu);
+      module(-0.195, -0.134, 0.098, 0.106, '57', C.grn);
+      if (s.sideNotes) {
+        var offset = Math.min(A * 1.15, s.W * 0.5 - (s.W >= 980 ? 207 : (s.W >= 730 ? 163 : 118)));
+        var left = cx - offset, right = cx + offset;
+        var gap = Math.min((s.H - 91) / 2, Math.max(54, B * 0.85));
+        var notes = s.H > 265 && s.W >= 980;
+        callout(c, s, cx - A * 0.37, cy - B * 0.6, left, cy - gap, 'CAVITY 150', notes ? 'xenon 155' : '', C.vio);
+        callout(c, s, cx - A * 0.38, cy, left, cy + gap * 0.39, 'POWER PLANT 56', notes ? 'shielded by cage 58' : '', C.amb);
+        callout(c, s, cx - A * 0.14, cy - B * 0.08, left, cy + gap, 'CARGO BAY 57', '', C.grn);
+        callout(c, s, cx + A * 0.37, cy - B * 0.63, right, cy - gap, 'OUTER WALL 100', notes ? 'electrically charged' : '', C.ink);
+        callout(c, s, cx + A * 0.894, cy - B * 0.05, right, cy - gap * 0.25, s.W < 730 ? 'EMITTER 300' : 'MICROWAVE EMITTER 300', '', C.amb);
+        callout(c, s, cx + A * 0.093, cy - B * 0.14, right, cy + gap * 0.4, s.W < 730 ? 'CREW 55' : 'CREW COMPARTMENT 55', '', C.blu);
+        callout(c, s, cx + A * 0.31, cy + B * 0.575, right, cy + gap, 'INNER WALL 200', notes ? 'electrically insulated' : '', C.ink);
+      } else if (s.endNotes) {
+        callout(c, s, cx - A * 0.38, cy, cx - A * 0.48, cy - s.endY, 'POWER 56', '', C.amb);
+        callout(c, s, cx + A * 0.05, cy - B * 0.14, cx + A * 0.37, cy - s.endY, 'CREW 55', '', C.blu);
+        callout(c, s, cx - A * 0.14, cy - B * 0.08, cx - A * 0.42, cy + s.endY, 'CARGO 57', '', C.grn);
+        callout(c, s, cx + A * 0.325, cy + B * 0.595, cx + A * 0.42, cy + s.endY, 'CAVITY 150', '', C.vio);
       }
       c.restore();
-      // the emitters themselves, on the inner wall
-      for (i = 0; i < 8; i++) {
-        var ea2 = i / 8 * TAU + 0.2;
-        c.save(); c.translate(cx + Math.cos(ea2) * A * ai, cy + Math.sin(ea2) * B * bi); c.rotate(ea2);
-        c.fillStyle = rgba(C.amb, 0.9); c.fillRect(-3, -4, 6, 8); c.restore();
-      }
-      lens(c, cx, cy, A * ai, B * bi); c.fillStyle = '#0b1c54'; c.fill();
-      c.strokeStyle = rgba(C.ink, 0.75); c.lineWidth = 1.4; c.stroke();
-      // compartments in a Faraday cage: crew 55, power plant 56, cargo 57
-      var fw = A * 0.6, fh = B * bi * 1.3, fx = cx - fw / 2, fy = cy - fh / 2;
-      c.strokeStyle = rgba(C.ink, 0.16); c.lineWidth = 1;
-      for (var hx = fx; hx <= fx + fw; hx += 7) { c.beginPath(); c.moveTo(hx, fy); c.lineTo(hx, fy + fh); c.stroke(); }
-      for (var hy = fy; hy <= fy + fh; hy += 7) { c.beginPath(); c.moveTo(fx, hy); c.lineTo(fx + fw, hy); c.stroke(); }
-      c.strokeStyle = rgba(C.ink, 0.6); c.strokeRect(fx, fy, fw, fh);
-      var names = s.small ? ['CREW', 'POWER', 'CARGO'] : ['CREW 55', 'POWER PLANT 56', 'CARGO 57'], cols = [C.blu, C.amb, C.grn];
-      for (i = 0; i < 3; i++) {
-        var bw = fw / 3 - 6, bx = fx + 3 + i * fw / 3;
-        c.fillStyle = 'rgba(8,22,70,0.9)'; c.fillRect(bx, fy + 4, bw, fh - 8);
-        c.strokeStyle = rgba(cols[i], 0.9); c.lineWidth = 1.1; c.strokeRect(bx, fy + 4, bw, fh - 8);
-        c.font = mono(s.small ? 6.5 : 7.5);
-        var nm = c.measureText(names[i]).width > bw - 4 ? names[i].split(' ')[0] : names[i];
-        text(c, nm, bx + bw / 2, cy, mono(s.small ? 6.5 : 7.5), rgba(cols[i], 0.95), 'center');
-      }
-      if (i) { var pg = c.createRadialGradient(cx, cy, 0, cx, cy, fh * 0.5); pg.addColorStop(0, rgba(C.amb, 0.25 + 0.1 * Math.sin(t * 5))); pg.addColorStop(1, 'rgba(255,176,87,0)'); c.fillStyle = pg; c.fillRect(cx - fh * 0.5, cy - fh * 0.5, fh, fh); }
-      // the outer wall vibrates in "accelerated mode": a fast ripple, charge riding on it
-      var amp = 1.6 + 0.8 * Math.sin(t * 2.3);
-      lens(c, cx, cy, A, B, function (u) { return amp * Math.sin(u * TAU * 46 - t * 34); });
-      c.strokeStyle = rgba(C.ion, 0.25); c.lineWidth = 5; c.stroke();
-      c.strokeStyle = 'rgba(235,250,255,0.95)'; c.lineWidth = 1.6; c.stroke();
-      for (i = 0; i < 18; i++) {
-        var qa = i / 18 * TAU + t * 0.4, qx = cx + Math.cos(qa) * (A + 9) * 1.0, qy = cy + Math.sin(qa) * (B + 9) * 1.05;
-        text(c, '+', qx, qy, mono(9), rgba(C.alp, 0.8), 'center');
-      }
-      // frustum 25 on the leading portion, spinning about its own axis 26
-      var ftop = cy - B - B * 0.55, fb = cy - B * 0.97, wb = A * 0.22, wt = A * 0.12;
-      c.beginPath(); c.moveTo(cx - wb, fb); c.lineTo(cx - wt, ftop); c.lineTo(cx + wt, ftop); c.lineTo(cx + wb, fb); c.closePath();
-      c.fillStyle = 'rgba(14,30,92,0.95)'; c.fill(); c.strokeStyle = 'rgba(235,250,255,0.9)'; c.lineWidth = 1.4; c.stroke();
-      c.save(); c.clip();
-      for (i = 0; i < 10; i++) {
-        var ph = (i / 10 * TAU + t * 3.2) % TAU, cs = Math.cos(ph);
-        if (Math.sin(ph) < 0) continue;
-        c.strokeStyle = rgba(C.ion, 0.25 + 0.5 * Math.sin(ph)); c.lineWidth = 1;
-        c.beginPath(); c.moveTo(cx + cs * wb, fb); c.lineTo(cx + cs * wt, ftop); c.stroke();
-      }
-      c.restore();
-      c.setLineDash([2, 4]); c.strokeStyle = rgba(C.ink, 0.45);
-      c.beginPath(); c.moveTo(cx, ftop - 16); c.lineTo(cx, cy + B + 14); c.stroke(); c.setLineDash([]);
-      // labels
-      if (s.small) {
-        text(c, 'polarized vacuum', cx, cy + B * 1.62 + 14, hand(12), rgba(C.ion, 0.85), 'center');
-        return;
-      }
-      var R = s.W - 24, lx = Math.min(R - 250, cx + A * 1.42);
-      callout(c, s, cx + wt * 0.6, ftop + 6, lx, ftop - 2, 'FRUSTUM 25 · ROTATES ON AXIS 26', 'on the leading portion', C.ion);
-      callout(c, s, cx + A * 0.86, cy - B * 0.42, lx, cy - B * 0.62, 'OUTER RESONANT CAVITY WALL 100', 'charged · vibrated in "accelerated mode"', '235,250,255');
-      callout(c, s, cx + A * 0.82, cy + B * 0.06, lx, cy + B * 0.2, 'MICROWAVE EMITTERS 300', '300 MHz – 300 GHz, inside the cavity', C.amb);
-      callout(c, s, cx + A * 0.64, cy + B * 0.62, lx, cy + B * 1.02, 'RESONANT CAVITY 150 · XENON 155', 'inner wall 200 is insulated', C.vio);
-      var L = Math.max(24, cx - A * 1.45 - 210);
-      if (cx - A * 1.32 - 24 > 150) {
-        callout(c, s, cx - A * 1.22, cy - B * 0.9, L + 200, cy - B * 1.7, 'LOCAL POLARIZED VACUUM', 'the field the craft is said to move in', C.ion);
-        callout(c, s, fx + 6, fy + fh * 0.75, L + 200, cy + B * 1.3, 'FARADAY CAGE 58', 'guards crew, power plant, cargo', C.ink);
-      }
     }
   };
 
@@ -487,82 +465,91 @@
   };
 
   /* ════════════ 5 · HIGH FREQUENCY GRAVITATIONAL WAVE GENERATOR ════════════ */
-  function wedge(c, ax, ay, rot, scale, kind) {
-    var P = kind ? [[-0.15, -0.95], [0.9, -0.2], [0.55, 0.55], [-0.35, 0.7]] : [[-0.2, -0.75], [0.75, -0.55], [0.45, 0.8], [-0.6, 0.35]];
-    var cs = Math.cos(rot), sn = Math.sin(rot);
-    c.beginPath();
-    P.forEach(function (p, i) { var x = ax + (p[0] * cs - p[1] * sn) * scale, y = ay + (p[0] * sn + p[1] * cs) * scale; if (i) c.lineTo(x, y); else c.moveTo(x, y); });
-    c.closePath();
-  }
   var HFGW = {
-    no: 'US 10,322,827 B2', stamp: 'AFTER FIG. 1–2', hand: 'Gravitational Wave Generator',
+    no: 'US 10,322,827 B2', stamp: 'AFTER FIG. 1', hand: 'Gravitational Wave Generator',
     fig: 'GAS-FILLED SHELL 100 · COUNTER-SPINNING CAVITIES 300', figShort: 'SHELL 100 · CAVITIES 300',
-    layout: function (s) {
-      s.cx = s.W * (s.small ? 0.5 : 0.34); s.cy = s.H * 0.55;
-      s.R = Math.min(s.H * 0.36, s.W * (s.small ? 0.36 : 0.21));
-    },
+    layout: function (s) { sectionLayout(s, 0.625); },
     draw: function (c, s, t) {
-      var cx = s.cx, cy = s.cy, R = s.R, i;
-      // spacetime grid, rippled by waves leaving the shell
-      var waves = []; for (i = 0; i < 3; i++) waves.push(R + ((t * 0.32 + i / 3) % 1) * Math.max(s.W, s.H) * 0.7);
-      function disp(x, y) {
-        var dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy) || 1, d = 0;
-        for (var k = 0; k < waves.length; k++) d += 11 * Math.exp(-Math.pow((r - waves[k]) / 18, 2)) * Math.sin((r - waves[k]) * 0.32);
-        return [x + dx / r * d, y + dy / r * d];
+      var cx = s.cx, cy = s.cy, A = s.A, B = s.B;
+      function section(f, color, width, fill) {
+        c.beginPath(); c.ellipse(cx, cy, A * f, B * f, 0, 0, TAU);
+        if (fill) { c.fillStyle = fill; c.fill(); }
+        c.strokeStyle = color; c.lineWidth = width; c.stroke();
       }
-      c.strokeStyle = rgba(C.vio, 0.42); c.lineWidth = 1.1;
-      for (var gx = 28; gx < s.W; gx += 28) { c.beginPath(); for (var y = 30; y < s.H - 10; y += 8) { var p = disp(gx, y); if (y === 30) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]); } c.stroke(); }
-      for (var gy = 30; gy < s.H - 10; gy += 28) { c.beginPath(); for (var x = 0; x < s.W; x += 8) { var q = disp(x, gy); if (!x) c.moveTo(q[0], q[1]); else c.lineTo(q[0], q[1]); } c.stroke(); }
-      for (i = 0; i < waves.length; i++) {
-        var a = clamp(1 - (waves[i] - R) / (Math.max(s.W, s.H) * 0.7), 0, 1);
-        c.strokeStyle = rgba(C.vio, 0.22 * a); c.lineWidth = 9; c.beginPath(); c.arc(cx, cy, waves[i], 0, TAU); c.stroke();
-        c.strokeStyle = rgba('214,196,255', 0.75 * a); c.lineWidth = 2; c.stroke();
+      c.save();
+      for (var i = 0; i < 4; i++) {
+        var f = (t * 0.32 + i * 0.25) % 1;
+        section(1 + f * 0.48, rgba(C.vio, 0.44 * (1 - f)), 1.1);
       }
-      // shell: charged outer surface 105, vibrated by microwave emitters 400
-      c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fillStyle = '#081747'; c.fill();
-      c.fillStyle = rgba(C.blu, 0.1); c.fill();
-      c.beginPath();
-      for (i = 0; i <= 180; i++) { var a2 = i / 180 * TAU, rr = R + 1.4 * Math.sin(a2 * 60 - t * 40); var px = cx + Math.cos(a2) * rr, py = cy + Math.sin(a2) * rr; if (i) c.lineTo(px, py); else c.moveTo(px, py); }
-      c.strokeStyle = 'rgba(235,250,255,0.95)'; c.lineWidth = 1.7; c.stroke();
-      for (i = 0; i < 10; i++) {
-        var ea = i / 10 * TAU + 0.3, ex = cx + Math.cos(ea) * R * 0.9, ey = cy + Math.sin(ea) * R * 0.9;
-        c.save(); c.translate(ex, ey); c.rotate(ea); c.fillStyle = rgba(C.amb, 0.95); c.fillRect(-3, -4, 6, 8); c.restore();
-        var ww = (t * 50 + i * 9) % 22;
-        c.strokeStyle = rgba(C.amb, (1 - ww / 22) * 0.7); c.lineWidth = 1; c.beginPath(); c.arc(ex, ey, 4 + ww, ea - 0.9, ea + 0.9); c.stroke();
-      }
-      for (i = 0; i < 12; i++) { var qa = i / 12 * TAU; text(c, '+', cx + Math.cos(qa) * (R + 10), cy + Math.sin(qa) * (R + 10), mono(9), rgba(C.alp, 0.8), 'center'); }
-      // two incongruent wedge-shaped acoustic cavities, counter-spinning on parallel offset axes
-      var cav = [[cx - R * 0.36, cy - R * 0.08, 1, 0], [cx + R * 0.38, cy + R * 0.1, -1, 1]];
-      cav.forEach(function (cv) {
-        var rot = t * 1.5 * cv[2], sc = R * 0.42;
-        wedge(c, cv[0], cv[1], rot, sc, cv[3]);
-        c.fillStyle = rgba(C.teal, 0.14); c.fill(); c.strokeStyle = rgba(C.teal, 0.95); c.lineWidth = 1.5; c.stroke();
-        c.save(); wedge(c, cv[0], cv[1], rot, sc, cv[3]); c.clip();
-        for (var k = 0; k < 4; k++) {   // sound from a generator 200 inside each cavity
-          var sr = ((t * 40 + k * 14) % 56);
-          c.strokeStyle = rgba(C.teal, (1 - sr / 56) * 0.8); c.lineWidth = 1.2;
-          c.beginPath(); c.arc(cv[0] + Math.cos(rot) * sc * 0.1, cv[1] + Math.sin(rot) * sc * 0.1, sr, 0, TAU); c.stroke();
+      section(1, 'rgba(228,247,255,0.95)', 1.6, rgba(C.blu, 0.14));
+      section(0.935, rgba(C.ink, 0.89), 1.2, '#0b1c48');
+      c.save(); c.translate(cx, cy); c.scale(B, B);
+      // The patent shows both cavities in elevation. Animate acoustic fronts and
+      // indicate their opposite rotations without swinging the shafts out of plane.
+      function cavity(lower) {
+        var len = lower ? 0.86 : 0.98, h = lower ? 0.44 : 0.36;
+        c.save();
+        if (lower) c.rotate(Math.PI);
+        c.translate(0.07, -0.24);
+        c.lineWidth = 1.15 / B; c.strokeStyle = rgba(C.ink, 0.87);
+        c.strokeRect(-0.018, 0, 0.036, 0.16);
+        c.beginPath(); c.moveTo(-0.06, 0); c.lineTo(-0.06, -h); c.lineTo(len, 0); c.closePath();
+        c.fillStyle = rgba(C.teal, 0.12); c.fill();
+        c.lineWidth = 1.5 / B; c.strokeStyle = rgba(C.teal, 1); c.stroke();
+        c.save(); c.clip();
+        for (var j = 0; j < 7; j++) {
+          var phase = (t * 0.42 + j / 7) % 1;
+          c.beginPath(); c.arc(-0.05, -h * 0.33, phase * len, -Math.PI / 2, Math.PI / 2);
+          c.strokeStyle = rgba(C.teal, 0.76 * (1 - phase)); c.lineWidth = 1.3 / B; c.stroke();
         }
         c.restore();
-        c.fillStyle = rgba(C.teal, 1); c.beginPath(); c.arc(cv[0], cv[1], 2.5, 0, TAU); c.fill();
-        text(c, cv[2] > 0 ? '⟳' : '⟲', cv[0], cv[1] - sc * 1.05, mono(14), rgba(C.teal, 0.95), 'center');
-      });
-      // power 500 and motor 800 between the cavities, on support 600
-      c.strokeStyle = rgba(C.ink, 0.5); c.lineWidth = 1;
-      c.beginPath(); c.moveTo(cx - R * 0.36, cy - R * 0.08); c.lineTo(cx + R * 0.38, cy + R * 0.1); c.stroke();
-      c.fillStyle = 'rgba(8,22,70,0.95)'; c.fillRect(cx - R * 0.09, cy - R * 0.05, R * 0.18, R * 0.16);
-      c.strokeStyle = rgba(C.grn, 0.9); c.strokeRect(cx - R * 0.09, cy - R * 0.05, R * 0.18, R * 0.16);
-      text(c, '500·800', cx, cy + R * 0.03, mono(s.small ? 6 : 7), rgba(C.grn, 0.95), 'center');
-      if (s.small) { text(c, 'gravitational waves (claimed)', s.W / 2, s.H - 30, hand(12), rgba(C.vio, 0.9), 'center'); return; }
-      var lx = cx + R * 1.45, Rr = s.W - 24;
-      if (Rr - lx > 240) {
-        callout(c, s, cx + R * 0.7, cy - R * 0.7, lx, cy - R * 0.95, 'GAS-FILLED SHELL 100 · CERMET', 'outer surface charged and vibrated', '235,250,255');
-        callout(c, s, cx + R * 0.86, cy - R * 0.25, lx, cy - R * 0.45, 'MICROWAVE EMITTERS 400', '', C.amb);
-        callout(c, s, cx + R * 0.55, cy + R * 0.15, lx, cy + R * 0.1, 'ACOUSTIC RESONANT CAVITIES 300', 'wedge-shaped · counter-spinning', C.teal);
-        callout(c, s, cx + R * 0.05, cy + R * 0.11, lx, cy + R * 0.62, 'POWER 500 · MOTOR 800', 'between the cavities', C.grn);
-        text(c, 'gravitational waves', Math.min(s.W - 130, cx + R * 1.5), cy + R * 1.18, hand(15), rgba(C.vio, 0.95), 'center');
-        text(c, '(claimed)', Math.min(s.W - 130, cx + R * 1.5), cy + R * 1.18 + 17, hand(12.5), rgba(C.vio, 0.7), 'center');
+        c.fillStyle = rgba(C.ion, 0.96);
+        [0.29, 0.72].forEach(function (u) {
+          c.fillRect(-0.103, -h * u - 0.036, 0.043, 0.072);
+          c.save(); c.translate(-0.06 + (len + 0.06) * u, -h * (1 - u)); c.rotate(Math.atan2(h, len + 0.06));
+          c.fillRect(-0.043, -0.04, 0.086, 0.04); c.restore();
+        });
+        c.restore();
       }
+      cavity(false); cavity(true);
+      c.strokeStyle = rgba(C.ink, 0.93); c.lineWidth = 1 / B;
+      c.strokeRect(-1.495, -0.044, 2.99, 0.088);
+      c.strokeStyle = rgba(C.amb, 0.82); c.beginPath(); c.moveTo(-1.545, 0); c.lineTo(1.545, 0); c.stroke();
+      [-1, 1].forEach(function (side) {
+        c.save(); c.translate(1.545 * side, 0); c.rotate(Math.PI / 4);
+        c.fillStyle = rgba(C.amb, 1); c.fillRect(-0.035, -0.035, 0.07, 0.07); c.restore();
+        var u = (t * 0.66) % 1;
+        c.beginPath(); c.arc(1.545 * side, 0, 0.08 + 0.17 * u, 0, TAU);
+        c.strokeStyle = rgba(C.amb, 0.8 * (1 - u)); c.stroke();
+      });
+      // Wires 700 between the central motor, the electrical source and the inner shell.
+      c.strokeStyle = rgba(C.grn, 0.78); c.lineWidth = 1.25 / B;
+      c.beginPath(); c.moveTo(0.05, 0.09); c.lineTo(0.14, 0.16); c.lineTo(0.68, 0.16); c.lineTo(0.68, 0.63);
+      c.lineTo(0.42, 0.63); c.lineTo(0.42, 0.897); c.stroke();
+      c.fillStyle = '#102553'; c.fillRect(0.535, 0.27, 0.29, 0.18); c.strokeRect(0.535, 0.27, 0.29, 0.18);
+      c.beginPath(); c.moveTo(0.745, 0.315); c.lineTo(0.63, 0.36); c.lineTo(0.73, 0.36); c.lineTo(0.615, 0.405); c.stroke();
+      c.beginPath(); c.arc(0, 0, 0.118, 0, TAU); c.fill(); c.stroke();
+      c.restore();
+      var arrow = mono(clamp(B * 0.14, 11, 19));
+      text(c, '⟳', cx + B * 0.45, cy - B * 0.64, arrow, rgba(C.teal, 0.95), 'center');
+      text(c, '⟲', cx - B * 0.46, cy + B * 0.67, arrow, rgba(C.teal, 0.95), 'center');
+      if (B > 75) text(c, '800', cx, cy, mono(clamp(B * 0.07, 8, 11)), rgba(C.grn, 1), 'center');
+      if (s.sideNotes) {
+        var offset = Math.min(A * 1.19, s.W * 0.5 - (s.W >= 980 ? 207 : (s.W >= 730 ? 163 : 118)));
+        var left = cx - offset, right = cx + offset, gap = 0.82 * B, notes = s.H > 265 && s.W >= 980;
+        callout(c, s, cx - A * 0.68, cy - B * 0.733, left, cy - gap, 'GAS SHELL 100', notes ? 'cermet outer wall' : '', C.ink);
+        callout(c, s, cx - B * 1.545, cy, left, cy, 'EMITTER 400', '', C.amb);
+        callout(c, s, cx - B * 0.35, cy + B * 0.34, left, cy + gap, 'CAVITY 300', notes ? 'counter-rotating pair' : '', C.teal);
+        callout(c, s, cx + B * 0.31, cy - B * 0.514, right, cy - gap, s.W < 730 ? 'SOUND 200' : 'SOUND GENERATOR 200', '', C.ion);
+        callout(c, s, cx + B * 0.87, cy - B * 0.042, right, cy - B * 0.25, 'SUPPORT 600', '', C.ink);
+        callout(c, s, cx + B * 0.825, cy + B * 0.36, right, cy + gap, 'POWER SOURCE 500', '', C.grn);
+      } else if (s.endNotes) {
+        callout(c, s, cx - A * 0.246, cy - B * 0.97, cx - A * 0.39, cy - s.endY, 'SHELL 100', '', C.ink);
+        callout(c, s, cx + B * 0.535, cy + B * 0.36, cx + A * 0.37, cy + s.endY, 'POWER 500', '', C.grn);
+        callout(c, s, cx + B * 0.29, cy - B * 0.324, cx + A * 0.32, cy - s.endY, 'CAVITY 300', '', C.teal);
+        callout(c, s, cx - B * 0.31, cy + B * 0.57, cx - A * 0.32, cy + s.endY, 'SOUND 200', '', C.ion);
+      }
+      c.restore();
     }
   };
 

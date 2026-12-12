@@ -709,26 +709,8 @@
 
   /* ════════════════════════════ PAGE FX ════════════════════════════ */
 
-  // title: letters materialise one by one (each letter carries its own gradient so the
-  // effect survives background-clip:text)
-  (function title() {
-    var h1 = document.querySelector('.hero h1');
-    if (!h1 || !live) return;
-    var i = 0;
-    h1.setAttribute('aria-label', h1.textContent.trim());
-    ['.h1a', '.h1b'].forEach(function (sel) {
-      var el = h1.querySelector(sel);
-      if (!el) return;
-      el.innerHTML = el.textContent.split('').map(function (ch) {
-        return '<span class="ch" aria-hidden="true" style="--i:' + (i++) + '">' + ch + '</span>';
-      }).join('');
-      el.classList.add('split');
-    });
-  })();
-
-  // scroll beam, back-to-top ring, and the "stuck" state of the sticky search bar
+  // back-to-top ring, and the "stuck" state of the sticky search bar
   (function scroll() {
-    var beam = document.getElementById('beam');
     var toTop = document.getElementById('toTop');
     var hero = document.getElementById('hero');
     var brand = document.querySelector('.console-brand');
@@ -738,7 +720,6 @@
       var doc = document.documentElement;
       var max = Math.max(1, doc.scrollHeight - window.innerHeight);
       var p = Math.min(1, Math.max(0, window.scrollY / max));
-      if (beam) beam.style.transform = 'scaleX(' + p.toFixed(4) + ')';
       if (toTop) {
         toTop.style.setProperty('--sp', (p * 100).toFixed(1));
         toTop.classList.toggle('on', window.scrollY > 700);

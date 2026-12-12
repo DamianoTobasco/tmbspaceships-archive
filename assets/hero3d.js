@@ -1,63 +1,156 @@
-/* The Blueprint / 3D switch in the page header.
- *
- * Both pages show their exhibits as blueprint sheets in the header's stage band. This puts the
- * current exhibit's 3D working model (pais3d.js + a p3d-*.js scene) in that same band instead.
- *
- *   markup    <div class="viewmode" id="viewmode"> with two buttons, data-viz="bp" and data-viz="3d"
- *   listens   'exhibit' on #hero (the page says which exhibit is showing: hero[data-exhibit])
- *   tells     'heroviz' on #hero, detail '3d' or 'bp', so the page can pause its blueprint drawing
- *   scenes    exhibit "pump" uses scene "tmb-pump" if there is one, else scene "pump"
- */
+/* The two collections share a viewer. The original drawings are independent
+ * canvases, so a loss of WebGL never prevents reading a drawing. */
 (function () {
   'use strict';
-  var P3 = window.Pais3D, hero = document.getElementById('hero'), stage = document.getElementById('stage'), sw = document.getElementById('viewmode');
-  if (!hero || !stage || !sw) return;
-  if (!P3 || !P3.ok) { sw.hidden = true; return; }
-  var box = null, inst = null, mode = 'bp', inView = true, shown = '';
-  function sceneKey() {
-    var name = hero.getAttribute('data-exhibit') || '';
-    return P3.scenes['tmb-' + name] ? 'tmb-' + name : P3.scenes[name] ? name : null;
-  }
-  function run() { if (inst) { if (inView && !document.hidden) inst.start(); else inst.stop(); } }
-  function mount() {
-    var k = mode === '3d' ? sceneKey() : null, viz = k ? '3d' : 'bp';
-    if (k !== shown) {
-      if (inst) { inst.destroy(); inst = null; }
-      shown = k;
-      if (k) {
-        if (!box) { box = document.createElement('div'); box.className = 'p3d hero3d'; stage.appendChild(box); }
-        box.hidden = false;
-        stage.removeAttribute('aria-hidden');
-        inst = P3.create(box, k, { compact: true });
-        if (!inst) { viz = 'bp'; shown = null; }
-      }
-      if (!shown && box) { box.hidden = true; stage.setAttribute('aria-hidden', 'true'); }
+  const P3 = window.Pais3D;
+  const hero = document.getElementById('hero');
+  const stage = document.getElementById('stage');
+  const sw = document.getElementById('viewmode');
+  const strip = hero.querySelector('.model-strip');
+  const source = document.getElementById('source');
+  const pais = document.body.classList.contains('pais');
+  const drawings = {
+    pump: ['Ion Pumpy Thing', 'Closed-cycle plasma amplifier', '0566', '1863076717251719301', 0],
+    craft: ['Brown-Cahill Method', 'Field propulsion spacecraft', '0712', '1865838548815053118', 2],
+    bubble: ['Vacuum Bubble', 'Buoyancy system teaching model', '0403', '1819639375367377026', 0],
+    mod: ['Plasma Modulator', 'Low-frequency modulator for open-air combustion', '1474', '1963368183693201644', 0],
+    reactor: ['Fusion Drive', 'Proton–boron fusion concept', '', '', 0]
+  };
+  const patents = {
+    craft: ['Inertial Mass Reduction', 'Craft with a resonant cavity shroud', 'Inertial Mass Craft'],
+    heem: ['EM Field Generator', 'High-energy electromagnetic field generator', 'Field Generator'],
+    rtsc: ['Superconductor', 'Piezoelectric wire and helical coil', 'Superconductor'],
+    fusion: ['Plasma Compression', 'Fusion device with counter-rotating fusors', 'Fusion Device'],
+    hfgw: ['Gravitational Waves', 'High-frequency gravitational wave generator', 'Wave Generator']
+  };
+  const keys = Object.keys(pais ? patents : drawings);
+  const buttons = Array.from(strip.querySelectorAll('button'));
+  const keyOf = name => pais ? name : 'tmb-' + name;
+  const canMove = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const short = index => String(index + 1).padStart(2, '0');
+  buttons.forEach((b,i) => {
+    const name = keys[i];
+    const thumb = document.createElement('img');
+    thumb.src = 'assets/models/' + keyOf(name) + '.webp';
+    thumb.alt = '';
+    b.prepend(thumb);
+    b.querySelector('b').textContent = pais ? patents[name][2] : drawings[name][0];
+  });
+  function describe() {
+    const name = hero.dataset.exhibit;
+    const i = keys.indexOf(name);
+    const data = (pais ? patents : drawings)[name];
+    const filing = pais && window.PaisViz.list[i];
+    const id = filing ? filing.no : data[2] ? 'TMB-' + data[2] : 'p–¹¹B';
+    document.getElementById('drawingId').innerHTML = '<b>FIG. ' + short(i) + '</b><i></i>' + id;
+    document.getElementById('modelName').textContent = data[0];
+    document.getElementById('modelSummary').textContent = data[1];
+    source.hidden = !pais && !data[3];
+    source.dataset.act = pais ? 'read' : 'drawing';
+    if (pais) {
+      source.dataset.doc = filing.gp;
+      source.dataset.tab = 'drawings';
+    } else {
+      source.dataset.id = data[3];
+      source.dataset.index = data[4];
     }
-    if (hero.getAttribute('data-viz') !== viz) {
-      hero.setAttribute('data-viz', viz);
-      hero.dispatchEvent(new CustomEvent('heroviz', { detail: viz }));
+    source.innerHTML = (pais ? 'Patent drawings' : name === 'craft' ? 'Original poster' : 'Original sketch') +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>';
+    buttons.forEach((b,j) => b.tabIndex = j === i ? 0 : -1);
+    const b = buttons[i];
+    strip.scrollTo({left: b.offsetLeft - (strip.clientWidth - b.offsetWidth)/2, behavior: canMove ? 'smooth' : 'instant'});
+  }
+
+  let instance, shown, mode, inView = true, webgl = P3 && P3.ok;
+  function run() {
+    if (!instance) return;
+    if (inView && !document.hidden && !document.querySelector('dialog[open]')) instance.start();
+    else instance.stop();
+  }
+  function mount() {
+    const key = mode === '3d' ? keyOf(hero.dataset.exhibit) : null;
+    if (key !== shown) {
+      if (instance) instance.destroy();
+      instance = null;
+      stage.replaceChildren();
+      shown = key;
+      if (key) {
+        const host = document.createElement('div');
+        host.className = 'p3d hero3d';
+        stage.appendChild(host);
+        if (webgl) instance = P3.create(host,key,{compact:true});
+        if (!instance) {
+          host.className = 'still-model';
+          host.innerHTML = '<img alt="3D rendering" src="assets/models/' + key + '-large.webp"><p>Static view · WebGL unavailable</p>';
+        }
+      }
+    }
+    stage.setAttribute('aria-hidden', String(!key));
+    if (hero.dataset.viz !== mode) {
+      hero.dataset.viz = mode;
+      hero.dispatchEvent(new CustomEvent('heroviz', {detail:mode}));
     }
     run();
   }
-  function set(m, save) {
-    mode = m === '3d' ? '3d' : 'bp';
-    Array.prototype.forEach.call(sw.querySelectorAll('[data-viz]'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-viz') === mode ? 'true' : 'false'); });
-    mount();
-    if (save) { try { localStorage.setItem('hero-viz', mode); } catch (e) { /* private mode */ } }
+  function updateLink() {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('exhibit', hero.dataset.exhibit);
+      url.searchParams.set('viz',mode);
+      history.replaceState(history.state,'',url);
+    } catch (_) { /* file URLs in private windows */ }
   }
-  sw.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-viz]') : null;
-    if (b) set(b.getAttribute('data-viz'), true);
+  function set(m,save) {
+    mode = m === 'bp' ? 'bp' : '3d';
+    for (const b of sw.querySelectorAll('button')) {
+      b.setAttribute('aria-selected', String(b.dataset.viz === mode));
+      b.tabIndex = b.dataset.viz === mode ? 0 : -1;
+    }
+    mount();
+    if (save) {
+      updateLink();
+      try { localStorage.setItem('hero-viz',mode); } catch (_) {}
+    }
+  }
+  sw.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) set(b.dataset.viz,true);
   });
-  hero.addEventListener('exhibit', function () { if (mode === '3d') mount(); });
-  hero.addEventListener('p3d-fail', function () { sw.hidden = true; set('bp'); });   // no usable WebGL: keep the blueprints
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; run(); }, { threshold: 0 }).observe(hero);
-  document.addEventListener('visibilitychange', run);
-  window.addEventListener('resize', function () { if (inst) inst.resize(); });
-  window.Hero3D = { set: set, mode: function () { return mode; } };
-  var pref = null;
-  try { pref = localStorage.getItem('hero-viz'); } catch (e) { /* private mode */ }
-  var want = (location.search.match(/[?&]viz=(3d|bp)\b/) || [])[1] || pref;
-  hero.setAttribute('data-viz', 'bp');
-  if (want === '3d') set('3d');
+  for (const tabs of [sw,strip]) {
+    tabs.addEventListener('keydown', e => {
+      const all = Array.from(tabs.querySelectorAll('button'));
+      let i = all.indexOf(e.target);
+      if (i < 0) return;
+      if (e.key === 'ArrowRight') i++;
+      else if (e.key === 'ArrowLeft') i--;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = all.length-1;
+      else return;
+      e.preventDefault();
+      const next = all[(i + all.length)%all.length];
+      next.click();
+      next.focus({preventScroll:true});
+    });
+  }
+  hero.addEventListener('exhibit', () => { describe(); mount(); updateLink(); });
+  hero.addEventListener('p3d-fail', () => { webgl = false; shown = null; mount(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    run();
+  }).observe(stage);
+  document.addEventListener('visibilitychange',run);
+  const modalWatcher = new MutationObserver(run);
+  document.querySelectorAll('dialog').forEach(el => modalWatcher.observe(el,{attributeFilter:['open']}));
+  window.addEventListener('resize', () => { if (instance) instance.resize(); });
+  document.querySelector('.jump-search').addEventListener('click', () => {
+    const q = document.getElementById('q');
+    q.focus({preventScroll:true});
+    q.select();
+    document.getElementById('archive').scrollIntoView({behavior:canMove?'smooth':'instant'});
+  });
+  window.Hero3D = {set, mode:() => mode};
+  let pref;
+  try { pref = localStorage.getItem('hero-viz'); } catch (_) {}
+  describe();
+  set(new URLSearchParams(location.search).get('viz') || pref || '3d');
 })();

@@ -125,7 +125,9 @@
   function base() {
     var hr = host.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
     var top = sr.top - hr.top, h = Math.max(150, sr.height);
-    var small = W < 760, pad = small ? 10 : clamp(W * 0.03, 16, 48);
+    // Pump instrumentation and the open-air modulator need extra room for their side notes.
+    var small = W < ((sheetName === 'pump' || sheetName === 'mod') ? 1060 : 760);
+    var pad = W < 600 ? 10 : clamp(W * 0.03, 16, 48);
     // keep the sheet clear of the title above and the readout row below
     return { small: small, wide: W >= 1180, sx: pad, sy: top + (small ? 4 : 14), sw: W - pad * 2, sh: h - (small ? 8 : 22) };
   }
@@ -154,22 +156,73 @@
         text(c, String(i), gx + 35, s.sy + s.sh - 10, mono(7), ink(0.35), 'center');
       }
     }
+    if (s.small) {
+      // Hold two gutters clear of moving parts, including the full-height diaphragm.
+      var stamp = def.stamp.split(' · ')[0];
+      text(c, stamp, s.sx + 16, s.sy + 23, mono(10), ink(.92));
+      text(c, def.hand, s.sx + s.sw - 16, s.sy + 23, hand(clamp(s.sw * .046, 14, 21)), '#fff', 'right');
+      var specs = {
+        pump: '20 kV at 300 kHz   ·   10–30 Hz piston',
+        craft: '60 GHz   ·   0.1–70 Hz diaphragm',
+        bubble: 'Double-pulsed AC   ·   Below 70 Hz',
+        mod: '0.250″ 4130 steel   ·   Below 70 Hz'
+      };
+      var a = s.sx + 14, b = s.sx + s.sw - 14;
+      c.lineWidth = 1; c.strokeStyle = ink(.25);
+      [s.sy + 42, s.sy + s.sh - 40].forEach(function(y){poly(c, [[a,y],[b,y]]); c.stroke();});
+      text(c, specs[sheetName], s.sx + s.sw / 2, s.sy + s.sh - 22, mono(clamp(s.sw * .031, 10, 12)), ink(.94), 'center');
+      return;
+    }
     // titles: mono heading top-left, handwritten name top-right, drawing number bottom-right
-    var hpx = s.small ? 15 : 24;
+    var hpx = 24;
     c.font = hand(hpx);
     var handW = c.measureText(def.hand).width;
     if ('letterSpacing' in c) c.letterSpacing = '1.4px';
-    if (s.small) {
-      text(c, def.titleShort, s.sx + s.sw - 12, s.sy + s.sh - 11, mono(7), ink(0.75), 'right');
-    } else {
-      c.font = mono(10);
-      var room = s.sw - handW - 64;
-      var ttl = c.measureText(def.title).width <= room ? def.title : c.measureText(def.titleMid).width <= room ? def.titleMid : def.titleShort;
-      text(c, ttl, s.sx + 16, s.sy + 18, mono(10), ink(0.92));
-    }
+    c.font = mono(10);
+    var room = s.sw - handW - 64;
+    var ttl = c.measureText(def.title).width <= room ? def.title : c.measureText(def.titleMid).width <= room ? def.titleMid : def.titleShort;
+    text(c, ttl, s.sx + 16, s.sy + 18, mono(10), ink(0.92));
     if ('letterSpacing' in c) c.letterSpacing = '0px';
-    text(c, def.hand, s.sx + s.sw - 16, s.sy + (s.small ? 15 : 24), hand(hpx), 'rgba(255,255,255,0.96)', 'right');
-    if (!s.small) text(c, def.stamp, s.sx + s.sw - 16, s.sy + s.sh - 17, mono(8), ink(0.5), 'right');
+    text(c, def.hand, s.sx + s.sw - 16, s.sy + 24, hand(hpx), 'rgba(255,255,255,0.96)', 'right');
+    text(c, def.stamp, s.sx + s.sw - 16, s.sy + s.sh - 17, mono(8), ink(0.5), 'right');
+  }
+
+  // Leaders stay tied to the same coordinates as the animated parts.
+  function callout(c, s, label, fx, fy, x, y, rgb) {
+    var ax = s.sx + s.sw * fx, ay = s.sy + s.sh * fy;
+    var size = clamp(s.sw * .03, 9.5, 12), sign = y < ay ? -1 : 1;
+    var color = rgb || C.ink;
+    c.lineWidth = 1; c.strokeStyle = rgba(color,.76);
+    poly(c, [[ax, ay + sign * 11], [ax, ay + (y - ay) * .58], [x, y]]); c.stroke();
+    c.fillStyle = rgba(color,.97); c.beginPath(); c.arc(x, y, 2, 0, TAU); c.fill();
+    text(c, label, ax, ay, mono(size), rgba(color,.99), 'center');
+  }
+  function compactLabels(c, s) {
+    var y = s.yc, r = s.Rf;
+    if (sheetName === 'pump') {
+      callout(c,s,'Piston',.622,.264,s.pis0 + s.pisW * .67,y - s.Ri * .75,C.grn);
+      callout(c,s,'Servo',.835,.264,s.servo0 + (s.flow1 - s.servo0) * .5,y - s.Ri * .71,C.ink);
+      callout(c,s,'Seed gas',.15,.806,s.inlet,s.feedY + 18,C.grn);
+      callout(c,s,'Magnetron',.41,.806,s.mag,y + s.Ro + 24,C.blu);
+      callout(c,s,'Water jacket',.755,.806,s.x1 + s.L * .618,y + s.Ro * .84,C.vio);
+      callout(c,s,'Screens',.296,.365,(s.scr0+s.scr1)/2,y - s.Ri * .87,C.teal);
+    } else if (sheetName === 'craft') {
+      callout(c,s,'Drive coils',.217,.203,s.fx0 + r*.86,y-r*.54,C.ink);
+      callout(c,s,'Plasma envelope',.73,.203,s.cx+s.Lf*.16,y-r-s.d2,C.pnk);
+      callout(c,s,'Heated antenna',.205,.801,s.fx0-3,y,C.amb);
+      callout(c,s,'Diaphragm',.798,.801,s.fx1-r*.58,y+r*.53,C.teal);
+    } else if (sheetName === 'bubble') {
+      callout(c,s,'Attitude control',.235,.203,s.bk.att[0]+s.bk.att[2]*.5,s.bk.att[1],C.ink);
+      callout(c,s,'Propulsion',.76,.203,s.bk.prop[0]+s.bk.prop[2]*.5,s.bk.prop[1],C.grn);
+      callout(c,s,'Heated antenna',.207,.801,s.fx0,y,C.amb);
+      callout(c,s,'Bubble edge',.762,.801,s.cx+s.Lf*.17,y+r+s.db,C.vio);
+    } else {
+      callout(c,s,'Ion-rich zone',.225,.205,s.xd-s.Lfl*.57,y-s.Hfl*.615,C.vio);
+      callout(c,s,'Drive coil',.727,.205,s.cx0+s.cw*.21,s.cyT+s.ch*.16,C.ink);
+      callout(c,s,'Heated antenna',.231,.797,s.xd-12-s.La*.57,y+s.ha,C.amb);
+      callout(c,s,'Diaphragm',.752,.797,s.xd,y+s.sh*.247,C.blu);
+      tag(c,'60 GHz',s.px0 + (s.px1-s.px0)*.5,y,mono(10),rgba(C.ink,.95),'center');
+    }
   }
 
   var SHEETS = {};
@@ -218,17 +271,19 @@
       layout: function (b) {
       var small = b.small, sx = b.sx, sy = b.sy, sw = b.sw, sh = b.sh;
       var L = sw * (small ? 0.9 : 0.86), x1 = sx + sw * (small ? 0.05 : 0.04);
-      var Ro = Math.min(sh * 0.19, 84), Ri = Ro * 0.7, er = Ri * 0.74;
-      var yc = sy + sh * (small ? 0.6 : 0.61);
+      var Ro = small ? Math.min(L * .095, sh * .135, 76) : Math.min(sh * 0.19, 84), Ri = Ro * 0.7, er = Ri * 0.74;
+      var yc = sy + sh * (small ? 0.545 : 0.61);
       var gap = Math.max(10, L * 0.03);
-      var boxY = sy + (small ? 26 : 40);
-      var boxH = clamp(yc - Ro - boxY - (small ? 16 : 26), 22, 76);
+      var boxY = sy + (small ? Math.max(60, sh * .16) : 40);
+      var boxH = small ? clamp(sh * .128, 39, 64) : clamp(yc - Ro - boxY - 26, 22, 76);
       var xA = x1 + Ro * 0.95;
       var scr0 = xA + er + gap, scr1 = scr0 + L * (small ? 0.2 : 0.24);
       var xB = scr1 + gap + er;
       var pis0 = xB + er + 4, pisW = L * 0.1, stroke = L * 0.02;
-      var ionX = xA - Math.min(L * 0.04, 44), ionW = small ? L * 0.22 : Math.min(L * 0.19, 230);
-      var colX = ionX + ionW + (small ? 6 : Math.min(L * 0.02, 24)), colW = small ? L * 0.17 : Math.min(L * 0.16, 200);
+      var ionX = small ? x1 + L * .007 : xA - Math.min(L * 0.04, 44);
+      var ionW = small ? L * .202 : Math.min(L * 0.19, 230);
+      var colX = small ? x1 + L * .227 : ionX + ionW + Math.min(L * 0.02, 24);
+      var colW = small ? Math.min(L * .188, xB - colX - 10) : Math.min(L * 0.16, 200);
       var S = { small: small, wide: b.wide, sx: sx, sy: sy, sw: sw, sh: sh, L: L, x1: x1, Ro: Ro, Ri: Ri, er: er, yc: yc,
             boxY: boxY, boxH: boxH, xj: x1 + L * 0.86, xEnd: x1 + L * 0.985,
             xA: xA, xB: xB, scr0: scr0, scr1: scr1, pis0: pis0, pisW: pisW, stroke: stroke,
@@ -236,7 +291,7 @@
             mag: scr1 + gap * 0.5, inlet: scr0 - gap * 0.5, pw: small ? 4 : 6,
             yT: yc - Ri * 0.26, yB: yc + Ri * 0.26,
             ion: { x: ionX, w: ionW }, col: { x: colX, w: colW }, screens: [] };
-      var n = small ? 9 : L > 900 ? 18 : 14;
+      var n = small ? clamp(Math.floor(L * .024), 7, 14) : L > 900 ? 18 : 14;
       for (var i = 0; i < n; i++) {
         S.screens.push({ x: scr0 + (scr1 - scr0) * (i + 0.5) / n, h: Ri * 0.92 * (0.42 + 0.58 * Math.sin(Math.PI * (i + 0.5) / n)) });
       }
@@ -328,8 +383,8 @@
         var mx = b.x + b.w / 2, y0 = s.boxY;
         if (bx[1] === 0) {
           if (s.small) {
-            text(c, 'IONIZER', mx, y0 + s.boxH * 0.34, '500 7px ' + MONO, ink(0.95), 'center');
-            text(c, '20KV 300KHZ', mx, y0 + s.boxH * 0.7, '500 6.5px ' + MONO, rgba(C.amb, 0.95), 'center');
+            text(c, 'IONIZER', mx, y0 + s.boxH * 0.34, mono(clamp(s.L * .03, 8, 11)), ink(0.95), 'center');
+            text(c, '20 kV', mx, y0 + s.boxH * 0.7, mono(10), rgba(C.amb, 0.95), 'center');
           } else if (s.boxH >= 46) {
             var big = s.boxH >= 66;
             text(c, 'Min Field IONIZER', mx, y0 + (big ? 17 : 13), (big ? 16 : 13) + 'px ' + HAND, ink(0.95), 'center');
@@ -341,7 +396,7 @@
           }
         } else {
           if (s.small) {
-            text(c, 'OUTPUT', mx, y0 + s.boxH * 0.5, '500 7px ' + MONO, ink(0.95), 'center');
+            text(c, 'OUTPUT', mx, y0 + s.boxH * 0.5, mono(clamp(s.L * .03, 8, 11)), ink(0.95), 'center');
           } else {
             var big2 = s.boxH >= 66;
             text(c, 'OUTPUT', mx, y0 + (s.boxH >= 46 ? (big2 ? 15 : 12) : s.boxH * 0.33), '500 ' + (big2 ? 10 : 9) + 'px ' + MONO, ink(0.95), 'center');
@@ -389,8 +444,6 @@
         text(c, 'MAGNATRON', s.mag + mw + 8, my0 + 5, '500 9px ' + MONO, ink(0.95));
         text(c, '1GHz or >', s.mag + mw + 8, my0 + 18, '12px ' + HAND, ink(0.8));
         text(c, '50 watt', s.mag + mw + 8, my0 + 31, '12px ' + HAND, ink(0.8));
-      } else {
-        text(c, 'MAGNATRON', s.mag, my0 + mh + 8, '500 6.5px ' + MONO, ink(0.8), 'center');
       }
 
       // ion seed-gas inlet: pipe, filament heater box, vent
@@ -425,10 +478,10 @@
           leader(hsx + 4, s.yc + s.Ri * 0.5, hx + 30, ly - 7);
           text(c, 'HASTELLOY SCREENS', hx, ly, '500 9px ' + MONO, grn);
         }
-        var wx2 = s.pis0 + s.pisW * 0.5;
-        leader(wx2, s.yc + (s.Ro + s.Ri) / 2, wx2 + 22, ly - 7);
-        text(c, 'WATER JACKET', wx2 + 26, ly, '500 9px ' + MONO, grn);
-        var vx = s.servo0 + 8;
+        var wx2 = s.pis0 + s.pisW * 0.5, vx = s.servo0 + 8;
+        var jacketLabel = Math.min(wx2 + 26, vx - 84);
+        leader(wx2, s.yc + (s.Ro + s.Ri) / 2, jacketLabel + 3, ly - 7);
+        text(c, 'WATER JACKET', jacketLabel, ly, mono(9), grn);
         leader(vx + 26, s.yc + s.Ri * 0.7, vx + 12, ly - 7);
         text(c, 'LINEAR SERVO PISTON', vx, ly, '500 10px ' + MONO, grn);
         if (room > 48) text(c, '3000 watt drive motor · HIGH SPEED', vx, ly + 16, '12.5px ' + HAND, rgba(C.grn, 0.85));
@@ -553,7 +606,7 @@
 
       // magnetron output
       for (i = 0; i < 3; i++) {
-        var mr = 5 + ((t * 34 + i * 12) % 36);
+        var mr = (5 + ((t * 34 + i * 12) % 36)) * (s.small ? Math.min(1, s.Ri / 35) : 1);
         ctx.strokeStyle = rgba(C.blu, (1 - mr / 41) * 0.85 * dyn); ctx.lineWidth = 1.3;
         ctx.beginPath(); ctx.arc(s.mag, s.yc + s.Ri, mr, -Math.PI * 0.85, -Math.PI * 0.15); ctx.stroke();
       }
@@ -594,9 +647,9 @@
       hand: 'Antigravity Spacecraft', stamp: 'DWG TMB-0712 · OPEN SOURCE',
       layout: function (b) {
         var s = Object.assign({}, b);
-        s.yc = b.sy + b.sh * (b.small ? 0.52 : 0.52);
-        s.Rf = Math.min(b.sh * (b.small ? 0.165 : b.wide ? 0.185 : 0.2), 76);
-        s.Lf = b.small ? b.sw * 0.6 : Math.min(b.sw * (b.wide ? 0.44 : 0.6), s.Rf * 10.5);
+        s.yc = b.sy + b.sh * (b.small ? 0.5 : 0.52);
+        s.Rf = b.small ? Math.min(b.sw*.114, b.sh*.124) : Math.min(b.sh * (b.wide ? 0.185 : 0.2), 76);
+        s.Lf = b.small ? b.sw * 0.717 : Math.min(b.sw * (b.wide ? 0.44 : 0.6), s.Rf * 10.5);
         var cx = b.sx + b.sw * 0.5;
         s.cx = cx; s.fx0 = cx - s.Lf / 2; s.fx1 = cx + s.Lf / 2;
         s.d1 = s.Rf * 0.42; s.d2 = s.Rf * (b.small ? 0.82 : 0.95);
@@ -653,9 +706,9 @@
         // interior blocks
         var B = s.blocks;
         if (s.small) {
-          block(c, B.res[0], B.res[1], B.res[2], B.res[3], ['60GHz'], C.amb, 7);
-          block(c, B.mcu[0], B.mcu[1], B.mcu[2], B.mcu[3], ['MASTER', 'MCU'], C.blu, 7);
-          block(c, B.hv[0], B.hv[1], B.hv[2], B.hv[3], ['60GHz'], C.amb, 7);
+          block(c, B.res[0], B.res[1], B.res[2], B.res[3], ['60 GHz'], C.amb, 10, '60GHz');
+          block(c, B.mcu[0], B.mcu[1], B.mcu[2], B.mcu[3], ['MASTER', 'MCU'], C.blu, 10, 'MCU');
+          block(c, B.hv[0], B.hv[1], B.hv[2], B.hv[3], ['60 GHz'], C.amb, 10, '60GHz');
         } else {
           block(c, B.gas[0], B.gas[1], B.gas[2], B.gas[3], ['GAS MIXTURE MCU'], C.ink);
           block(c, B.res[0], B.res[1], B.res[2], B.res[3], ['HF ELECTRON RESIVOIR', '60GHz · mod 1.3–1.8GHz'], C.amb, 8.5, 'ELECTRON RESIVOIR');
@@ -844,8 +897,8 @@
       layout: function (b) {
         var s = Object.assign({}, b), i;
         s.yc = b.sy + b.sh * (b.small ? 0.5 : 0.53);
-        s.Rf = Math.min(b.sh * (b.small ? 0.175 : b.wide ? 0.19 : 0.215), 80);
-        s.Lf = b.small ? b.sw * 0.6 : Math.min(b.sw * (b.wide ? 0.4 : 0.5), s.Rf * 7.4);
+        s.Rf = b.small ? Math.min(b.sw*.13, b.sh*.133) : Math.min(b.sh * (b.wide ? 0.19 : 0.215), 80);
+        s.Lf = b.small ? b.sw * 0.746 : Math.min(b.sw * (b.wide ? 0.4 : 0.5), s.Rf * 7.4);
         s.cx = b.sx + b.sw * (b.wide ? 0.4 : 0.5);
         s.fx0 = s.cx - s.Lf / 2; s.fx1 = s.cx + s.Lf / 2;
         s.db = s.Rf * (b.small ? 0.72 : 0.84);
@@ -891,7 +944,16 @@
         });
         // wiring
         s.wires.forEach(function (w) { c.strokeStyle = rgba(w.rgb, 0.8); c.lineWidth = 1.3; c.lineJoin = 'round'; poly(c, w.pts); c.stroke(); });
-        var px = s.small ? 7 : 9;
+        if (s.small) {
+          var keys = {antL:'ANT',antR:'ANT',att:'ATT',mcu:'MCU',prop:'PROP',ac:'AC',bouy:'BUOYANCY',dc:'DC',bat:'BAT'};
+          var colors = {antL:C.amb, antR:C.amb, att:C.blu, prop:C.grn, bouy:C.alp};
+          Object.keys(keys).forEach(function(k){
+            var b = K[k];
+            block(c,b[0],b[1],b[2],b[3],[keys[k]],colors[k] || C.ink,10);
+          });
+          return;
+        }
+        var px = 9;
         block(c, K.antL[0], K.antL[1], K.antL[2], K.antL[3], ['HEATED', 'ANTENNA'], C.amb, px, 'ANTENNA');
         block(c, K.antR[0], K.antR[1], K.antR[2], K.antR[3], ['HEATED', 'ANTENNA'], C.amb, px, 'ANTENNA');
         block(c, K.att[0], K.att[1], K.att[2], K.att[3], ['Attitude', 'COMMAND', 'CONTROL'], C.blu, px, 'ATTITUDE');
@@ -901,7 +963,6 @@
         block(c, K.bouy[0], K.bouy[1], K.bouy[2], K.bouy[3], ['BOUYANCY', 'SYSTEM'], C.alp, px + 1);
         block(c, K.dc[0], K.dc[1], K.dc[2], K.dc[3], ['ESS', 'DC', 'BUSS'], C.ink, px, 'DC BUSS');
         block(c, K.bat[0], K.bat[1], K.bat[2], K.bat[3], ['BATTERY'], C.ink, px);
-        if (s.small) return;
         text(c, 'RIGID BODY', s.fx0 + s.Rf * 0.62, s.yc + s.Rf - 9, mono(7), ink(0.8));
         // labels
         var topY = s.yc - s.Rf - s.db, botY = s.yc + s.Rf + s.db;
@@ -1032,12 +1093,12 @@
         var s = Object.assign({}, b), i;
         s.yc = b.sy + b.sh * 0.5;
         s.xd = b.sx + b.sw * (b.small ? 0.5 : 0.47);
-        s.gap = clamp(b.sh * 0.075, 9, 24);
-        s.Lfl = (s.xd - b.sx) * 0.9; s.Hfl = b.sh * 0.33;
+        s.gap = b.small ? clamp(b.sw*.043,11,22) : clamp(b.sh * 0.075, 9, 24);
+        s.Lfl = (s.xd - b.sx) * 0.9; s.Hfl = b.small ? Math.min(b.sh*.211,b.sw*.195) : b.sh * 0.33;
         s.La = Math.min(s.Lfl * 0.36, 210); s.ha = s.gap * 0.6;
         var off = b.small ? 7 : 14;
         s.cx0 = s.xd + (b.small ? 15 : 34); s.cw = b.small ? b.sw * 0.13 : clamp(b.sw * 0.1, 70, 130);
-        s.ch = clamp(b.sh * 0.21, 26, 70);
+        s.ch = b.small ? Math.min(b.sh*.14,b.sw*.145) : clamp(b.sh * 0.21, 26, 70);
         s.cyT = s.yc - s.gap - off - s.ch; s.cyB = s.yc + s.gap + off;
         s.px0 = s.cx0 + s.cw; s.px1 = b.sx + b.sw - (b.small ? 12 : 20);
         parts = [];
@@ -1051,7 +1112,10 @@
       statics: function (c, s) {
         var i, j, ink = function (a) { return rgba(C.ink, a); };
         // left: open air (electron-ion mix). right: cold gas feed zone, hatched
-        c.save(); rr(c, s.sx + 6, s.sy + 6, s.sw - 12, s.sh - 12, 5); c.clip();
+        c.save();
+        if (s.small) { c.beginPath(); c.rect(s.sx + 6, s.sy + 43, s.sw - 12, s.sh - 84); }
+        else rr(c, s.sx + 6, s.sy + 6, s.sw - 12, s.sh - 12, 5);
+        c.clip();
         c.fillStyle = rgba(C.grn, 0.05); c.fillRect(s.sx, s.sy, s.xd - s.sx, s.sh);
         c.beginPath(); c.rect(s.xd, s.sy, s.sx + s.sw - s.xd, s.sh); c.clip();
         c.strokeStyle = rgba(C.grn, 0.09); c.lineWidth = 1;
@@ -1097,9 +1161,9 @@
           for (i = 0; i < cols; i++) for (j = 0; j < rows; j++) { c.beginPath(); c.arc(s.cx0 + 7 + i * 6.5, cy + 7 + j * ((s.ch - 14) / Math.max(1, rows - 1)), 2, 0, TAU); c.stroke(); }
           var br = Math.min(s.ch * 0.16, s.cw * 0.11);
           [0.56, 0.83].forEach(function (fx) { [0.3, 0.7].forEach(function (fy) { c.beginPath(); c.arc(s.cx0 + s.cw * fx, cy + s.ch * fy, br, 0, TAU); c.stroke(); }); });
-          var lines = s.small ? (k ? ['< 70HZ'] : ['SUPPORT', 'PILLAR'])
+          var lines = s.small ? (k ? ['WATER', 'COOLING'] : ['SUPPORT', 'PILLAR'])
             : (k ? ['DIAPHRAM MODULATION', 'IS KEPT < 70HZ', 'to constrain IONIZATION.'] : ['SUPPORT PILLAR', 'DIAPHRAM MODULATOR', 'FEED with WATER COOLING']);
-          block(c, s.px0, cy + 2, s.px1 - s.px0, s.ch - 4, lines, C.alp, s.small ? 7 : 9.5);
+          block(c, s.px0, cy + 2, s.px1 - s.px0, s.ch - 4, lines, C.alp, s.small ? 10 : 9.5);
         });
         if (s.small) return;
 
@@ -1157,7 +1221,7 @@
           }
         }
         // the diaphragm: a stamped plate that bows with each stroke
-        var half = s.sh / 2 - 8;
+        var half = s.small ? s.sh / 2 - 46 : s.sh / 2 - 8;
         ctx.strokeStyle = rgba(C.blu, 0.92); ctx.lineWidth = s.small ? 4 : 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         [-1, 1].forEach(function (sg) {
           ctx.beginPath();
@@ -1215,7 +1279,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.setLineDash([]);
     ctx.clearRect(0, 0, W, H);
-    var rev = reduce ? 1 : smooth(0, 1.5, age), dyn = reduce ? 1 : smooth(1.2, 2.1, age);
+    var rev = reduce ? 1 : smooth(0, .42, age), dyn = reduce ? 1 : smooth(.22, .55, age);
     var rx = s.sx + (s.sw + 2) * rev;
     // the plotter wipes the previous sheet away as it draws the new one
     if (snap && rev < 1) {
@@ -1226,7 +1290,13 @@
     ctx.save();
     ctx.beginPath(); ctx.rect(0, 0, rx, H); ctx.clip();
     ctx.drawImage(stat, 0, 0, W, H);
-    sheet.dynamics(ctx, s, dt, dyn);
+    if (s.small) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(s.sx+6,s.sy+43,s.sw-12,s.sh-84); ctx.clip();
+      sheet.dynamics(ctx, s, dt, dyn);
+      ctx.restore();
+      compactLabels(ctx,s);
+    } else sheet.dynamics(ctx, s, dt, dyn);
     ctx.restore();
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.lineCap = 'butt';
     if (rev < 1) {   // plotter head
@@ -1303,16 +1373,15 @@
   /* ── exhibit switcher: the four sheets, then the fusion drive ───── */
   (function exhibits() {
     var chips = Array.prototype.slice.call(host.querySelectorAll('[data-exhibit-pick]'));
-    var order = ['pump', 'craft', 'bubble', 'mod', 'reactor'], cur = '', auto = !reduce, viz3d = false;
+    var order = ['pump', 'craft', 'bubble', 'mod', 'reactor'], cur = '', viz3d = false;
     // while the header shows a 3D model (hero3d.js), neither the sheet nor the fusion drive is drawn
     function apply() {
       var isSheet = cur !== 'reactor';
       if (window.Reactor) window.Reactor.setActive(!isSheet && !viz3d);
       if (isSheet && !viz3d) show(cur); else hide();
     }
-    function set(name, byUser) {
+    function set(name) {
       if (order.indexOf(name) < 0) return;
-      if (byUser) auto = false;
       if (name === cur) return;
       cur = name;
       host.setAttribute('data-exhibit', name);
@@ -1320,16 +1389,11 @@
       apply();
       host.dispatchEvent(new CustomEvent('exhibit', { detail: name }));
     }
-    host.addEventListener('heroviz', function (e) { viz3d = e.detail === '3d'; if (viz3d) auto = false; if (cur) apply(); });
-    chips.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-exhibit-pick'), true); }); });
-    // until someone picks, step through the exhibits while the hero is on screen
-    setInterval(function () {
-      if (!auto || document.hidden || host.getBoundingClientRect().bottom < 160) return;
-      set(order[(order.indexOf(cur) + 1) % order.length], false);
-    }, 17000);
-    window.Exhibits = { set: function (n) { set(n, true); }, current: function () { return cur; } };
+    host.addEventListener('heroviz', function (e) { viz3d = e.detail === '3d'; if (cur) apply(); });
+    chips.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-exhibit-pick')); }); });
+    window.Exhibits = { set: function (n) { set(n); }, current: function () { return cur; } };
     // ?exhibit=craft opens straight on that exhibit (useful for sharing a view)
     var want = (location.search.match(/[?&]exhibit=(\w+)/) || [])[1];
-    set(want && order.indexOf(want) >= 0 ? want : 'pump', !!(want && order.indexOf(want) >= 0));
+    set(want && order.indexOf(want) >= 0 ? want : 'pump');
   })();
 })();
