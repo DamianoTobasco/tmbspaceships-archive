@@ -43,7 +43,9 @@
       '  vec2 h=vec2(max(shell,cz),1.0);',
       '  addPart(h,max(band,cz),7.0);',
       // Paired 4130 annular diaphragms and concentric drive windings.
-      '  float x=ax-1.53-strokeX();',
+      // The inner opening and magnet travel together, but the thin outer
+      // edge seats in the fixed support ring throughout the stroke.
+      '  float x=ax-1.53-strokeX()*(1.0-smoothstep(0.205,0.37,r));',
       '  float profile=x+0.011*cos(r*121.0);',
       '  float d=max(0.55*abs(profile)-0.006,abs(r-0.262)-0.129);',
       '  addPart(h,max(d,cz),2.0);',
@@ -56,7 +58,7 @@
       '  addPart(h,max(d,cz),3.0);',
       '  d=ringSection(ax-1.38,r-0.264,vec2(0.026,0.14),0.007);',
       '  d=min(d,ringSection(ax-1.46,r-0.41,vec2(0.103,0.037),0.009));',
-      '  d=min(d,ringSection(ax-1.57,r-0.14,vec2(0.05,0.016),0.005));',
+      '  d=min(d,ringSection(x-0.04,r-0.14,vec2(0.05,0.016),0.005));',
       '  d=min(d,ringSection(ax-1.734,r-0.166,vec2(0.05,0.032),0.009));',
       '  addPart(h,max(d,cz),7.0);',
       // Opposed antenna tips sit inside the end openings.
@@ -111,12 +113,26 @@
       '  vec3 a=vec3(ax-1.82,p.yz);',
       '  g+=vec3(1.0,0.33,0.07)*exp(-dot(a,a)*31.0)*uA.x*0.58;',
       '  float gap=(1.0-smoothstep(GM*0.65,GM,dp))*smoothstep(0.0,0.05,dp);',
-      '  float wv=pow(0.5+0.5*sin(p.x*13.0+6.0*cos(uT*4.2)),3.0);',
-      '  g+=gap*(vec3(0.5,0.3,0.9)*uA.y*0.08+vec3(1.0,0.45,0.25)*wv*uA.z*0.17);',
+      // Follow the blueprint's longitudinal sweep and synchronized
+      // diaphragms. Amber tracers oscillate inside the cyan envelope.
+      '  float phase=uT*4.2;',
+      '  float wv=pow(0.5+0.5*sin(p.x*13.0+5.0*cos(phase)),3.0);',
+      '  float front=p.x+HX*cos(phase);',
+      '  float trace=exp(-front*front*64.0-p.z*p.z*38.0);',
+      '  float bunch=pow(0.5+0.5*cos(p.x*26.0+4.0*cos(phase)),5.0);',
+      '  float layer=exp(-2300.0*(dp-0.144)*(dp-0.144)-140.0*p.z*p.z);',
+      '  g+=vec3(1.0,0.48,0.13)*uA.z*(3.4*layer*bunch+trace*gap*1.15);',
+      '  g+=gap*(vec3(0.5,0.3,0.9)*uA.y*0.08+vec3(1.0,0.45,0.25)*wv*uA.z*0.105);',
       // Gradual fade at the section keeps the plasma clear of the interior.
       '  float q=(dp-GM-0.009*sin(p.x*9.0+ang*4.0+uT*2.0))/0.019;',
       '  float streak=0.7+0.3*sin(p.x*33.0-uT*10.0+ang*5.0);',
-      '  g+=vec3(0.14,0.72,1.0)*exp(-q*q)*streak*uA.w*0.74;',
+      // A separate, faster trace follows the perimeter around both tips.
+      '  float rim=min(ax,HX)+(RF+GM)*atan(max(ax-HX,0.0),max(0.0001,length(p.yz)));',
+      '  float end=HX+(RF+GM)*PI*0.5;',
+      '  float loop=sign(p.y)*(end-sign(p.x)*rim);',
+      '  float packet=pow(0.5+0.5*cos(loop*TAU*5.0/end-uT*22.0),13.0);',
+      '  g+=vec3(0.14,0.72,1.0)*exp(-q*q)*streak*uA.w*0.68;',
+      '  g+=vec3(0.67,0.55,1.0)*exp(-q*q-94.0*p.z*p.z)*packet*uA.w*6.4;',
       '  return g*(1.0-smoothstep(-0.06,0.065,cutD(p)))*(1.0-smoothstep(0.39,0.5,dp));',
       '}',
       'vec3 lit(vec3 p,vec3 alb,vec3 n){',
@@ -164,7 +180,15 @@
       '  else if(m<7.5){',
       '    alb=vec3(0.24,0.28,0.32); rgh=0.24;',
       '    if(r>0.514&&abs(ax-HX)<0.011)alb=vec3(0.81,0.415,0.13);',
-      '  } else if(m<8.5){ alb=vec3(0.88,0.43,0.14); rgh=0.25; }',
+      '  } else if(m<8.5){',
+      '    alb=vec3(0.88,0.43,0.14); rgh=0.25;',
+      // Highlight the two leftward supply paths indicated on the poster.
+      '    if((abs(abs(p.y)-0.392)<0.024&&p.x<0.53)||p.x< -1.18){',
+      '      float path=p.x+min(0.0,abs(p.y)-0.392);',
+      '      float flash=pow(0.5+0.5*cos(path*12.0+uT*6.0),8.0);',
+      '      emi=(p.y>0.0?vec3(1.0,0.6,0.12):vec3(0.16,0.63,1.0))*flash*uA.x;',
+      '    }',
+      '  }',
       '  else if(m<9.5){',
       '    alb=vec3(0.61,0.63,0.64); rgh=0.22;',
       '    if(n.z>0.94&&p.z>0.038){',
@@ -184,14 +208,20 @@
     ].join('\n'),
     parts: [
       { n: '1', name: 'Incandescently heated antenna', at: [1.69, 0, 0], text: 'The poster places a thorium–zirconium coated antenna at each end and specifies that they fire in phase.' },
-      { n: '2', name: 'Low frequency ion modulation diaphragm', at: [-1.53, 0.27, 0], cut: true, text: 'Each 4130 steel diaphragm has an annular permanent magnet around its central hole. The poster compares its motion to a loudspeaker and specifies 0.1–70 Hz.' },
+      { n: '2', name: 'Low frequency ion modulation diaphragm', at: [-1.53, 0.27, 0], cut: true,
+        track: function (phase, time, levels) {
+          var radius = this.at[1], flex = 1 - smooth(0.205, 0.37, radius);
+          var stroke = 0.021 * levels.A[2] * Math.sin(time * 4.2);
+          return [-1.53 + 0.011 * Math.cos(radius * 121) - stroke * flex, radius, 0];
+        },
+        text: 'Each 4130 steel diaphragm has an annular permanent magnet around its central hole. The poster compares its motion to a loudspeaker and specifies 0.1–70 Hz.' },
       { n: '3', name: 'Diaphragm drive coils', at: [1.42, 0.326, 0], cut: true, text: 'The drive coils sit behind the diaphragms at both ends. The poster leaves the exact winding geometry open.' },
       { n: '4', name: 'HF HV 60 GHz DC+', at: [0.8, 0, 0.18], cut: 'full', text: 'The high-frequency, high-voltage supply for the antennas.' },
       { n: '5', name: 'Buoyancy system · master MCU', at: [0, 0.15, 0.18], cut: true, text: 'The master controller, with the buoyancy system.' },
       { n: '6', name: 'Gas mixture MCU', at: [-0.78, 0.287, 0.14], cut: true, text: 'The poster places the controller beside the upper gas line. It does not identify which of the four valves it controls.' },
       { n: '7', name: 'HF electron reservoir', at: [-0.78, -0.092, 0.18], cut: 'full', text: '60 GHz, modulated 1.3–1.8 GHz.' },
       { n: '8', name: 'Propulsive input resolver', at: [0, -0.229, 0.18], cut: 'full', text: 'The poster assigns this controller the task of changing the proposed plasma envelope in response to steering commands.' },
-      { n: '9', name: 'Ion seed gas and helium', at: [0.83, 0.38, 0.05], cut: 'full', text: 'The upper line carries propane and the lower line carries helium, labeled as diaphragm lubricant. Each line has two valve symbols in the poster.' },
+      { n: '9', name: 'Ion seed gas and helium', at: [0.83, 0.38, 0.05], cut: 'full', text: 'The poster shows propane above and helium below, labeled as diaphragm lubricant. Gold and blue highlights follow the leftward arrows. The poster shows two valves per line.' },
       { n: '10', name: 'Magnetoacoustic zone', at: [0.3, 0.68, 0], cut: true, text: 'The “laminar longitudinal magnetoacoustic zone” between the skin and the membrane, with ion velocity held below Mach 1. The diaphragms’ compression waves ride it end to end.' },
       { n: '11', name: 'Soliton envelope membrane', at: [-0.45, 0.86, 0], cut: true, text: 'The magnetic confinement soliton envelope membrane. “The fast electrons bunch in laminar 2 dimensional sheets that self contain the plasma.”' },
       { n: '12', name: 'Bunched zone of electrons', at: [-1.87, -0.18, 0], text: 'A bunched zone of heat super-saturated electrons round each antenna.' }
@@ -199,8 +229,8 @@
     steps: [
       { d: 4, label: 'Antennas heat', text: 'The thorium zirconium coated antennas are heated until they glow, to give off hot electrons. Ion seed gas is fed in.' },
       { d: 5, label: '60 GHz', text: 'HF HV 60 GHz DC+, modulated at 1.3–1.8 GHz, fires both antennas in phase and the gas round the fuselage lights up.' },
-      { d: 5, label: 'Diaphragms', text: 'The poster describes synchronized diaphragms moving at 0.1–70 Hz. The animation traces the proposed back-and-forth motion of ions along the fuselage.' },
-      { d: 6, label: 'Soliton envelope', text: 'The poster proposes that faster electrons form a sheet around the slower ions. The luminous envelope illustrates this proposed boundary.' }
+      { d: 5, label: 'Diaphragms', text: 'The diaphragm centers move together while the rims stay fixed. Amber marks trace the proposed back-and-forth ion motion along the hull.' },
+      { d: 6, label: 'Soliton envelope', text: 'Violet highlights travel around the outer boundary. They illustrate the poster’s proposed faster electron layer around the slower ions.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt);

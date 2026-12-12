@@ -2,7 +2,7 @@
  * (the fifth header exhibit, drawn in 2D by reactor.js). A field-reversed configuration (FRC)
  * plasmoid sits in a magnetic-mirror chamber; open flux surfaces wrap it and spread through a
  * magnetic nozzle; p + 11B -> 3 4He, and the alphas stream out as exhaust over shock diamonds.
- * uA = (coils, field lines, plasmoid, exhaust) */
+ * uA = (coils, field lines, plasmoid, exhaust), uB.x = neutral beams */
 (function () {
   'use strict';
   var P3 = window.Pais3D;
@@ -14,8 +14,9 @@
     from: 'the archive’s fusion drive illustration',
     partsNote: 'this model’s own labels',
     claim: 'The archive’s own illustration is the source for this concept. The hardware and exhaust are illustrative and do not represent a tested engine.',
-    cam: { yaw: 0.39, pitch: 0.205, sway: 0.18, yawNarrow: 0.42 },
-    fit: { hw: 2.54, hh: 1.24, hwNarrow: 2.21 },
+    cam: { yaw: 0.28, pitch: 0.32, sway: 0.13, yawNarrow: 0.31 },
+    fit: { hw: 2.62, hh: 1.28, hwNarrow: 2.52 },
+    defaultMode: 2,
     cutModes: [{ label: 'Closed', cut: 0, qt: 0 }, { label: 'Half section', cut: 1, qt: 0 }, { label: 'Quarter cut', cut: 1, qt: 1 }],
     glsl: [
       '#define FAR 17.0',
@@ -102,7 +103,12 @@
       '    float sep2=0.349*0.349*max(0.0,1.0-c.x*c.x);',
       '    float ratio=sqrt(max(0.0,r*r-sep2)/max(0.001,w*w-sep2));',
       '    float flux=pow(0.5+0.5*cos((ratio-0.12)*42.84),10.0)*smoothstep(0.0,0.12,ratio);',
-      '    g+=vec3(0.11,0.68,1.0)*flux*uA.y*0.24;',
+      '    g+=vec3(0.11,0.68,1.0)*flux*uA.y*0.21;',
+      // Concentrate moving highlights near the section to separate the
+      // flux surfaces from one another in projection.
+      '    float plane=exp(-p.z*p.z*530.0);',
+      '    float dash=pow(0.5+0.5*cos(x*18.0-uT*11.0+ratio*6.0),4.0);',
+      '    g+=vec3(0.12,0.76,1.0)*flux*uA.y*plane*(1.0+3.85*dash);',
       '    float e=length(c);',
       '    float ring=pow(0.5+0.5*cos(e*26.0-uT*2.0),9.0);',
       '    float h=vnoise(p*13.0+vec3(uT*3.0,-uT*2.0,uT*2.3));',
@@ -110,11 +116,17 @@
       '    g+=vec3(0.34,0.83,1.0)*exp(-(e-1.0)*(e-1.0)*158.0)*uA.z*0.41;',
       '    g+=vec3(1.0,0.75,0.9)*pow(h,14.0)*step(e,0.9)*uA.z*22.0;',
       '    vec2 b=beam(p);',
-      '    g+=vec3(0.31,1.0,0.53)*exp(-b.y*b.y*522.0)*step(-0.51,b.x)*uA.z*(0.41+0.28*sin(b.x*30.0+uT*20.0));',
+      '    float beamPulse=pow(0.5+0.5*cos(b.x*34.0+uT*14.0),5.0);',
+      '    g+=vec3(0.26,1.0,0.52)*exp(-b.y*b.y*1220.0)*smoothstep(-0.57,-0.38,b.x)*uB.x*(1.4+10.5*beamPulse);',
       '  }',
-      '  if(x>0.2&&uA.w>0.01){',
+      '  if(x>0.2&&uA.w>0.01&&(x>=END||r<w)){',
       '    float width=x<END?w*0.65:0.51+0.14*(x-END);',
       '    float dia=0.55+0.45*cos((x-0.81)*8.0);',
+      // Magenta particles follow the varying radius into the nozzle.
+      '    float trail=r-0.68*width;',
+      '    float packets=pow(0.5+0.5*cos(x*15.0-uT*17.0+2.0*sign(p.y)),7.0);',
+      '    float path=exp(-trail*trail*1680.0-p.z*p.z*390.0);',
+      '    g+=vec3(1.0,0.21,0.52)*path*(1.4+9.0*packets)*uA.w*smoothstep(0.24,0.62,x)*(1.0-smoothstep(2.2,3.6,x));',
       '    float core=exp(-r*r/(width*width*(0.14+0.32*dia)));',
       '    float fall=(1.0-smoothstep(2.12,3.68,x))*smoothstep(0.2,0.84,x);',
       '    float jet=vnoise(vec3(x*4.0-uT*7.0,p.y*19.0,p.z*19.0));',
@@ -176,7 +188,7 @@
     parts: [
       { n: '1', name: 'Mirror coils', at: [-1.7, 0.525, 0], text: 'The drawing puts a coil at each end to illustrate the magnetic mirror concept. The field lines show the intended confinement region.' },
       { n: '2', name: 'Chamber', at: [0.21, 0.56, -0.1], text: 'The vacuum vessel. The open field lines run along its walls.' },
-      { n: '3', name: 'FRC plasmoid', at: [-0.46, 0, 0], cut: true, text: 'The closed field lines depict a field-reversed configuration. The flashes represent a proposed reaction between protons and boron-11 nuclei.' },
+      { n: '3', name: 'FRC plasmoid', at: [-0.46, 0, 0], cut: 'full', text: 'The closed field lines depict a field-reversed configuration. The flashes represent a proposed reaction between protons and boron-11 nuclei.' },
       { n: '4', name: 'Neutral beam injectors', at: [-2.04, 1.027, 0.121], text: 'These angled units represent the proposed sources of neutral atoms for heating and fueling the plasma.' },
       { n: '5', name: 'Open flux surfaces', at: [-0.04, 0.46, 0], cut: true, text: 'Field lines outside the separatrix. They wrap the plasmoid, pinch at the mirror throat and spread through the nozzle.' },
       { n: '6', name: 'Magnetic nozzle', at: [1.872, 0.783, -0.02], text: 'The illustration shows the field spreading through the flared nozzle. The concept uses that field to direct charged particles into the exhaust.' },
@@ -184,14 +196,14 @@
     ],
     steps: [
       { d: 5, label: 'Coils', text: 'The coils energise one by one.' },
-      { d: 4, label: 'Field lines', text: 'The magnetic field sweeps in: a mirror at each end of the chamber, spreading into the nozzle.' },
+      { d: 4, label: 'Field lines', text: 'Cyan traces follow the illustrated field toward the nozzle. Green pulses mark the incoming neutral beams.' },
       { d: 6, label: 'Plasmoid', text: 'The flashes illustrate the proposed reaction between protons and boron-11 nuclei. The model does not calculate reaction rates or net power.' },
-      { d: 6, label: 'Exhaust', text: 'The exhaust lights up as the animation traces the proposed path of alpha particles through the fixed magnetic nozzle.' }
+      { d: 6, label: 'Exhaust', text: 'Magenta traces follow the proposed exhaust path through the fixed magnetic nozzle. The colors and particle speeds are illustrative.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt);
-      return { A: [smooth(0.3, 4.5, tt) * k, smooth(5, 7.5, tt) * k, smooth(9, 11.5, tt) * k, smooth(15, 17.5, tt) * k], B: [0, 0, 0], rate: [0, 0, 0, 0] };
+      return { A: [smooth(0.3, 4.5, tt) * k, smooth(5, 7.5, tt) * k, smooth(9, 11.5, tt) * k, smooth(15, 17.5, tt) * k], B: [smooth(7.0, 8.8, tt) * k, 0, 0], rate: [0, 0, 0, 0] };
     },
-    rest: { A: [1, 1, 1, 1], B: [0, 0, 0], rate: [0, 0, 0, 0] }
+    rest: { A: [1, 1, 1, 1], B: [1, 0, 0], rate: [0, 0, 0, 0] }
   };
 })();

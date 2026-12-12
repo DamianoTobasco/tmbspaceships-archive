@@ -301,13 +301,14 @@
     var compact = !!(opts && opts.compact);
     host.classList.toggle('p3d-compact', compact);
     var MODES = S.cutModes || CUT_MODES;
+    var defaultMode = S.defaultMode || 0, initial = MODES[defaultMode];
     var total = S.steps.reduce(function (a, s) { return a + s.d; }, 0);
     host.innerHTML =
       '<div class="p3d-stage">' +
         '<canvas class="p3d-cv" role="img" aria-label="3D model of the ' + esc(S.title.toLowerCase()) + ', built from ' + esc(S.from || 'the patent’s description') + '"></canvas>' +
         '<div class="p3d-pins" aria-hidden="true">' + S.parts.map(function (p, i) { return '<button type="button" class="p3d-pin" data-part="' + i + '" tabindex="-1">' + esc(p.n) + '</button>'; }).join('') + '</div>' +
         (compact ? studioControls(MODES) : '<div class="p3d-ctl">' + keepButton(false) +
-          '<button type="button" class="p3d-btn" data-p3d="cut" aria-pressed="true" title="Switch the cutaway view">' + esc(MODES[0].label) + '</button>' +
+          '<button type="button" class="p3d-btn" data-p3d="cut" aria-pressed="true" title="Switch the cutaway view">' + esc(initial.label) + '</button>' +
           '<button type="button" class="p3d-btn" data-p3d="run" aria-pressed="true">Running</button>' +
           '<button type="button" class="p3d-btn" data-p3d="reset">Reset view</button>' +
           '<span class="p3d-zoom"><button type="button" class="p3d-btn" data-p3d="zout" aria-label="Zoom out" title="Zoom out">−</button>' +
@@ -339,7 +340,7 @@
     var pinBox = host.querySelector('.p3d-pins'), stepBox = host.querySelector('.p3d-steps');
     if (compact) {
       selectCut.addEventListener('change', function () { setCut(+selectCut.value); });
-      cutBtn.textContent = MODES[0].label;
+      cutBtn.textContent = initial.label;
       pinBox.hidden = true;
       stepBox.hidden = true;
     }
@@ -358,6 +359,7 @@
     function steps(open) {
       stepBox.hidden = !open;
       stepOpen.setAttribute('aria-expanded',String(open));
+      poke();
     }
     function playState() {
       var label = st.run ? 'Pause animation' : 'Play animation';
@@ -417,11 +419,11 @@
     }
     if (compact) host.addEventListener('keydown', viewerKey);
     var color, target, resolve, pixel, surfaceOK;
-    var gl = null, prog = null, U = {}, failed = false, PX = new Uint8Array(4);
+    var gl = null, prog = null, U = {}, failed = false;
     var q = (location.search.match(/[?&]p3d=([-\d.,]+)/) || [])[1], Q = q ? q.split(',').map(Number) : null;
-    var st = { yaw: S.cam.yaw, pitch: S.cam.pitch, manual: false, mode: 0, cut: MODES[0].cut, cutCur: MODES[0].cut, qt: MODES[0].qt, qtCur: MODES[0].qt,
+    var st = { yaw: S.cam.yaw, pitch: S.cam.pitch, manual: false, mode: defaultMode, cut: initial.cut, cutCur: initial.cut, qt: initial.qt, qtCur: initial.qt,
                zoom: 1, zoomCur: 1, tgt: [0, 0, 0], tgtCur: [0, 0, 0],
-               run: !reduce, time: key === "tmb-pump" ? 6.2 : total * 0.4, phase: [0, 0, 0, 0], scale: 1, slow: 0, frames: 0, W: 0, H: 0, sel: -1, step: -1, running: false, raf: 0, last: 0, drawn: false };
+               run: !reduce, time: key === "tmb-pump" ? 6.2 : total * 0.4, phase: [0, 0, 0, 0], scale: 1, frames: 0, interval: 0, W: 0, H: 0, sel: -1, step: -1, running: false, raf: 0, last: 0, drawn: false };
     if (Q) {
       st.time = Q[0] || 0; st.frozen = true; st.manual = true;
       if (Q.length > 1) st.yaw = Q[1];
@@ -429,12 +431,16 @@
       if (Q.length > 3 && MODES[Q[3]]) { st.mode = Q[3]; st.cut = st.cutCur = MODES[Q[3]].cut; st.qt = st.qtCur = MODES[Q[3]].qt; cutBtn.textContent = MODES[Q[3]].label; }
     }
 
-    if (!Q && opts && opts.side) {
-      var side = MODES.findIndex(function(m) { return m.side; });
+    if (!Q && opts && (opts.section || opts.side)) {
+      var side = MODES.findIndex(function(m) { return m.section === (opts.section || 'side'); });
       if (side >= 0) {
         st.mode = side; st.cutCur = st.cut = MODES[side].cut; st.qtCur = st.qt = MODES[side].qt;
         cutBtn.textContent = MODES[side].label;
       }
+    }
+    if (MODES[st.mode].center) {
+      st.tgt = MODES[st.mode].center.slice();
+      st.tgtCur = st.tgt.slice();
     }
     // The sequence clock drives the walkthrough and idle camera. The animation
     // clock keeps driving the moving parts even when the walkthrough is held.
@@ -504,7 +510,8 @@
       st.curYaw = yaw;
       // a little air round the model at zoom 1; zooming moves the camera along its line of sight to the target
       var pad = compact && st.W > 680 && aspect < 2.6 && !host.classList.contains('expanded') ? 1.26 : 1.14;
-      var D0 = FL * Math.max(1.14 * S.fit.hh / 0.5, pad * (narrow && S.fit.hwNarrow || S.fit.hw) / (0.5 * aspect)), D = D0 / st.zoomCur, T = st.tgtCur;
+      var bounds = MODES[st.mode].fit || S.fit;
+      var D0 = FL * Math.max(1.14 * bounds.hh / 0.5, pad * (narrow && bounds.hwNarrow || bounds.hw) / (0.5 * aspect)), D = D0 / st.zoomCur, T = st.tgtCur;
       var dir = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
       var ro = [T[0] + D * dir[0], T[1] + D * dir[1], T[2] + D * dir[2]], fw = [-dir[0], -dir[1], -dir[2]];
       var ri = [-fw[2], 0, fw[0]], rl = Math.hypot(ri[0], ri[2]) || 1; ri = [ri[0] / rl, 0, ri[2] / rl];   // cross(fw, +Y)
@@ -522,11 +529,15 @@
       if (!p.cut) return false;
       return st.cutCur < 0.6 || (p.cut === 'full' && st.qtCur > 0.4);
     }
-    function hud(C) {
+    // A pin may ride a moving assembly. Project the same phase that the shader received.
+    function position(part, lv) {
+      return part.track ? part.track(st.phase, st.time, lv, st.cutCur > .6 && st.qtCur < .4) : part.at;
+    }
+    function hud(C, lv) {
       // Keep neighbouring labels legible while orbiting close-set parts.
       var placed = [];
       if (!pinBox.hidden) pins.forEach(function (el, i) {   // pins follow their parts
-        var p = S.parts[i], v = [p.at[0] - C.ro[0], p.at[1] - C.ro[1], p.at[2] - C.ro[2]];
+        var p = S.parts[i], at = position(p, lv), v = [at[0] - C.ro[0], at[1] - C.ro[1], at[2] - C.ro[2]];
         var x = v[0] * C.ri[0] + v[1] * C.ri[1] + v[2] * C.ri[2], y = v[0] * C.up[0] + v[1] * C.up[1] + v[2] * C.up[2], z = v[0] * C.fw[0] + v[1] * C.fw[1] + v[2] * C.fw[2];
         if (MODES[st.mode].side) z = C.D;
         var left = st.W/2+x/z*FL*st.H, top = st.H/2-y/z*FL*st.H;
@@ -598,7 +609,7 @@
         gl.drawArrays(gl.TRIANGLES,0,3);
       }
       if (compact) host.classList.toggle('close-up', st.zoomCur > 1.075 || Math.abs(st.pitch-S.cam.pitch) > .22);
-      hud(C);
+      hud(C, lv);
       if (!st.drawn) { st.drawn = true; load.hidden = true; host.classList.add('ready'); }
     }
     function frame(now) {
@@ -609,18 +620,18 @@
         st.time += dt;
         if (!st.keep) st.sequence += dt;
       }
-      // keep it smooth: now and then time one frame for real (a 1-pixel read-back waits for the
-      // graphics chip) and trade resolution for speed. Frame pacing alone can't tell a slow chip
-      // from a browser that is throttling a background tab.
-      var probe = st.run && gl && st.frames % 50 === 15, t0 = probe ? performance.now() : 0;   // not the first frames: the chip is still warming the shader up
-      draw(dt);
-      st.frames++;
-      if (probe && gl) {
-        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, PX);
-        var ms = performance.now() - t0;
-        if (ms > 35 && st.scale > 0.58) { if (++st.slow >= 2) { st.scale = Math.max(0.58, st.scale * Math.sqrt(27 / ms)); st.slow = 0; } }   // two slow readings in a row, so one hiccup changes nothing
-        else { st.slow = 0; if (ms < 9 && st.scale < 1) st.scale = Math.min(1, st.scale * 1.2); }
+      // Adapt to sustained frame pacing. A synchronous pixel read here used to stall
+      // the GPU and could halve resolution even with smooth animation.
+      if (st.run && !st.frozen && dt > 0) {
+        st.interval += dt;
+        if (++st.frames === 36) {
+          var mean = st.interval / st.frames;
+          if (mean > .036) st.scale = Math.max(.58, st.scale * .87);
+          else if (mean < .023) st.scale = Math.min(1, st.scale * 1.09);
+          st.frames = st.interval = 0;
+        }
       }
+      draw(dt);
       if ((!st.run || st.frozen) && st.drawn && Math.abs(st.cut - st.cutCur) + Math.abs(st.qt - st.qtCur) + Math.abs(st.zoom - st.zoomCur) +
           Math.abs(st.tgt[0] - st.tgtCur[0]) + Math.abs(st.tgt[1] - st.tgtCur[1]) + Math.abs(st.tgt[2] - st.tgtCur[2]) < 0.004 && !st.dirty) { st.running = false; return; }
       st.dirty = false;
@@ -660,15 +671,27 @@
       for (var i = 0; i < 3; i++) st.tgt[i] += (-C.ri[i] * dx + C.up[i] * dy) * k;
       limit(); poke();
     }
-    function focus(p) { hold(); st.tgt = p.at.slice(); st.zoom = Math.max(st.zoom, p.zoom || 1.9); poke(); }
-    function home() { st.zoom = 1; st.tgt = [0, 0, 0]; }
+    function focus(p) {
+      hold();
+      // A fixed inspection target can frame a complete flow path around a small component.
+      st.tgt = (p.target || position(p, levels())).slice();
+      st.zoom = Math.max(st.zoom, MODES[st.mode].center ? 1.2 : p.zoom || 1.9);
+      poke();
+    }
+    function home() { st.zoom = 1; st.tgt = (MODES[st.mode].center || [0, 0, 0]).slice(); }
 
     function setCut(i) {
       var m = MODES[i];
       if (selectCut) selectCut.value = i;
-      var sideChanged = !!m.side !== !!MODES[st.mode].side;
+      var previous = MODES[st.mode];
+      if (m.center || previous.center) {
+        if (st.sel >= 0) select(st.sel);
+        st.tgt = (m.center || [0, 0, 0]).slice();
+        st.tgtCur = st.tgt.slice();
+        st.zoom = st.zoomCur = 1;
+      }
       st.mode = i; st.cut = m.cut; st.qt = m.qt;
-      if (sideChanged && opts && opts.onSide) opts.onSide(!!m.side);
+      if (m.section !== previous.section && opts && opts.onSection) opts.onSection(m.section);
       if (st.sel >= 0 && S.parts[st.sel].cut && (!m.cut || (S.parts[st.sel].cut === 'full' && m.qt))) select(st.sel);
       cutBtn.setAttribute('aria-pressed', m.cut ? 'true' : 'false'); cutBtn.textContent = m.label;
       poke();
@@ -727,7 +750,7 @@
         else if (act === 'unpin') { select(st.sel); poke(); }
         else if (act === 'keep') setKeep(!st.keep);
         else if (act === 'run') { st.run = !st.run; playState(); poke(); }
-        else if (act === 'reset') { st.yaw = S.cam.yaw; st.pitch = S.cam.pitch; st.manual = false; home(); if (st.sel >= 0) select(st.sel); setCut(0); }
+        else if (act === 'reset') { st.yaw = S.cam.yaw; st.pitch = S.cam.pitch; st.manual = false; home(); if (st.sel >= 0) select(st.sel); setCut(defaultMode); }
         else if (act === 'zin') zoomBy(1.4);
         else if (act === 'zout') zoomBy(1 / 1.4);
       }
@@ -765,7 +788,14 @@
       if (MODES[st.mode].side) {
         var half = MODES.findIndex(function(m) { return m.cut && !m.qt && !m.side; });
         if (half < 0) return;
+        // Keep the inspection framing on the first drag out of a close-up.
+        var view = st.cam, center = st.tgtCur.slice(), detailMode = MODES[st.mode].center;
         setCut(half);
+        if (detailMode && view) {
+          st.tgt = center;
+          st.tgtCur = center.slice();
+          st.zoomCur = st.zoom = clamp(camera().D0 / view.D, .45, 7);
+        }
         drag.yaw = 0; drag.pitch = 0; st.pitch = 0;
       }
       st.yaw = drag.yaw - (e.clientX - drag.x) * 0.008;
@@ -799,6 +829,7 @@
     function inspectPart(number) {
       var i = S.parts.findIndex(function (p) { return p.n === number; });
       if (i < 0) return;
+      if (MODES[st.mode].center) setCut(defaultMode);
       if (pinBox.hidden) labelParts(true);
       if (st.sel !== i) select(i);
       else focus(S.parts[i]);
@@ -821,7 +852,7 @@
     var D = 1.7 * Math.max(S.fit.hh / 0.5, S.fit.hw / (0.5 * w / h)), yaw = S.cam.yaw, pt = S.cam.pitch;
     var ro = [D * Math.sin(yaw) * Math.cos(pt), D * Math.sin(pt), D * Math.cos(yaw) * Math.cos(pt)], l = Math.hypot(ro[0], ro[1], ro[2]);
     var fw = [-ro[0] / l, -ro[1] / l, -ro[2] / l], ri = [-fw[2], 0, fw[0]], rl = Math.hypot(ri[0], ri[2]); ri = [ri[0] / rl, 0, ri[2] / rl];
-    var up = [ri[1] * fw[2] - ri[2] * fw[1], ri[2] * fw[0] - ri[0] * fw[2], ri[0] * fw[1] - ri[1] * fw[0]], m = (S.cutModes || CUT_MODES)[0];
+    var up = [ri[1] * fw[2] - ri[2] * fw[1], ri[2] * fw[0] - ri[0] * fw[2], ri[0] * fw[1] - ri[1] * fw[0]], m = (S.cutModes || CUT_MODES)[S.defaultMode || 0];
     gl.viewport(0, 0, w, h); gl.uniform2f(u('uRes'), w, h); gl.uniform1f(u('uT'), 3.3); gl.uniform1f(u('uFl'), 1.7); gl.uniform1f(u('uCut'), m.cut);
     gl.uniform3fv(u('uRo'), ro); gl.uniform3fv(u('uRi'), ri); gl.uniform3fv(u('uUp'), up); gl.uniform3fv(u('uFw'), fw);
     gl.uniform4fv(u('uA'), S.rest.A); gl.uniform4f(u('uB'), S.rest.B[0], S.rest.B[1], S.rest.B[2], m.qt); gl.uniform4f(u('uC'), 1, 1, 0, 0);

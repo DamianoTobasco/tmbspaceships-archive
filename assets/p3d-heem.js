@@ -67,16 +67,18 @@
       '  d=min(cylZ(l,0.056,0.029)-0.003,cylZ(l,0.018,0.042)-0.002); if(d<res.x) res=vec2(d,10.0);',
       '  return res;',
       '}',
-      'float glowStep(vec3 p){ float d=length(p)-R; return (d>-0.02&&d<0.95&&(uA.w>0.01||uA.y>0.01))?0.035+0.16*max(d,0.0):9.0; }',
+      'float glowStep(vec3 p){ float d=length(p)-R;',
+      '  if(d<-0.02||uA.y<0.01) return 9.0;',
+      '  return max(d-(uA.w>0.01?1.05:0.15),0.034+0.018*max(d,0.0)); }',
       'vec3 glow(vec3 p){',
-      '  vec3 g=vec3(0.0); if(cutD(p)>0.0) return g;',
+      '  vec3 g=vec3(0.0); if(cutD(p)>0.0||uA.y<0.01) return g;',
       '  float r=length(p);',
-      '  if(r>R){',
+      '  if(r>R&&r<R+1.0){',
       '    float d=r-R; vec3 q=p; q.xz=rot(uC.x)*q.xz; float th=atan(q.z,q.x);',
       '    float eq=1.0-abs(p.y)/r;',                                                       // strongest round the equator, where the charged skin moves fastest
       '    g+=vec3(0.45,0.55,1.0)*exp(-d*30.0)*(0.3+0.7*vnoise(q*14.0+vec3(0.0,uT*2.0,0.0)))*uA.y*0.55;',   // charge on the skin
-      '    float wv=pow(0.5+0.5*sin(d*15.0-uT*7.0+sin(th*3.0)*0.7),10.0);',                  // the field, directed outward
-      '    g+=mix(vec3(0.25,0.8,1.0),vec3(0.7,0.4,1.0),smoothstep(0.0,0.9,d))*wv*exp(-d*2.6)*(0.25+0.75*eq)*uA.w*0.5;',
+      '    float wv=pow(0.5+0.5*sin(d*15.0-uT*7.0+sin(th*3.0)*0.7*smoothstep(0.0,0.4,length(q.xz))),10.0);',                  // the field, directed outward
+      '    g+=mix(vec3(0.25,0.8,1.0),vec3(0.7,0.4,1.0),smoothstep(0.0,0.9,d))*wv*exp(-d*2.6)*(1.0-smoothstep(0.7,1.0,d))*(0.25+0.75*eq)*uA.w*0.46;',
       '  }',
       '  return g;',
       '}',
@@ -141,12 +143,14 @@
       '  }',
       '  else if(m<8.5){ float id=hash1(floor((p+0.029)/0.058)); alb=vec3(0.2,0.19,0.19); rgh=0.6;',
       '    emi=mix(vec3(1.0,0.3,0.04),vec3(1.0,0.72,0.28),id)*uA.x*(0.48+0.32*sin(uT*2.0+id*20.0)); }',
-      '  else if(m<9.5){ vec3 l=vec3(p.x,abs(p.y)-0.56,p.z); float u=pelU(l.xy)+uC.y; float pel=step(0.45,fract(u*15.975));',   // metal pellets on insulating links
-      '    alb=mix(vec3(0.93,0.92,0.86),vec3(0.86,0.88,0.92),pel); met=pel; rgh=mix(0.6,0.24,pel);',
-      '    emi=vec3(0.5,0.6,1.0)*pel*uA.y*0.55*(0.6+0.4*sin(uT*17.0+u*90.0)); }',
-      '  else if(m<10.5){ float rr=length(vec2(p.x,abs(abs(p.y)-0.56)-0.2));',
+      '  else if(m<9.5){ vec3 l=vec3(p.x,abs(p.y)-0.56,p.z); float u=(pelU(l.xy)+uC.y)/(0.8+TAU*0.072); float pel=step(0.37,fract(u*20.0));',   // metal pellets on insulating links
+      '    alb=mix(vec3(0.16,0.135,0.116),vec3(0.86,0.88,0.92),pel); met=pel; rgh=mix(0.6,0.24,pel);',
+      '    emi=vec3(0.23,0.69,1.0)*pel*uA.y*(0.13+1.05*pow(0.5+0.5*cos(u*TAU*4.0),6.0)); }',
+      '  else if(m<10.5){ vec2 pulley=vec2(p.x,abs(p.y)-0.56); pulley.y-=sign(pulley.y)*0.2;',
+      // Both pulleys turn with the chain. Mirror the lower assembly together with its loop.
+      '    float rr=length(pulley); float angle=atan(pulley.y,pulley.x)+uC.y/0.072;',
       '    alb=vec3(0.65,0.66,0.68); met=1.0; rgh=0.25;',
-      '    if(rr<0.037&&rr>0.019) alb=vec3(0.32,0.18,0.083); if(rr<0.008) alb*=0.06; }',
+      '    if(rr<0.048&&rr>0.021) alb=mix(vec3(0.17,0.09,0.043),alb,smoothstep(0.05,0.29,abs(fract(angle*4.0/TAU)-0.5))); if(rr<0.008) alb*=0.06; }',
       '  else { vec2 u=vec2(max(abs(q.x),abs(q.z))-0.795,min(abs(q.x),abs(q.z))-0.127);',
       '    alb=vec3(0.34,0.36,0.38)*(0.09+0.91*smoothstep(0.009,0.012,length(u))); met=0.31; rgh=0.32; }',
       '  if(sect&&m<3.5){alb=(m==1.0?vec3(0.58,0.41,0.25):vec3(0.54,0.56,0.58))*(1.0-0.13*hatch); met=0.68; rgh=0.42; emi=alb*0.036;}',
@@ -155,24 +159,24 @@
     ].join('\n'),
     parts: [
       { n: '100', name: 'Shell', at: [-0.62, 0.45, 0.64], text: 'Pais proposes an epoxy-ceramic composite in aluminum with embedded PZT modules. The panel pattern is inferred. The patent also describes other shell shapes.' },
-      { n: '200', name: 'Electrostatic generators (Pelletron)', at: [0.0, 0.62, 0.03], cut: true, text: 'Figure 1 places one generator above the strut framework and the other below it. Each uses a loop of pellets on insulating links to carry charge.' },
+      { n: '200', name: 'Electrostatic generators (Pelletron)', at: [0.072, 0.62, 0.013], cut: true, text: 'Figure 1 places one generator above the strut framework and the other below it. Each uses a loop of pellets on insulating links to carry charge.' },
       { n: '300', name: 'Pebble bed reactor', at: [0.285, 0.765, 0.0], cut: true, text: 'The proposed helium-cooled reactor forms a ring around the upper generator. The patent gives 1 to 10 megawatts as a design estimate.' },
       { n: '400', name: 'Thermoelectric generator', at: [0.3, 0.535, 0.0], cut: true, text: 'Claim 1 names a thermoelectric generator. The description also mentions a turbine and shaft. The model leaves the internal mechanism open.' },
       { n: '500', name: 'Electric motor', at: [0.245, 0.255, 0.0], cut: true, text: 'The annular motor sits just above the struts. Its shaft would turn the frame and shell. The patent uses 30,000 RPM in an example calculation.' },
       { n: '101', name: 'Support structure', at: [-0.135, -0.5, 0.135], cut: true, text: 'An insulated mount that carries all the subsystems inside the shell.' },
       { n: '102', name: 'Low friction bearings', at: [-0.16, -0.895, 0.16], cut: true, text: 'Couple the support structure to the spinning shell.' },
-      { n: '103', name: 'Cruciform strut framework', at: [-0.198, 0.115, 0.205], cut: true, text: 'Four struts connect the motor to the inside of the shell. The patent calls for electrical isolation but gives no measured resistance for the composites it suggests.' }
+      { n: '103', name: 'Cruciform strut framework', at: [-0.27, 0.125, -0.045], cut: true, text: 'Four struts connect the motor to the inside of the shell. The patent calls for electrical isolation but gives no measured resistance for the composites it suggests.' }
     ],
     steps: [
       { d: 4, label: 'Reactor on', text: 'The proposed reactor 300 supplies heat to the power converter 400. The filing describes the conversion method inconsistently.' },
-      { d: 4, label: 'Charging', text: 'The two Pelletron generators 200 charge the shell 100 to a very high voltage.' },
+      { d: 4, label: 'Charging', text: 'The two Pelletron generators 200 would charge the shell 100. Blue highlights track the linked pellets around each pulley.' },
       { d: 4.5, label: 'Spin', text: 'The motor 500 drives the cruciform struts 103, spinning the charged shell faster and faster.' },
       { d: 4, label: 'Vibration', text: 'Voltage on the PZT crystal modules makes the shell vibrate at high frequency as it spins.' },
       { d: 5, label: 'Field', text: 'The field lines illustrate the outward energy flow claimed by the patent. The animation does not measure field strength.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt), spin = smooth(8, 12.5, tt) * k, charge = smooth(4, 7, tt) * k;
-      return { A: [smooth(0.2, 2.5, tt) * k, charge, spin, smooth(16.5, 19, tt) * k], B: [smooth(12.5, 14.5, tt) * k, 0, 0], rate: [spin * 2.6, 0.12 + charge * 0.5, 0, 0] };
+      return { A: [smooth(0.2, 2.5, tt) * k, charge, spin, smooth(16.5, 19, tt) * k], B: [smooth(12.5, 14.5, tt) * k, 0, 0], rate: [spin * 2.6, charge * 0.62, 0, 0] };
     },
     rest: { A: [1, 1, 1, 1], B: [1, 0, 0], rate: [2.6, 0.62, 0, 0] }
   };

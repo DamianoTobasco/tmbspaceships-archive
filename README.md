@@ -16,6 +16,8 @@ The first four TMB reconstructions follow drawings in archive posts 0566, 0712, 
 
 The WebGL renderer in `assets/pais3d.js` uses signed distance fields defined in `assets/p3d-*.js`. Thumbnails and stills in `assets/models/` are rendered from these scenes. Browsers without WebGL can display the stills and switch to the animated schematics. No external 3D assets or rendering services are required.
 
+Run `node --test tests/*.test.cjs` after editing a scene. The motion tests sample a full cycle and continuous playback, including moving labels. In a WebGL browser, check the opening view, each section and the transition from a paused frame to **Keep on**. The **Plasma Modulator** opens in **Diaphragm cut** and the **Fusion Drive** in **Quarter cut** to expose their inlets.
+
 ## Engineering reference
 
 Open **Engineering details** under a model title, or choose **Compare materials** or **Materials & evidence** from a 3D label. The reference covers 97 entries across ten designs. Search within a design or filter by the evidence for a material or working medium. Each entry describes the intended role, a source location and what is uncertain. **Show in 3D** opens the relevant section and selects the matching label.
@@ -31,6 +33,8 @@ TMB entries use the archive’s own label numbers. The first four designs link t
 The source entries in `assets/engineering-data.js` and editorial suggestions in `assets/material-ideas.js` share the same scene IDs and part numbers. The CSV keeps the evidence fields separate from each suggestion, rationale, limitation and property link. Run `node --test tests/engineering.test.cjs` to check coverage, source references, crop bounds and patent passage links after editing the data.
 
 ## Reading the ion pump drawing
+
+Choose [Inlet detail](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=3d&section=inlet&keep=on) in the section menu to watch the feed in close-up. Cyan tracers move from the reservoir into the heater. Amber tracers rise through the inlet toward the blue discharge. The drawing describes small replenishments every 10–20 hours. For visibility, the animation repeats that process in seconds. The colors and paths illustrate the proposal. The violet motion inside the hollow rod reverses with each piston stroke to illustrate the airflow arrows.
 
 Open the [side section](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=3d&section=side) for a view without perspective. The **Blueprint** tab displays a redrawn schematic. **Original sketch** opens the [archived drawing](media/1863076717251719301_01.jpg). Dragging the side section switches back to free rotation in half section.
 

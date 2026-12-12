@@ -1,7 +1,7 @@
 /* Pais 3D scene 1 · Craft using an inertial mass reduction device (US 10,144,532 B2).
  * FIG. 2 embodiment: the trailing portion mirrors the leading portion and the resonant cavity
  * shroud 156 (outer wall 100, xenon-filled cavity 150, insulated inner wall 200) wraps the craft.
- * uA = (emitters, plasma + wall vibration, polarized vacuum, -)  uB = (steer up, -, speed)  uC.x = travel */
+ * uA = (emitters, plasma + wall vibration, polarized vacuum, -)  uB = (steer up, -, speed)  uC = (travel, tip rotation) */
 (function () {
   'use strict';
   var P3 = window.Pais3D;
@@ -54,18 +54,29 @@
       '  vec3 cb=vec3(0.37,0.14,0.21); vec3 pb=vec3(0.242,0.114,0.192);',
       '  d=min(cage(cp,cb,16.0,0.0022),cage(pp,pb,16.0,0.0022)); if(d<res.x) res=vec2(d,8.0);',
       '  d=min(frame(cp,cb),frame(pp,pb)); if(d<res.x) res=vec2(d,10.0);',
+      // Narrow supports behind the two cages are inferred. Stop them at the inner liner.
+      '  vec3 support=vec3(abs(cp.x)-0.31,cp.y+0.13,p.z+0.51);',
+      '  d=sdRBox(support,vec3(0.018,0.018,0.312),0.004);',
+      '  support=vec3(abs(pp.x)-0.18,pp.y+0.106,p.z+0.385);',
+      '  d=min(d,sdRBox(support,vec3(0.018,0.018,0.203),0.004));',
+      '  d=max(d,d0+TW+GAP+TI-0.003); if(d<res.x) res=vec2(d,10.0);',
       // The dashed axis 26 in FIG. 2 is a centerline, not a physical driveshaft.
       '  return res;',
       '}',
-      'float glowStep(vec3 p){ float d0=hull(p); return (d0>-0.02&&d0<0.34&&uA.z>0.01)?0.03:(d0<0.0&&d0>-(TW+GAP+0.02))?0.04:9.0; }',
+      'float glowStep(vec3 p){ float d0=hull(p);',
+      '  if(d0>0.0&&uA.z>0.01) return max(d0-0.26,0.023);',
+      '  return (d0<=0.0&&d0>-(TW+GAP+0.02))?0.024:9.0; }',
       'vec3 glow(vec3 p){',
       '  vec3 g=vec3(0.0); if(cutD(p)>0.0) return g;',
       '  float d0=hull(p);',
-      '  float band=smoothstep(GAP*0.5,GAP*0.22,abs(d0+TW+GAP*0.5));',                    // xenon 155 in the cavity 150
+      '  float band=1.0-smoothstep(GAP*0.22,GAP*0.5,abs(d0+TW+GAP*0.5));',                    // xenon 155 in the cavity 150
       '  if(band>0.0){',
-      '    float s=HL-abs(p.x); float wav=0.5+0.5*sin(s*30.0-uT*10.0); float n=vnoise(p*9.0+vec3(0.0,uT*0.8,0.0));',
-      '    vec3 xe=mix(vec3(0.32,0.22,1.0),vec3(0.78,0.62,1.0),n);',
-      '    g+=band*(xe*(0.4+0.9*n)*uA.y*1.9*topMask(p)+vec3(1.0,0.55,0.14)*wav*wav*uA.x*exp(-s*1.5)*2.4+vec3(0.08,0.07,0.26)*0.3);',
+      '    float s=max(0.0,EX-abs(p.x)); float n=vnoise(p*9.0+vec3(0.0,uT*0.8,0.0));',
+      '    float phase=(s*12.0-uT*5.5); float wave=pow(0.5+0.5*cos(phase),6.0);',
+      '    float standing=0.5+0.5*cos(s*24.0);',
+      '    vec3 xe=mix(vec3(0.19,0.09,1.0),vec3(0.61,0.44,1.0),n);',
+      '    float excite=uA.x*topMask(p);',
+      '    g+=band*(xe*(0.7+0.35*n+standing*0.58)*uA.y*topMask(p)+vec3(1.0,0.55,0.14)*(0.04+wave*2.75)*excite*exp(-s*0.54)+vec3(0.08,0.07,0.26)*0.3);',
       '  }',
       '  if(d0>0.0&&uA.z>0.0){',                                                           // local polarized vacuum 60
       '    float ang=atan(p.z,p.y); float w=0.5*sin(p.x*9.0+uT*2.3)+0.5*sin(ang*7.0-uT*1.7);',
@@ -118,7 +129,7 @@
       '    float ring=1.0-smoothstep(0.003,0.008,abs(rr-0.04)); emi=vec3(0.22,0.75,1.0)*ring*0.68;',
       '    if(rr>0.064) alb*=0.48+0.52*smoothstep(0.05,0.18,fract(p.x*32.0));',
       '  } else if(m<7.5){ alb=vec3(0.39,0.41,0.45); met=1.0; rgh=0.24;',
-      '    float st=1.0-smoothstep(0.008,0.045,abs(fract((ang+uT*1.6*sign(p.x))*12.0/TAU)-0.5));',
+      '    float st=1.0-smoothstep(0.008,0.045,abs(fract((ang+uC.y*sign(p.x))*12.0/TAU)-0.5));',
       '    alb*=1.0-0.58*st; if(ax<FX+0.055||ax>1.81) alb=vec3(0.82,0.4,0.14);',
       '  } else if(m<8.5){ alb=vec3(0.6,0.29,0.13); met=0.95; rgh=0.35; }',
       '  else { alb=vec3(0.53,0.55,0.59); met=0.93; rgh=0.34; }',
@@ -138,19 +149,19 @@
       { n: '55', name: 'Crew compartment', at: [0.107, 0.14, 0.178], cut: true, text: 'Surrounded by the cavity and shielded by a Faraday cage.' },
       { n: '57', name: 'Cargo bay', at: [-0.269, 0.067, 0.184], cut: true, text: 'Shown inside the same shielded module as the crew compartment.' },
       { n: '56', name: 'Power plant system', at: [-0.72, 0.0, 0.172], cut: true, text: 'Figure 2 gives the power plant its own shielded enclosure. The patent leaves the power source unspecified.' },
-      { n: '58', name: 'Faraday-type cage', at: [-0.4, 0.24, 0.21], cut: true, text: 'Figure 2 shows separate shields around the power plant and the crew and cargo module. The mesh style is illustrative.' },
+      { n: '58', name: 'Faraday-type cage', at: [-0.4, 0.24, 0.21], cut: true, text: 'Figure 2 shows separate shields around the power plant and the crew and cargo module. The mesh and the supports behind it are illustrative.' },
       { n: '60', name: 'Local polarized vacuum', at: [-0.25, 0.88, -0.05], text: 'The halo represents the proposed polarized vacuum outside the hull. The patent links this to a reduction in inertial mass.' }
     ],
     steps: [
-      { d: 5, label: 'Emitters on', text: 'The microwave emitters 300 at each tip fill the cavity with high-frequency electromagnetic waves.' },
+      { d: 5, label: 'Emitters on', text: 'Amber pulses trace the proposed excitation from both sets of emitters 300 along the gap between the walls. The timing is illustrative.' },
       { d: 5, label: 'Wall vibrates', text: 'Pais proposes that the gas could become plasma. The animation shows the outer wall 100 vibrating while the insulated inner wall stays still.' },
       { d: 5, label: 'Polarized vacuum', text: 'The patent says this creates a local polarized vacuum 60 just outside the hull, reducing the craft’s inertial mass.' },
       { d: 6, label: 'Steering', text: 'The proposed steering method excites the upper sections 121 and 222 for upward motion. The field is illustrated schematically.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt), steer = smooth(15, 16.6, tt) * k;
-      return { A: [smooth(0.2, 1.6, tt) * k, smooth(5, 7.4, tt) * k, smooth(10, 12.4, tt) * k, 0], B: [steer, 0, steer], rate: [steer * 0.9, 0, 0, 0] };
+      return { A: [smooth(0.2, 1.6, tt) * k, smooth(5, 7.4, tt) * k, smooth(10, 12.4, tt) * k, 0], B: [steer, 0, steer], rate: [steer * 0.9, smooth(0.2, 1.6, tt) * k * 1.6, 0, 0] };
     },
-    rest: { A: [1, 1, 1, 0], B: [0, 0, 0], rate: [0, 0, 0, 0] }
+    rest: { A: [1, 1, 1, 0], B: [0, 0, 0], rate: [0, 1.6, 0, 0] }
   };
 })();

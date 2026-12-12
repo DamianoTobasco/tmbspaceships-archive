@@ -23,7 +23,7 @@
       'const float HX=0.955; const float RB=0.4; const float BG=0.45;',
       'float cutD(vec3 p){ return min(p.z-mix(2.8,0.0,uCut), p.y-mix(-2.8,0.0,uB.w)); }',
       'float pill(vec3 p){ p.x-=clamp(p.x,-HX,HX); return length(p)-RB; }',
-      'float pulse(){ float ph=fract(uT*0.8); float a=(ph-0.12)/0.05; float b=(ph-0.3)/0.05; return exp(-a*a)+exp(-b*b); }',
+      'float pulse(float delay){ float ph=fract(uT*0.58-delay); float a=(ph-0.14)/0.061; float b=(ph-0.36)/0.061; return exp(-a*a)+exp(-b*b); }',
       'void addPart(inout vec2 hit,float dist,float id){ if(dist<hit.x)hit=vec2(dist,id); }',
       // Left, centre, right block positions follow the drawn interconnects.
       // Keep the corner fasteners, panel edges and recesses in the same coordinate system.
@@ -74,7 +74,7 @@
       '  addPart(h,d,13.0);',
       '  return h;',
       '}',
-      'float edge(){ return BG+0.042*pulse()*uA.y; }',
+      'float edge(){ return BG+0.036*pulse(BG*0.89)*uA.y; }',
       'float glowStep(vec3 p){',
       '  float d=pill(p);',
       '  if(cutD(p)>0.07)return max(0.03,cutD(p)-0.065);',
@@ -83,13 +83,21 @@
       '}',
       'vec3 glow(vec3 p){',
       '  float dp=pill(p); if(cutD(p)>0.07||dp<0.0||dp>1.2||uA.x<0.01)return vec3(0.0);',
-      '  float e=edge(),pu=pulse();',
+      '  float e=edge(),pu=pulse(0.0),front=pulse(dp*0.89);',
       '  vec3 n=vec3(abs(p.x)-1.51,p.y,p.z);',
       '  vec3 g=vec3(1.0,0.34,0.06)*exp(-dot(n,n)*41.0)*uA.x*(0.61+0.12*pu*uA.y);',
-      '  if(dp<e)g+=vec3(0.36,0.33,0.82)*pow(0.5+0.5*sin(dp*34.0-uT*9.0),8.0)*uA.y*0.14*(1.0-0.5*uA.z);',
+      // Two delayed wavefronts pass the same sample locations on the hull
+      // and rounded endcaps. The streaks stand in for the drawing's arrows.
+      '  if(dp<0.82&&uA.y>0.01){',
+      '    float ax=abs(p.x), r=length(p.yz);',
+      '    float s=min(ax,HX)+RB*atan(max(ax-HX,0.0),max(0.0001,r));',
+      '    float along=abs(fract(s*6.0+0.5)-0.5);',
+      '    float streak=exp(-along*along*155.0-p.z*p.z*208.0);',
+      '    float fade=smoothstep(0.012,0.12,dp)*(1.0-smoothstep(0.43,0.673,dp));',
+      '    g+=vec3(0.46,0.45,1.0)*front*uA.y*fade*(0.064+2.68*streak);',
+      '  }',
       '  float q=(dp-e)/0.017;',
-      '  g+=vec3(0.19,0.8,1.0)*exp(-q*q)*uA.z*(0.81+0.52*pu);',
-      '  if(dp>e)g+=vec3(0.34,0.47,1.0)*pow(0.5+0.5*sin((dp-e)*20.0-uT*6.4),10.0)*exp(-(dp-e)*5.4)*uA.y*(0.25+0.5*pu)*0.27;',
+      '  g+=vec3(0.19,0.8,1.0)*exp(-q*q)*uA.z*(0.62+0.41*front);',
       '  return g*(1.0-smoothstep(-0.045,0.045,cutD(p)));',
       '}',
       'vec3 lit(vec3 p,vec3 alb,vec3 n){',
@@ -111,7 +119,7 @@
       '  } else if(m<2.5){',
       '    float hot=uA.x*smoothstep(1.375,1.52,ax); alb=vec3(0.78,0.378,0.101);',
       '    if(ax<1.332){ alb=vec3(0.765,0.746,0.623)*(0.81+0.19*cos(ax*296.0)); met=0.16; }',
-      '    emi=vec3(1.0,0.335,0.038)*hot*(2.2+0.5*pulse()*uA.y);',
+      '    emi=vec3(1.0,0.335,0.038)*hot*(2.2+0.5*pulse(0.0)*uA.y);',
       '  } else if(m<9.5){',
       '    float i=m-3.0; vec3 b=sizeOfUnit(i); vec2 q=p.xy-unit(i);',
       '    vec2 edge=b.xy-abs(q);',
@@ -157,11 +165,11 @@
       { n: '8', name: 'ESS DC buss', at: [0.455, -0.183, 0.16], cut: 'full', text: 'The essential DC bus.' },
       { n: '9', name: 'Battery', at: [0.91, -0.18, 0.132], cut: 'full', text: 'Feeds the DC bus.' },
       { n: '10', name: 'Vacuum bubble', at: [0.2, 0.86, 0], cut: true, text: 'The drawing shows arrows pointing away from the hull. The pressure curve in the animated blueprint is illustrative. The source gives no pressure measurements.' },
-      { n: '11', name: 'Air pushed away', at: [-0.97, 0.95, 0], text: '“Air pushed away by HV LF AC oscillatory wave.”' }
+      { n: '11', name: 'Air pushed away', at: [-0.97, 0.95, 0], text: 'Violet streaks trace the proposed air motion away from the hull. The animation slows the paired pulses for visibility.' }
     ],
     steps: [
       { d: 4, label: 'Antennas heat', text: 'The heated antenna at each end of the rigid body comes up to temperature.' },
-      { d: 5, label: 'Oscillatory wave', text: 'The post describes double pulses of high-voltage AC below 70 Hz. The arrows in the drawing show the proposed outward motion of the air.' },
+      { d: 5, label: 'Oscillatory wave', text: 'The paired violet pulses follow the outward arrows on the drawing. Their spacing and speed are illustrative. The post describes double-pulsed AC below 70 Hz.' },
       { d: 5, label: 'Vacuum bubble', text: 'The luminous boundary illustrates the proposed low-pressure region around the hull. Its motion is an interpretation of the pulses.' },
       { d: 6, label: 'Buoyancy', text: 'The upward motion illustrates the author’s proposed lift. The drawing supplies no measured thrust, pressure or lift data.' }
     ],

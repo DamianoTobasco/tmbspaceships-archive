@@ -8,6 +8,12 @@
   var P3 = window.Pais3D;
   if (!P3) return;
   var smooth = P3.smooth;
+  // Invert the shader’s mirrored local frames for labels attached to the rotating wedges.
+  function onWedge(side, x, y) {
+    return function (phase) {
+      return [side * (0.07 + x * Math.cos(phase[0])), side * y, x * Math.sin(phase[0])];
+    };
+  }
   P3.scenes.hfgw = {
     title: 'High frequency gravitational wave generator',
     fig: 'Figures 1 and 2 · Two counter-rotating cavities inside a gas-filled shell',
@@ -67,7 +73,8 @@
       '  vec3 a=vec3(0.05,-0.177,-0.082); vec3 b=vec3(supply.x,-0.177,supply.z);',
       '  d=min(d,loom(p,vec3(0.03,-0.065,-0.044),a));',
       '  d=min(d,loom(p,a,b));',
-      '  d=min(d,loom(p,b,vec3(supply.x,-0.62,supply.z)));',
+      '  d=min(d,loom(p,b,vec3(supply.x,-0.63,supply.z)));',
+      '  d=min(d,cylY(p-vec3(supply.x,-0.602,supply.z),0.036,0.025)-0.004);',
       '  if(d<res.x) res=vec2(d,7.0);',
       '  vec3 box=p-supply;',
       '  d=sdRBox(box,vec3(0.145,0.091,0.105),0.009);',
@@ -75,15 +82,17 @@
       '  if(d<res.x) res=vec2(d,8.0);',
       '  return res;',
       '}',
-      'float glowStep(vec3 p){ float e=gE; return (e>-0.02&&e<1.05&&(uA.y>0.01||uA.w>0.01))?0.023+0.069*max(e,0.0):(e<0.0&&uA.z>0.01)?0.09:9.0; }',
+      'float glowStep(vec3 p){ float e=gE;',
+      '  if(e<0.0) return uA.z>0.01?max(0.035,gW-0.48):9.0;',
+      '  return uA.y>0.01?max(e-(uA.w>0.01?1.18:0.35),0.03+0.026*e):9.0; }',
       'vec3 glow(vec3 p){',
       '  vec3 g=vec3(0.0); if(cutD(p)>0.0) return g;',
       '  float e=gE; float az=atan(p.z,p.x);',
-      '  if(e>0.0){',
+      '  if(e>0.0&&e<1.18&&uA.y>0.0){',
       // first electromagnetic field, from the charged vibrating shell
       '    g+=vec3(0.5,0.42,1.0)*(exp(-e*24.0)*(0.4+0.6*vnoise(p*12.0+uT))*0.2+pow(0.5+0.5*sin(e*18.0-uT*8.0),12.0)*exp(-e*6.0)*0.1)*uA.y;',
       // gravitational waves: a quadrupole ripple leaving the machine
-      '    g+=vec3(1.0,0.88,0.62)*pow(0.5+0.5*sin(e*10.0-uT*5.0+2.0*az),12.0)*exp(-e*2.1)*(0.3+0.7*abs(cos(az+uT*0.6)))*uA.w*0.3;',
+      '    g+=vec3(1.0,0.88,0.62)*pow(0.5+0.5*sin(e*10.0-uT*5.0+2.0*az),12.0)*exp(-e*2.1)*(1.0-smoothstep(0.8,1.18,e))*smoothstep(0.0,0.5,length(p.xz))*(0.3+0.7*abs(cos(az+uT*0.6)))*uA.w*0.3;',
       '  } else if(e<-TS){',
       // second field, from the ringing cavity walls; and the gas inside the shell
       '    float dw=gW;',
@@ -130,11 +139,13 @@
       '      alb*=0.17+0.83*smoothstep(0.001,0.005,edge);',
       '      if(bolt<0.012){alb=vec3(0.61,0.625,0.64)*smoothstep(0.004,0.007,bolt); rgh=0.27;}',
       '    } else if(abs(q.z)>0.099) alb=vec3(0.28,0.285,0.295);',
-      '    float st=pow(0.5+0.5*sin((q.x*0.35+q.y)*60.0-uT*12.0),3.0);',
-      '    emi=vec3(1.0,0.5,0.2)*st*uA.z*(0.03+0.04*sin(uT*27.0)*sin(uT*27.0))+vec3(0.5,0.55,1.0)*uA.x*0.015;',
+      '    float mode=sin((q.x+0.06)*3.0*PI/(len+0.06))*sin((q.y-0.24)*PI/h);',
+      '    float st=mode*mode;',
+      '    emi=vec3(1.0,0.5,0.2)*st*uA.z*(0.05+0.16*sin(uT*8.0)*sin(uT*8.0))+vec3(0.5,0.55,1.0)*uA.x*0.015;',
       '  } else if(m<3.5){',
       '    alb=vec3(0.08,0.102,0.134); met=0.7; rgh=0.39;',
-      '    if(abs(p.z)<0.012) alb=vec3(0.47,0.49,0.52);',
+      '    vec3 local=p.y>0.0?frameA(p):frameB(p);',
+      '    if(abs(local.z)<0.012) alb=vec3(0.47,0.49,0.52);',
       '    emi=vec3(0.3,0.8,1.0)*uA.z*0.13*(0.5+0.5*sin(uT*40.0));',
       '  } else if(m<4.5){',
       '    alb=vec3(0.94,0.47,0.14); met=1.0; rgh=0.29;',
@@ -150,7 +161,8 @@
       '    if(clipX<0.03){alb=vec3(0.102,0.11,0.117); if(length(vec2(clipX,p.y))<0.012) alb=vec3(0.69);}',
       '  } else if(m<7.5){',
       '    alb=vec3(0.46,0.23,0.1); met=0.73; rgh=0.33;',
-      '    emi=vec3(0.25,0.95,1.0)*uA.x*(0.055+0.22*pow(0.5+0.5*sin((abs(p.x)+abs(p.y))*26.0-uT*9.0),4.0));',
+      '    float run=abs(p.y)<0.04?1.25+abs(p.x):(p.y< -0.25?abs(p.y-supply.y):0.11+length(p.xz-supply.xz));',
+      '    emi=vec3(0.25,0.95,1.0)*uA.x*(0.045+0.52*pow(0.5+0.5*sin(run*19.0-uT*9.0),5.0));',
       '  } else {',
       '    vec3 f=p-supply; alb=vec3(0.16,0.17,0.2); met=0.7; rgh=0.41;',
       '    if(f.z>0.102){',
@@ -164,15 +176,15 @@
       // a faint grid of space behind the machine, shaken by the waves leaving it
       'vec3 bg(vec3 rd){ vec3 c=studioBg(rd,0.0,0.0); vec2 a=vec2(atan(rd.x,rd.z),asin(clamp(rd.y,-1.0,1.0)));',
       '  float l=length(a)+0.001; a+=a/l*uA.w*0.014*sin(l*30.0-uT*5.0);',
-      '  vec2 f=abs(fract(a*9.0)-0.5); c+=vec3(0.14,0.24,0.5)*smoothstep(0.01,0.0,0.5-max(f.x,f.y))*(0.048*uA.w); return c; }'
+      '  vec2 f=abs(fract(a*9.0)-0.5); c+=vec3(0.14,0.24,0.5)*(1.0-smoothstep(0.0,0.01,0.5-max(f.x,f.y)))*(0.048*uA.w); return c; }'
     ].join('\n'),
     parts: [
       { n: '100', name: 'Gas-filled shell', at: [-0.78, 0.84, 0.0], cut: true, text: 'Figure 1 shows a gas-filled enclosure. The patent suggests a ceramic-metal composite. The shell depth and panel seams are inferred.' },
       { n: '105', name: 'Outer shell surface', at: [0.62, 0.85, -0.62], text: 'Electrically charged by the source 500 and vibrated by the microwave emitters, so that it gives off the first electromagnetic field.' },
       { n: '106', name: 'Inner shell surface', at: [-0.95, -0.45, -0.95], cut: true, text: 'The inside of the shell, facing the gas and the two cavities.' },
-      { n: '300', name: 'Acoustic resonant cavities', at: [0.07, 0.54, 0.0], cut: true, text: 'The two unequal wedges turn in opposite directions on parallel axes. The patent allows an offset between the axes. Their depth and the amount of offset are inferred.' },
-      { n: '301', name: 'Cavity surface', at: [-0.07, -0.662, 0.0], cut: true, text: 'Each cavity has at least one electrically charged surface. Sound makes it vibrate, and the vibrating charge gives off the second electromagnetic field.' },
-      { n: '200', name: 'Sound generators', at: [-0.035, 0.348, 0.0], cut: true, text: 'Figure 1 shows sound generators on two faces of each wedge. Figure 2 shows another possible arrangement.' },
+      { n: '300', name: 'Acoustic resonant cavities', at: [0.33, 0.342, 0.0], track: onWedge(1, 0.26, 0.342), cut: true, text: 'The two unequal wedges turn in opposite directions on parallel axes. The patent allows an offset between the axes. Their depth and the amount of offset are inferred.' },
+      { n: '301', name: 'Cavity surface', at: [-0.185, -0.596, 0.0], track: onWedge(-1, 0.115, 0.596), cut: true, text: 'Each cavity has at least one electrically charged surface. Sound makes it vibrate, and the vibrating charge gives off the second electromagnetic field.' },
+      { n: '200', name: 'Sound generators', at: [-0.035, 0.348, 0.0], track: onWedge(1, -0.105, 0.348), cut: true, text: 'Figure 1 shows sound generators on two faces of each wedge. Figure 2 shows another possible arrangement.' },
       { n: '400', name: 'Microwave emitters', at: [1.58, 0.06, 0.0], text: 'Figure 1 places these at opposite ends of the shell. The patent assigns them the task of vibrating the charged shell surface.' },
       { n: '500', name: 'Electrical source', at: [0.68, -0.36, -0.835], cut: true, text: 'Charges the shell and cavity surfaces and powers the emitters, the sound generators and the motor.' },
       { n: '600', name: 'Support structure', at: [-0.85, 0.05, 0.05], cut: true, text: 'Mounts everything and carries the two counter-spinning cavities.' },
@@ -182,7 +194,7 @@
     steps: [
       { d: 4, label: 'Charging', text: 'The source 500 charges the outer shell surface 105 and the cavity surfaces 301 through the wiring 700.' },
       { d: 5, label: 'First field', text: 'Microwave emitters 400 make the charged shell vibrate. It gives off the first electromagnetic field.' },
-      { d: 6, label: 'Second field', text: 'Sound generators 200 set the gas-filled wedge cavities 300 ringing while the motor 800 spins them against each other. Their charged walls give off a second field.' },
+      { d: 6, label: 'Second field', text: 'Sound generators 200 set the gas-filled wedge cavities 300 ringing while the motor 800 spins them against each other. The amber patterns illustrate a possible standing wave on the charged walls.' },
       { d: 6, label: 'Gravitational waves', text: 'Pais proposes that high-frequency gravitational waves could form where the second field travels through the first. The ripples illustrate that claim.' }
     ],
     levels: function (tt, total) {

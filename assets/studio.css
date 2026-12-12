@@ -248,6 +248,35 @@ body .console-k,body.pais .console-k {color:var(--muted)}
   .model-strip button img {height:44px}
   .model-strip button {height:100px;padding-block:13px 9px}
 }
+/* Inlet detail is a magnified section of the longer pump. Fade the
+   continuing shaft and leads at the viewport boundary. */
+.inlet-detail #modelSummary {display:flex;align-items:center;gap:15px;font-size:14px;color:#d4deea}
+.inlet-detail .orbit-hint {display:none}
+.inlet-detail #modelSummary span {display:inline-flex;align-items:center;gap:6px}
+.inlet-detail #modelSummary span::before {content:"";width:7px;height:7px;border-radius:50%;background:#58e8f4;box-shadow:0 0 8px #58e8f48a}
+.inlet-detail #modelSummary span:nth-child(2)::before {background:#ffb047;box-shadow:0 0 8px #ffad419e}
+.inlet-detail #modelSummary span:nth-child(3)::before {background:#84abff;box-shadow:0 0 8px #4488ffb0}
+.inlet-detail .p3d-cv {
+  mask-image:linear-gradient(to bottom,transparent,#000 5%),linear-gradient(to left,transparent,#000 6%);
+  mask-composite:intersect
+}
+@media(min-width:1151px) and (min-aspect-ratio:7/5) {
+  .inlet-detail .hero3d:not(.expanded) .p3d-stage :is(.p3d-cv,.p3d-pins) {top:48px;height:calc(100% - 90px)}
+}
+/* Keep captions clear of the moving parts. Projection and hit targets use
+   the same canvas rectangle, including when a caption opens while paused. */
+@media(min-width:681px) {
+  .inlet-detail .hero3d .p3d-stage {--end:calc(var(--inset) + 40px)}
+  .hero3d.p3d-compact .p3d-stage:has(.p3d-steps:not([hidden]),.p3d-detail:not(:empty)) {
+    --pane:min(380px,36vw);
+    --start:calc(var(--inset) + var(--pane) + 8px);
+    --end:calc(var(--inset) + 42px);
+  }
+  .hero3d.p3d-compact .p3d-stage :is(.p3d-steps,.p3d-detail) {width:var(--pane,380px)}
+  .hero3d.p3d-compact .p3d-stage :is(.p3d-cv,.p3d-pins) {
+    left:var(--start,0px);right:auto;width:calc(100% - var(--start,0px) - var(--end,0px))
+  }
+}
 @media(max-width:680px) {
   :root {--gut:16px}
   .mast-inner {height:62px;gap:8px;display:flex;justify-content:space-between}
@@ -281,6 +310,8 @@ body .console-k,body.pais .console-k {color:var(--muted)}
   .hero3d.expanded .p3d-stage>.p3d-cv,.hero3d.expanded .p3d-pins {height:calc(100% - 98px)}
   .hero3d.expanded:has(.p3d-detail:not(:empty)) :is(.p3d-cv,.p3d-pins) {height:calc(100% - 232px)}
   .hero3d.expanded.p3d-compact .p3d-detail {max-height:128px;font-size:13px}
+  .hero3d.expanded:has(.p3d-steps:not([hidden])) :is(.p3d-cv,.p3d-pins) {height:calc(100% - 112px - min(34dvh,256px))}
+  .hero3d.expanded.p3d-compact .p3d-steps {max-height:min(34dvh,256px)}
   .hero3d:not(.expanded) .p3d-stage::before {bottom:auto;top:calc(var(--mobile-stage) - 149px);height:36px}
   .transport {display:contents}
   .hero3d .keep-on {position:absolute;z-index:4;bottom:60px;right:calc(50% + 45px);height:39px;width:92px;font-size:12px;gap:6px}

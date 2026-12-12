@@ -9,6 +9,11 @@
   var P3 = window.Pais3D;
   if (!P3) return;
   var smooth = P3.smooth;
+  // Match the displayed stroke at each pin's radius on the flexible sheet.
+  function followStroke(phase, time, levels) {
+    var flex = 1 - smooth(0.655, 0.93, this.at[1]);
+    return [this.at[0] + 0.038 * levels.A[2] * Math.sin(time * 3.6) * flex, this.at[1], 0];
+  }
   P3.scenes['tmb-mod'] = {
     title: 'Low frequency plasma modulator',
     fig: 'After drawing TMB-1474 (shot 1474)',
@@ -17,6 +22,7 @@
     claim: 'The sketch shows a side section. The continuous magnet ring, cooling connections and plume shape are interpretations. The animation illustrates the proposed sequence.',
     cam: { yaw: -0.355, pitch: 0.249, sway: 0.121, yawNarrow: -0.33 },
     fit: { hw: 2.73, hh: 1.185, hwNarrow: 2.54 },
+    defaultMode: 2,
     cutModes: [{ label: 'Plume in section', cut: 1, qt: 0 }, { label: 'Whole plume', cut: 0, qt: 0 }, { label: 'Diaphragm cut', cut: 1, qt: 1 }],
     glsl: [
       "#define FAR 16.0",
@@ -105,15 +111,27 @@
       "}",
       "float glowStep(vec3 p){",
       "  if(uA.x+uA.y<.01) return 9.;",
-      "  return max(.029,max(length(p.yz)-.754,abs(p.x+1.139)-1.52));",
+      "  if(p.x>-.54&&p.x<1.04&&length(p.yz)<.344)return .017;",
+      "  return max(.029,max(length(p.yz)-.754,abs(p.x+.845)-1.85));",
       "}",
       "vec3 glow(vec3 p){",
       "  float r=length(p.yz), x=p.x;",
-      "  if(x>.0){",
-      "    if(r<RH+.03&&x<.39)return vec3(.12,.53,.83)*uA.x*.29*(.5+.5*sin(x*39.+uT*8.));",
-      "    return vec3(0.);",
+      // The gas supply is an open region between the supports. Teal tracers
+      // converge around the insulator, clear the rolled lip, then spread
+      // along the antenna. Keep the feed visible as the hot zones appear.
+      "  vec3 feed=vec3(0.);",
+      "  if(x>-.73&&x<.99&&r<.34&&uA.x>.01){",
+      "    float inlet=smoothstep(.094,.468,x), outlet=smoothstep(.0,.54,-x);",
+      "    float path=.106+.124*inlet+.054*outlet;",
+      "    float thickness=.010+.014*(inlet+outlet);",
+      "    float dr=(r-path)/thickness;",
+      "    float crest=pow(.5+.5*cos(x*22.+uT*10.+p.y*6.),6.);",
+      "    float plume=exp(-dr*dr)*(.29+crest*2.45)*uA.x;",
+      "    plume*=smoothstep(-.73,-.08,x)*(1.-smoothstep(.58,.99,x));",
+      "    feed=vec3(.065,.78,1.)*plume*(1.-smoothstep(.042,.14,abs(p.z)));",
       "  }",
-      "  if(cutD(p)>.063||r>.75||x< -2.65||uA.x+uA.y<.01) return vec3(0.);",
+      "  if(x>.0)return feed;",
+      "  if(cutD(p)>.063||r>.75||x< -2.65||uA.x+uA.y<.01) return feed;",
       "  float s=-x;",
       "  vec3 flow=p*vec3(2.5,6.,6.)+vec3(uT*1.4,0.,0.);",
       "  float wave=vnoise(flow)-.5;",
@@ -128,7 +146,7 @@
       "  g+=vec3(.23,.32,.86)*front*(1.-smoothstep(.88,1.04,o))*.19;",
       "  float edge=(1.-smoothstep(2.35,2.632,s))*(1.-smoothstep(.654,.75,r));",
       "  float slice=1.-smoothstep(-.052,.06,cutD(p));",
-      "  return g*edge*slice*(.78+.47*front+.65*wave+.62*gas);",
+      "  return feed+g*edge*slice*(.78+.47*front+.65*wave+.62*gas);",
       "}",
       "vec3 lit(vec3 p,vec3 alb,vec3 n){",
       "  float rim=1.-smoothstep(.16,.97,length(p.yz));",
@@ -190,21 +208,21 @@
       "vec3 bg(vec3 rd){ return studioBg(rd,0.,0.); }"
     ].join('\n'),
     parts: [
-      { n: '1', name: 'Modulation diaphragm', at: [0.025, 0.69, 0], text: 'The sketch specifies 0.250-inch stamped 4130 steel and motion below 70 Hz. The diaphragm flexes around the antenna opening.' },
+      { n: '1', name: 'Modulation diaphragm', at: [0.019, 0.69, 0], track: followStroke, text: 'The sketch specifies 0.250-inch stamped 4130 steel and motion below 70 Hz. The diaphragm flexes around the antenna opening.' },
       { n: '2', name: 'Heated antenna', at: [-0.6, 0.04, 0.0], text: 'A thorium coated antenna, heated, standing out through the hole in the diaphragm.' },
-      { n: '3', name: 'Permanent magnet', at: [0.105, 0.47, 0], text: 'In Diaphragm cut, the magnet faces the coils behind the moving plate. The model interprets the two profiles in the sketch as one ring.' },
+      { n: '3', name: 'Permanent magnet', at: [0.105, 0.47, 0], track: followStroke, cut: true, text: 'In Diaphragm cut, the magnet faces the coils behind the moving plate. The model interprets the two profiles in the sketch as one ring.' },
       { n: '4', name: 'Support pillar · diaphragm modulator', at: [1.5, 0.76, 0.1], text: 'The upper support is labeled as the feed for the diaphragm modulator, with water cooling.' },
       { n: '5', name: 'High-voltage feed', at: [1.4, 0.115, 0.05], text: 'The central feed runs to the heated antenna. The sketch specifies 60 GHz modulated at about 1.41 GHz. The cooling connection shown here is inferred.' },
       { n: '6', name: 'Calcium copper titanate insulator', at: [0.2, 0.075, 0.03], text: 'The sketch labels the feed insulation. The last word is clipped at the right edge and appears to read “titanate”.' },
-      { n: '7', name: 'Gas feed zone', at: [0.3, -0.14, 0.1], text: 'The drawing gives propane as an example. Its second label, “thorium mercury”, is ambiguous.' },
+      { n: '7', name: 'Gas feed zone', at: [0.3, -0.176, 0.0], text: 'Teal tracers mark the proposed gas path. The drawing gives propane as an example. Its second label, “thorium mercury”, is ambiguous.' },
       { n: '8', name: 'Electron rich zone', at: [-0.5, 0.2, 0.0], text: 'The innermost zone, hugging the antenna.' },
       { n: '9', name: 'Ion-electron zone', at: [-0.95, -0.33, 0.0], text: 'The drawing labels a mixed region below the electron-rich core. It gives no measured boundary between the zones.' },
       { n: '10', name: 'Ion rich zone', at: [-1.5, 0.47, 0.0], text: 'The upper outer region of the sketch is labeled ion-rich. The model extends the colored bands around the antenna for visibility.' }
     ],
     steps: [
-      { d: 4, label: 'Gas feed', text: 'The sketch shows a proposed gas path through the diaphragm opening. The animation illustrates flow along that path.' },
+      { d: 4, label: 'Gas feed', text: 'The teal streaks trace one possible route from the gas feed zone, through the gap around the insulator and out along the antenna. The colors and speeds are illustrative.' },
       { d: 5, label: 'Antenna', text: 'The drawing shows a heated, coated antenna and labels the region around it electron rich. The animation illustrates that proposed distribution.' },
-      { d: 5, label: 'Diaphragm', text: 'The stamped steel diaphragm strokes, kept below 70 Hz to constrain ionization. Each stroke sends a compression front out.' },
+      { d: 5, label: 'Diaphragm', text: 'The moving center flexes while the rim stays fixed. The traveling bands illustrate the compression fronts proposed in the drawing.' },
       { d: 6, label: 'Zones', text: 'The fronts pass out through the electron rich zone, the ion-electron mix and the ion rich zone. “Diaphragm modulation speed drives available ionization.”' }
     ],
     levels: function (tt, total) {

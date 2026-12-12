@@ -38,6 +38,15 @@
     b.prepend(thumb);
     b.querySelector('b').textContent = pais ? patents[name][2] : drawings[name][0];
   });
+  function describeView() {
+    const name = hero.dataset.exhibit;
+    const summary = document.getElementById('modelSummary');
+    const inlet = section === 'inlet' && mode === '3d';
+    hero.classList.toggle('inlet-detail',inlet);
+    if (inlet) {
+      summary.innerHTML = '<span>Seed gas</span><span>Ion feed</span><span>Discharge</span>';
+    } else summary.textContent = (pais ? patents : drawings)[name][1];
+  }
   function describe() {
     const name = hero.dataset.exhibit;
     const i = keys.indexOf(name);
@@ -46,7 +55,6 @@
     const id = filing ? filing.no : data[2] ? 'TMB-' + data[2] : 'p–¹¹B';
     document.getElementById('drawingId').innerHTML = '<b>FIG. ' + short(i) + '</b><i></i>' + id;
     document.getElementById('modelName').textContent = data[0];
-    document.getElementById('modelSummary').textContent = data[1];
     source.hidden = !pais && !data[3];
     source.dataset.act = pais ? 'read' : 'drawing';
     if (pais) {
@@ -64,7 +72,8 @@
   }
 
   let keep = new URLSearchParams(location.search).get('keep') === 'on';
-  let side = !pais && hero.dataset.exhibit === 'pump' && new URLSearchParams(location.search).get('section') === 'side';
+  const initialSection = new URLSearchParams(location.search).get('section');
+  let section = !pais && hero.dataset.exhibit === 'pump' && ['side','inlet'].includes(initialSection) ? initialSection : null;
   let instance, shown, mode, inView = true, webgl = P3 && P3.ok;
   function run() {
     if (!instance) return;
@@ -72,6 +81,7 @@
     else instance.stop();
   }
   function mount() {
+    describeView();
     const key = mode === '3d' ? keyOf(hero.dataset.exhibit) : null;
     if (key !== shown) {
       if (instance) instance.destroy();
@@ -83,15 +93,15 @@
         host.className = 'p3d hero3d';
         stage.appendChild(host);
         if (webgl) instance = P3.create(host,key,{
-          compact:true, side, keep,
+          compact:true, section, keep,
           onKeep(active) { keep = active; updateLink(); },
-          onSide(active) { side = active; updateLink(); }
+          onSection(view) { section = view; describeView(); updateLink(); }
         });
         if (!instance) {
           host.className = 'still-model';
           const still = new Image();
-          still.alt = document.getElementById('modelName').textContent + (side ? ' in side section' : ' in 3D');
-          still.src = imageFor(key + (side ? '-side-large' : '-large'));
+          still.alt = document.getElementById('modelName').textContent + (section === 'inlet' ? ' inlet detail' : section ? ' in side section' : ' in 3D');
+          still.src = imageFor(key + (section ? '-' + section + '-large' : '-large'));
           const note = document.createElement('p');
           note.textContent = 'Static view · WebGL unavailable';
           host.append(still,note);
@@ -112,7 +122,7 @@
       url.searchParams.set('viz',mode);
       if (keep) url.searchParams.set('keep','on');
       else url.searchParams.delete('keep');
-      if (side) url.searchParams.set('section','side');
+      if (section) url.searchParams.set('section',section);
       else url.searchParams.delete('section');
       history.replaceState(history.state,'',url);
     } catch (_) { /* file URLs in private windows */ }
@@ -149,7 +159,7 @@
       next.focus({preventScroll:true});
     });
   }
-  hero.addEventListener('exhibit', () => { side = false; describe(); mount(); updateLink(); });
+  hero.addEventListener('exhibit', () => { section = null; describe(); mount(); updateLink(); });
   hero.addEventListener('p3d-fail', () => { webgl = false; shown = null; mount(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
     inView = entries[0].isIntersecting;

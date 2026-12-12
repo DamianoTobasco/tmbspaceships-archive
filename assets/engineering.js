@@ -37,7 +37,8 @@
     }
     if (post) {
       return '<button data-act="drawing" data-id="' + post.id + '" data-index="' + image + '">Full drawing ' + open + '</button>' +
-        '<button data-act="open" data-id="' + post.id + '">Archive post ' + open + '</button>';
+        '<button data-act="open" data-id="' + post.id + '">Archive post ' + open + '</button>' +
+        (info.key === 'tmb-pump' ? '<a href="?exhibit=pump&amp;viz=3d&amp;section=inlet&amp;keep=on">Inlet detail ' + open + '</a>' : '');
     }
     return '<button data-illustration>View illustration ' + open + '</button>';
   }
