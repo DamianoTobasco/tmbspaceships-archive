@@ -10,7 +10,7 @@
   var smooth = P3.smooth;
   P3.scenes.hfgw = {
     title: 'High frequency gravitational wave generator',
-    fig: 'After FIG. 1 and 2: the shell in half section, cavities turning inside',
+    fig: 'Figures 1 and 2 · Two counter-rotating cavities inside a gas-filled shell',
     cam: { yaw: 0.23, pitch: 0.15, sway: 0.16, yawNarrow: 0.55 },
     fit: { hw: 1.85, hh: 1.2, hwNarrow: 1.7 },
     cutModes: [{ label: 'Half section', cut: 1, qt: 0 }, { label: 'Closed shell', cut: 0, qt: 0 }],
@@ -167,23 +167,23 @@
       '  vec2 f=abs(fract(a*9.0)-0.5); c+=vec3(0.14,0.24,0.5)*smoothstep(0.01,0.0,0.5-max(f.x,f.y))*(0.048*uA.w); return c; }'
     ].join('\n'),
     parts: [
-      { n: '100', name: 'Gas-filled shell', at: [-0.78, 0.84, 0.0], cut: true, text: 'A shell of cermet (ceramic and metal) composite filled with gas. The patent suggests doping it with cobalt-57 or iron-57 so that its vibration also gives off gamma rays.' },
+      { n: '100', name: 'Gas-filled shell', at: [-0.78, 0.84, 0.0], cut: true, text: 'Figure 1 shows a gas-filled enclosure. The patent suggests a ceramic-metal composite. The shell depth and panel seams are inferred.' },
       { n: '105', name: 'Outer shell surface', at: [0.62, 0.85, -0.62], text: 'Electrically charged by the source 500 and vibrated by the microwave emitters, so that it gives off the first electromagnetic field.' },
       { n: '106', name: 'Inner shell surface', at: [-0.95, -0.45, -0.95], cut: true, text: 'The inside of the shell, facing the gas and the two cavities.' },
-      { n: '300', name: 'Acoustic resonant cavities', at: [0.07, 0.61, 0.0], cut: true, text: 'Two gas-filled cavities shaped as “incongruent wedges”, deliberately asymmetric. They spin in opposite directions on parallel, offset axes. Helium, neon, argon or xenon inside turns to plasma.' },
-      { n: '301', name: 'Cavity surface', at: [-0.4, -0.3, 0.0], cut: true, text: 'Each cavity has at least one electrically charged surface. Sound makes it vibrate, and the vibrating charge gives off the second electromagnetic field.' },
-      { n: '200', name: 'Sound generators', at: [-0.03, 0.42, 0.0], cut: true, text: 'At least one per cavity, set where they make it resonate.' },
-      { n: '400', name: 'Microwave emitters', at: [1.58, 0.06, 0.0], text: 'In the shell. They pulse at 300 MHz to 300 GHz to shake the charged outer surface.' },
+      { n: '300', name: 'Acoustic resonant cavities', at: [0.07, 0.54, 0.0], cut: true, text: 'The two unequal wedges turn in opposite directions on parallel axes. The patent allows an offset between the axes. Their depth and the amount of offset are inferred.' },
+      { n: '301', name: 'Cavity surface', at: [-0.07, -0.662, 0.0], cut: true, text: 'Each cavity has at least one electrically charged surface. Sound makes it vibrate, and the vibrating charge gives off the second electromagnetic field.' },
+      { n: '200', name: 'Sound generators', at: [-0.035, 0.348, 0.0], cut: true, text: 'Figure 1 shows sound generators on two faces of each wedge. Figure 2 shows another possible arrangement.' },
+      { n: '400', name: 'Microwave emitters', at: [1.58, 0.06, 0.0], text: 'Figure 1 places these at opposite ends of the shell. The patent assigns them the task of vibrating the charged shell surface.' },
       { n: '500', name: 'Electrical source', at: [0.68, -0.36, -0.835], cut: true, text: 'Charges the shell and cavity surfaces and powers the emitters, the sound generators and the motor.' },
       { n: '600', name: 'Support structure', at: [-0.85, 0.05, 0.05], cut: true, text: 'Mounts everything and carries the two counter-spinning cavities.' },
-      { n: '700', name: 'Wiring', at: [0.68, -0.203, -0.94], cut: true, text: 'The patent’s preferred wiring is its own room temperature superconductor, so that power moves through the machine without heating it.' },
+      { n: '700', name: 'Wiring', at: [0.68, -0.203, -0.94], cut: true, text: 'The patent proposes superconducting wiring. Its Figure 3 shows wire 900 with annular emitters 950. This cutaway shows the cable route only.' },
       { n: '800', name: 'Motor / power plant', at: [0.0, 0.0, 0.13], cut: true, text: 'Turns the two cavities against each other, which the patent says keeps the machine stable.' }
     ],
     steps: [
       { d: 4, label: 'Charging', text: 'The source 500 charges the outer shell surface 105 and the cavity surfaces 301 through the wiring 700.' },
       { d: 5, label: 'First field', text: 'Microwave emitters 400 make the charged shell vibrate. It gives off the first electromagnetic field.' },
       { d: 6, label: 'Second field', text: 'Sound generators 200 set the gas-filled wedge cavities 300 ringing while the motor 800 spins them against each other. Their charged walls give off a second field.' },
-      { d: 6, label: 'Gravity waves', text: 'Where the second field travels through the first, the patent says high-frequency gravitational waves are generated.' }
+      { d: 6, label: 'Gravitational waves', text: 'Pais proposes that high-frequency gravitational waves could form where the second field travels through the first. The ripples illustrate that claim.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt), spin = smooth(9, 13, tt) * k;

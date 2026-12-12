@@ -9,7 +9,7 @@
   var smooth = P3.smooth;
   P3.scenes.craft = {
     title: 'Craft using an inertial mass reduction device',
-    fig: 'After FIG. 2: the cavity shroud 156 wraps the whole craft',
+    fig: 'Figure 2 · Cavity shroud 156 wraps the hull. The circular cross section is inferred',
     cam: { yaw: 0.39, pitch: 0.36, sway: 0.155, yawNarrow: 0.78 },
     fit: { hw: 2.08, hh: 1.04, hwNarrow: 1.94 },
     cutModes: [{ label: 'Quarter cut', cut: 1, qt: 1 }, { label: 'Half section', cut: 1, qt: 0 }, { label: 'Closed hull', cut: 0, qt: 0 }],
@@ -54,7 +54,7 @@
       '  vec3 cb=vec3(0.37,0.14,0.21); vec3 pb=vec3(0.242,0.114,0.192);',
       '  d=min(cage(cp,cb,16.0,0.0022),cage(pp,pb,16.0,0.0022)); if(d<res.x) res=vec2(d,8.0);',
       '  d=min(frame(cp,cb),frame(pp,pb)); if(d<res.x) res=vec2(d,10.0);',
-      '  d=cylX(p,0.009,1.65); if(d<res.x) res=vec2(d,9.0);',
+      // The dashed axis 26 in FIG. 2 is a centerline, not a physical driveshaft.
       '  return res;',
       '}',
       'float glowStep(vec3 p){ float d0=hull(p); return (d0>-0.02&&d0<0.34&&uA.z>0.01)?0.03:(d0<0.0&&d0>-(TW+GAP+0.02))?0.04:9.0; }',
@@ -121,7 +121,6 @@
       '    float st=1.0-smoothstep(0.008,0.045,abs(fract((ang+uT*1.6*sign(p.x))*12.0/TAU)-0.5));',
       '    alb*=1.0-0.58*st; if(ax<FX+0.055||ax>1.81) alb=vec3(0.82,0.4,0.14);',
       '  } else if(m<8.5){ alb=vec3(0.6,0.29,0.13); met=0.95; rgh=0.35; }',
-      '  else if(m<9.5){ alb=vec3(0.28,0.31,0.36); met=0.9; rgh=0.23; }',
       '  else { alb=vec3(0.53,0.55,0.59); met=0.93; rgh=0.34; }',
       '  if(sect&&(m<2.5||m==7.0)){',
       '    alb=(m==2.0?vec3(0.32,0.4,0.48):vec3(0.8,0.51,0.23))*(1.0-0.13*hatch);',
@@ -132,21 +131,21 @@
     ].join('\n'),
     parts: [
       { n: '100', name: 'Outer resonant cavity wall', at: [0.78, 0.494, -0.1], text: 'The charged outer skin. Microwaves in the cavity make it vibrate in an “accelerated mode”. Ordinary aluminum or copper, or cryogenically cooled superconductor (YBCO or niobium).' },
-      { n: '150', name: 'Resonant cavity, filled with xenon 155', at: [-0.95, 0.377, 0], cut: true, text: 'The gap between the two walls, an annular duct that wraps the whole craft as the resonant cavity shroud 156. A noble gas fills it; xenon is the patent’s choice, for its plasma phase transition.' },
+      { n: '150', name: 'Resonant cavity, filled with xenon 155', at: [-0.95, 0.377, 0], cut: true, text: 'The gap between the two walls, an annular duct that wraps the whole craft as the resonant cavity shroud 156. The patent allows any noble gas. Xenon is the example shown here.' },
       { n: '200', name: 'Inner resonant cavity wall', at: [-0.32, 0.607, 0], cut: true, text: 'Electrically insulated so that it does not vibrate. Only the outer wall moves.' },
-      { n: '300', name: 'Microwave emitters', at: [1.686, 0.048, 0], cut: true, text: 'Antennas inside the cavity, 300 MHz to 300 GHz. They fill the cavity with high-frequency electromagnetic waves 50. The patent’s preferred emitter is Pais’s own field generator.' },
-      { n: '25', name: 'Frustum, rotates on axis 26', at: [1.7, 0.085, -0.02], text: 'A cone on the leading portion that can rotate about its own axis. In this embodiment the trailing portion mirrors the leading one.' },
+      { n: '300', name: 'Microwave emitters', at: [1.686, 0.048, 0], cut: true, text: 'Figure 2 places emitters at both tips. The patent allows antennas or Pais’s field generator. The number and spacing around each tip are inferred.' },
+      { n: '25', name: 'Frustum and rotation axis 26', at: [1.7, 0.085, -0.02], text: 'A cone on the leading portion that can rotate about its own axis. In this embodiment the trailing portion mirrors the leading one.' },
       { n: '55', name: 'Crew compartment', at: [0.107, 0.14, 0.178], cut: true, text: 'Surrounded by the cavity and shielded by a Faraday cage.' },
       { n: '57', name: 'Cargo bay', at: [-0.269, 0.067, 0.184], cut: true, text: 'Shown inside the same shielded module as the crew compartment.' },
-      { n: '56', name: 'Power plant system', at: [-0.72, 0.0, 0.172], cut: true, text: 'Feeds the emitters. The patent does not say what kind; Pais’s compact fusion device was filed two years later.' },
-      { n: '58', name: 'Faraday-type cage', at: [-0.4, 0.24, 0.21], cut: true, text: 'Guards the crew, power plant and cargo “against all EM radiation effects”.' },
-      { n: '60', name: 'Local polarized vacuum', at: [-0.25, 0.88, -0.05], text: 'The claimed effect: a sheath of polarized vacuum just outside the vibrating wall that lowers the craft’s inertial mass and pushes air or water aside.' }
+      { n: '56', name: 'Power plant system', at: [-0.72, 0.0, 0.172], cut: true, text: 'Figure 2 gives the power plant its own shielded enclosure. The patent leaves the power source unspecified.' },
+      { n: '58', name: 'Faraday-type cage', at: [-0.4, 0.24, 0.21], cut: true, text: 'Figure 2 shows separate shields around the power plant and the crew and cargo module. The mesh style is illustrative.' },
+      { n: '60', name: 'Local polarized vacuum', at: [-0.25, 0.88, -0.05], text: 'The halo represents the proposed polarized vacuum outside the hull. The patent links this to a reduction in inertial mass.' }
     ],
     steps: [
       { d: 5, label: 'Emitters on', text: 'The microwave emitters 300 at each tip fill the cavity with high-frequency electromagnetic waves.' },
-      { d: 5, label: 'Wall vibrates', text: 'The xenon in the cavity turns to plasma and the charged outer wall 100 vibrates in an accelerated mode. The insulated inner wall stays still.' },
+      { d: 5, label: 'Wall vibrates', text: 'Pais proposes that the gas could become plasma. The animation shows the outer wall 100 vibrating while the insulated inner wall stays still.' },
       { d: 5, label: 'Polarized vacuum', text: 'The patent says this creates a local polarized vacuum 60 just outside the hull, reducing the craft’s inertial mass.' },
-      { d: 6, label: 'Steering', text: 'To climb, only the top sections of the shroud (121 and 222) are vibrated, and the polarized vacuum moves the craft upward.' }
+      { d: 6, label: 'Steering', text: 'The proposed steering method excites the upper sections 121 and 222 for upward motion. The field is illustrated schematically.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt), steer = smooth(15, 16.6, tt) * k;

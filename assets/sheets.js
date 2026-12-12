@@ -205,7 +205,7 @@
       callout(c,s,'Seed gas',.15,.806,s.inlet,s.feedY + 18,C.grn);
       callout(c,s,'Magnetron',.41,.806,s.mag,y + s.Ro + 24,C.blu);
       callout(c,s,'Water jacket',.755,.806,s.x1 + s.L * .618,y + s.Ro * .84,C.vio);
-      callout(c,s,'Screens',.296,.365,(s.scr0+s.scr1)/2,y - s.Ri * .87,C.teal);
+      callout(c,s,'Screens',.284,.705,(s.scr0+s.scr1)/2,y + s.Ri * .87,C.teal);
     } else if (sheetName === 'craft') {
       callout(c,s,'Drive coils',.217,.203,s.fx0 + r*.86,y-r*.54,C.ink);
       callout(c,s,'Plasma envelope',.73,.203,s.cx+s.Lf*.16,y-r-s.d2,C.pnk);
@@ -228,11 +228,11 @@
   var SHEETS = {};
 
   /* ═════════ 01 · ION PUMPY THING (closed cycle plasma amplifier) ═════════
-   *  - HV HF ionizer (20 kV @ 300 kHz) drives two ring electrodes; arcs jump between
-   *    them through a spindle of Hastelloy screens ("Make massive Arcs")
+   *  - the ionizer leads run to the two orange circles. Only their profile is
+   *    given. Discharge paths and brightness changes are illustrative.
    *  - the screens feed the output box over a red and a blue bus
    *  - a servo piston commands adiabatic pressure: it barely moves until ignition,
-   *    then makes long slow strokes; the arcs peak on each compression
+   *    then makes long slow strokes
    *  - magnetron port, ion seed-gas inlet and a water jacket around the cylinder
    */
   SHEETS.pump = (function () {
@@ -241,24 +241,15 @@
       var s = PS, out = [], i;
       var nMain = pw > 0.7 ? 1 + (Math.random() < 0.6 ? 1 : 0) + (burst > 0.2 ? 1 : 0) : (Math.random() < pw * 1.3 ? 1 : 0);
       for (var m = 0; m < nMain; m++) {
-        var xa = s.xA + s.er, xb = s.xB - s.er, ya = s.yc + rand(-0.4, 0.4) * s.er, yb = s.yc + rand(-0.4, 0.4) * s.er;
-        var n = 20, pts = [], amp = s.Ri * 0.62 * pw;
+        var a = rand(-.24,.24), b = rand(-.24,.24);
+        var xa = s.xA + s.er * Math.cos(a), xb = s.xB - s.erB * Math.cos(b);
+        var ya = s.yc + s.er * Math.sin(a), yb = s.yc + s.erB * Math.sin(b);
+        var n = 20, pts = [], amp = s.Ri * 0.5 * pw;
         for (i = 0; i <= n; i++) {
           var u = i / n;
           pts.push([xa + (xb - xa) * u + (i && i < n ? rand(-3, 3) : 0), ya + (yb - ya) * u + Math.sin(Math.PI * u) * amp * rand(-1, 1)]);
         }
-        out.push({ pts: pts, w: 2.1, a: 1 });
-        if (pw > 0.75 && Math.random() < 0.7) {   // a branch that grounds on the wall
-          var b0 = pts[3 + ((Math.random() * (n - 6)) | 0)], dir = Math.random() < 0.5 ? -1 : 1, br = [b0];
-          for (i = 1; i <= 4; i++) br.push([b0[0] + i * rand(4, 9), b0[1] + dir * i * s.Ri * 0.22 + rand(-3, 3)]);
-          out.push({ pts: br, w: 1.2, a: 0.8 });
-        }
-      }
-      var mini = Math.round(pw * 5);
-      for (i = 0; i < mini; i++) {
-        var j = (Math.random() * (s.screens.length - 1)) | 0, p = s.screens[j], q = s.screens[j + 1];
-        var y = s.yc + rand(-0.85, 0.85) * Math.min(p.h, q.h);
-        out.push({ pts: [[p.x + 2, y], [(p.x + q.x) / 2, y + rand(-5, 5)], [q.x - 2, y + rand(-3, 3)]], w: 1, a: 0.75 });
+        out.push({ pts: pts, w: s.small ? 1 : 1.65, a: .85 });
       }
       arcs = out;
       if (nMain > 1) bump('pump');
@@ -271,36 +262,38 @@
       layout: function (b) {
       var small = b.small, sx = b.sx, sy = b.sy, sw = b.sw, sh = b.sh;
       var L = sw * (small ? 0.9 : 0.86), x1 = sx + sw * (small ? 0.05 : 0.04);
-      var Ro = small ? Math.min(L * .095, sh * .135, 76) : Math.min(sh * 0.19, 84), Ri = Ro * 0.7, er = Ri * 0.74;
+      var Ro = small ? Math.min(L * .095, sh * .135, 76) : Math.min(sh * 0.19, 84), Ri = Ro * 0.7, er = Ri * 0.78, erB = er * .8;
       var yc = sy + sh * (small ? 0.545 : 0.61);
       var gap = Math.max(10, L * 0.03);
-      var boxY = sy + (small ? Math.max(60, sh * .16) : 40);
-      var boxH = small ? clamp(sh * .128, 39, 64) : clamp(yc - Ro - boxY - 26, 22, 76);
+      var boxY = sy + (small ? 56 : 35);
+      var boxH = Math.min(small ? 47 : 74, (yc - Ro - boxY - 30)/2);
       var xA = x1 + Ro * 0.95;
       var scr0 = xA + er + gap, scr1 = scr0 + L * (small ? 0.2 : 0.24);
-      var xB = scr1 + gap + er;
-      var pis0 = xB + er + 4, pisW = L * 0.1, stroke = L * 0.02;
-      var ionX = small ? x1 + L * .007 : xA - Math.min(L * 0.04, 44);
-      var ionW = small ? L * .202 : Math.min(L * 0.19, 230);
-      var colX = small ? x1 + L * .227 : ionX + ionW + Math.min(L * 0.02, 24);
-      var colW = small ? Math.min(L * .188, xB - colX - 10) : Math.min(L * 0.16, 200);
-      var S = { small: small, wide: b.wide, sx: sx, sy: sy, sw: sw, sh: sh, L: L, x1: x1, Ro: Ro, Ri: Ri, er: er, yc: yc,
-            boxY: boxY, boxH: boxH, xj: x1 + L * 0.86, xEnd: x1 + L * 0.985,
+      var xB = scr1 + gap + erB;
+      var pisW = Math.max(L*.11, erB*2.85), cup = Math.min(pisW*.44, erB*1.15);
+      var stroke = Math.min(L*.016, erB*.29);
+      var pis0 = xB + erB + 3 - cup + stroke;
+      var colW = Math.min(212, (xB-xA)*.66), colX = (xA+xB-colW)/2;
+      var colY = boxY + boxH + 9;
+      var S = { small: small, wide: b.wide, sx: sx, sy: sy, sw: sw, sh: sh, L: L, x1: x1, Ro: Ro, Ri: Ri, er: er, erB: erB, yc: yc,
+            boxH: boxH, cup: cup, xj: x1 + L * 0.86, xEnd: x1 + L * 0.985,
             xA: xA, xB: xB, scr0: scr0, scr1: scr1, pis0: pis0, pisW: pisW, stroke: stroke,
             flow1: x1 + L * 0.93, servo0: Math.max(x1 + L * 0.69, pis0 + pisW + stroke + 12),
             mag: scr1 + gap * 0.5, inlet: scr0 - gap * 0.5, pw: small ? 4 : 6,
             yT: yc - Ri * 0.26, yB: yc + Ri * 0.26,
-            ion: { x: ionX, w: ionW }, col: { x: colX, w: colW }, screens: [] };
-      var n = small ? clamp(Math.floor(L * .024), 7, 14) : L > 900 ? 18 : 14;
+            ion: { x: colX, y: boxY, w: colW }, col: { x: colX, y: colY, w: colW }, screens: [] };
+      // All viewports show the same nine pairs. Narrow sheets use thinner marks.
+      var n = 18;
+      S.halfWidth = Math.min(2, (scr1 - scr0) / n * .19);
       for (var i = 0; i < n; i++) {
         S.screens.push({ x: scr0 + (scr1 - scr0) * (i + 0.5) / n, h: Ri * 0.92 * (0.42 + 0.58 * Math.sin(Math.PI * (i + 0.5) / n)) });
       }
-      var s = S, by = boxY + boxH;
+      var s = S, by = colY + boxH, leadY = boxY + boxH*.73;
       s.wires = {
-        hv1: [[xA, by], [xA, yc - er]],
-        hv2: [[ionX + ionW - 10, boxY], [ionX + ionW - 10, boxY - 9], [xB, boxY - 9], [xB, yc - er]],
-        blue: [[colX + 10, by], [colX + 10, by + 8], [s.inlet, by + 8], [s.inlet, s.yB], [scr1 + 2, s.yB]],
-        red: [[colX + colW - 10, by], [colX + colW - 10, by + 8], [s.mag, by + 8], [s.mag, s.yT], [scr0 - 2, s.yT]]
+        hv1: [[colX, leadY], [xA, leadY], [xA, yc - er]],
+        hv2: [[colX + colW, leadY], [xB, leadY], [xB, yc - erB]],
+        blue: [[colX + 10, by], [colX + 10, by + 8], [s.inlet, by + 8], [s.inlet, s.yB], [s.screens[n-2].x, s.yB]],
+        red: [[colX + colW - 10, by], [colX + colW - 10, by + 8], [s.mag, by + 8], [s.mag, s.yT], [s.screens[1].x, s.yT]]
       };
       PS = S;
       return S;
@@ -351,36 +344,39 @@
       c.lineTo(s.xj, s.yc + s.Ri);
       c.stroke();
 
-      // ring electrodes
+      // Only the left circle has the prominent radial mark on the sketch.
       [s.xA, s.xB].forEach(function (ex, j) {
-        c.strokeStyle = rgba(C.amb, 0.95); c.lineWidth = 2;
-        c.beginPath(); c.arc(ex, s.yc, s.er, 0, TAU); c.stroke();
-        c.strokeStyle = rgba(C.amb, 0.4); c.lineWidth = 1;
-        c.beginPath(); c.arc(ex, s.yc, s.er - 3.5, 0, TAU); c.stroke();
-        c.beginPath(); c.moveTo(ex, s.yc); c.lineTo(ex + Math.cos(-0.7 - j) * s.er * 0.8, s.yc + Math.sin(-0.7 - j) * s.er * 0.8); c.stroke();
-        c.fillStyle = rgba(C.amb, 0.9); c.beginPath(); c.arc(ex, s.yc, 1.8, 0, TAU); c.fill();
+        var radius = j ? s.erB : s.er;
+        c.strokeStyle = rgba(C.amb, .95); c.lineWidth = s.small ? 1.4 : 2;
+        c.beginPath(); c.arc(ex, s.yc, radius, 0, TAU); c.stroke();
+        c.strokeStyle = rgba(C.amb, .55); c.lineWidth = 1;
+        c.beginPath(); c.arc(ex, s.yc, radius - (s.small ? 2 : 3.5), 0, TAU); c.stroke();
+        if (!j) {
+          c.beginPath(); c.moveTo(ex, s.yc-radius); c.lineTo(ex, s.yc); c.lineTo(ex + radius*.67, s.yc-radius*.74); c.stroke();
+        }
+        c.fillStyle = rgba(C.amb, .9); c.beginPath(); c.arc(ex, s.yc, s.small ? 1 : 1.8, 0, TAU); c.fill();
       });
 
       // Hastelloy screens + output buses
       s.screens.forEach(function (q, j) {
-        c.strokeStyle = rgba(j % 2 ? C.red : C.teal, 0.9); c.lineWidth = 1.2;
-        rr(c, q.x - 2, s.yc - q.h, 4, q.h * 2, 2); c.stroke();
+        c.strokeStyle = rgba(j % 2 ? C.red : C.teal, 0.9); c.lineWidth = Math.min(1.2,s.halfWidth*1.45);
+        rr(c, q.x - s.halfWidth, s.yc - q.h, 2*s.halfWidth, q.h * 2, s.halfWidth); c.stroke();
       });
       [['red', C.red], ['blue', C.blu], ['hv1', C.amb], ['hv2', C.amb]].forEach(function (wv) {
         c.strokeStyle = rgba(wv[1], 0.8); c.lineWidth = 1.4; c.lineJoin = 'round';
         poly(c, s.wires[wv[0]]); c.stroke();
       });
       s.screens.forEach(function (q, j) {
-        c.fillStyle = rgba(j % 2 ? C.blu : C.red, 0.95);
-        c.beginPath(); c.arc(q.x, j % 2 ? s.yB : s.yT, 2, 0, TAU); c.fill();
+        c.fillStyle = rgba(j % 2 ? C.red : C.blu, 0.95);
+        c.beginPath(); c.arc(q.x, j % 2 ? s.yT : s.yB, Math.min(s.halfWidth*1.75,2.25), 0, TAU); c.fill();
       });
 
       // ionizer + output boxes
       [[s.ion, 0], [s.col, 1]].forEach(function (bx) {
         var b = bx[0];
-        c.fillStyle = 'rgba(8,22,70,0.6)'; rr(c, b.x, s.boxY, b.w, s.boxH, 7); c.fill();
+        c.fillStyle = 'rgba(8,22,70,0.6)'; rr(c, b.x, b.y, b.w, s.boxH, 7); c.fill();
         c.strokeStyle = ink(0.85); c.lineWidth = 1.2; c.stroke();
-        var mx = b.x + b.w / 2, y0 = s.boxY;
+        var mx = b.x + b.w / 2, y0 = b.y;
         if (bx[1] === 0) {
           if (s.small) {
             text(c, 'IONIZER', mx, y0 + s.boxH * 0.34, mono(clamp(s.L * .03, 8, 11)), ink(0.95), 'center');
@@ -400,20 +396,23 @@
           } else {
             var big2 = s.boxH >= 66;
             text(c, 'OUTPUT', mx, y0 + (s.boxH >= 46 ? (big2 ? 15 : 12) : s.boxH * 0.33), '500 ' + (big2 ? 10 : 9) + 'px ' + MONO, ink(0.95), 'center');
-            text(c, 'Colmunator', mx, y0 + (s.boxH >= 46 ? (big2 ? 34 : 26) : s.boxH * 0.7), (big2 ? 16 : 13) + 'px ' + HAND, ink(0.9), 'center');
+            if (s.boxH >= 61 || s.boxH < 46) text(c, 'Colmunator', mx, y0 + (s.boxH >= 61 ? (big2 ? 32 : 24) : s.boxH * .7), (big2 ? 16 : 13) + 'px ' + HAND, ink(.9), 'center');
             if (s.boxH >= 46) {   // inductor, terminals, capacitor
-              var sy2 = y0 + s.boxH - (s.boxH >= 66 ? 15 : 10), x = b.x + 14;
-              c.strokeStyle = ink(0.75); c.lineWidth = 1;
-              c.beginPath(); c.moveTo(x, sy2); c.lineTo(x + 8, sy2);
-              for (var q = 0; q < 3; q++) c.arc(x + 11 + q * 6, sy2, 3, Math.PI, 0, false);
-              c.lineTo(x + 34, sy2); c.stroke();
-              c.beginPath(); c.arc(x + 37, sy2, 2.4, 0, TAU); c.stroke();
-              var cx2 = b.x + b.w - 14;
-              c.beginPath(); c.arc(cx2 - 37, sy2, 2.4, 0, TAU); c.stroke();
-              c.beginPath(); c.moveTo(cx2 - 34, sy2); c.lineTo(cx2 - 20, sy2);
-              c.moveTo(cx2 - 20, sy2 - 5); c.lineTo(cx2 - 20, sy2 + 5);
-              c.moveTo(cx2 - 15, sy2 - 5); c.lineTo(cx2 - 15, sy2 + 5);
-              c.moveTo(cx2 - 15, sy2); c.lineTo(cx2, sy2); c.stroke();
+              // The capacitor bridges the terminal gap, with the coil on the blue side.
+              var by = y0+s.boxH, y = by-9, left=b.x+10, right=b.x+b.w-10;
+              var mid=mx+7, branch= Math.min(26,b.w*.15), up=y-10;
+              c.strokeStyle = ink(.9); c.lineWidth = 1;
+              c.beginPath(); c.moveTo(left,by); c.lineTo(left,y); c.lineTo(left+6,y);
+              for (var q = 0; q < 3; q++) c.arc(left+9+q*6,y,3,Math.PI,0,false);
+              c.lineTo(mid-12,y); c.moveTo(mid+12,y); c.lineTo(right,y); c.lineTo(right,by);
+              c.moveTo(mid-branch,y); c.lineTo(mid-branch,up); c.lineTo(mid-3,up);
+              c.moveTo(mid+branch,y); c.lineTo(mid+branch,up); c.lineTo(mid+3,up);
+              c.moveTo(mid-3,up-4); c.lineTo(mid-3,up+4);
+              c.moveTo(mid+3,up-4); c.lineTo(mid+3,up+4);
+              c.stroke();
+              [-1,1].forEach(function(sign){
+                c.beginPath(); c.arc(mid+sign*9.5,y,2.5,0,TAU); c.stroke();
+              });
             }
           }
         }
@@ -424,10 +423,11 @@
       c.strokeRect(s.servo0, s.yc - s.Ri * 0.94, s.flow1 - s.servo0, s.Ri * 0.52);
       c.strokeRect(s.servo0, s.yc + s.Ri * 0.52, (s.flow1 - s.servo0) * 0.6, s.Ri * 0.36);
       c.strokeStyle = ink(0.6);
-      var sp = s.small ? 6 : 7, rad = s.small ? 1.6 : 2.1;
+      var sp = s.small ? 6 : 7, rad = Math.min(s.Ri*.061, 2.1);
       for (var x2 = s.servo0 + 5, j2 = 0; x2 < s.flow1 - 3; x2 += sp, j2++) {
-        c.beginPath(); c.arc(x2, s.yc - s.Ri * 0.8, rad, 0, TAU); c.stroke();
-        c.beginPath(); c.arc(x2 + sp / 2, s.yc - s.Ri * 0.56, rad, 0, TAU); c.stroke();
+        c.beginPath(); c.arc(x2, s.yc - s.Ri * .845, rad, 0, TAU); c.stroke();
+        c.beginPath(); c.arc(x2 + sp / 2, s.yc - s.Ri * .68, rad, 0, TAU); c.stroke();
+        c.beginPath(); c.arc(x2, s.yc - s.Ri * .515, rad, 0, TAU); c.stroke();
         if (x2 < s.servo0 + (s.flow1 - s.servo0) * 0.6 - 4) { c.beginPath(); c.arc(x2, s.yc + s.Ri * 0.7, rad, 0, TAU); c.stroke(); }
       }
 
@@ -498,7 +498,7 @@
       } else {
         var v = u - 3.6, osc = Math.sin(v * TAU * 0.8);
         dx = -s.stroke * osc * Math.exp(-v * 0.1);
-        pw = 0.72 + 0.28 * Math.max(0, osc);
+        pw = .76 + .12 * Math.sin(t*6.7);
         flash = bell((u - 3.68) / 0.13);
       }
       if (burst > 0) pw = Math.max(pw, 0.6 + 0.4 * burst);
@@ -541,17 +541,19 @@
       }
 
       // piston
-      var ph = s.Ri * 0.9, e = s.er * 0.55, r = Math.sqrt(e * e + ph * ph), a0 = Math.atan2(ph, e);
+      var ph = s.Ri * .94, r = s.erB * 1.15;
+      var cy = s.yc, cup = s.cup;
       ctx.beginPath();
       ctx.moveTo(px, s.yc - ph); ctx.lineTo(px + s.pisW, s.yc - ph); ctx.lineTo(px + s.pisW, s.yc + ph); ctx.lineTo(px, s.yc + ph);
-      ctx.arc(px - e, s.yc, r, a0, -a0, true);
+      ctx.lineTo(px, cy+r);
+      ctx.ellipse(px,cy,cup,r,0,Math.PI/2,-Math.PI/2,true);
       ctx.closePath();
       ctx.fillStyle = rgba(C.grn, 0.12); ctx.fill();
       ctx.strokeStyle = rgba(C.grn, 0.95); ctx.lineWidth = 1.6; ctx.stroke();
       ctx.lineWidth = 1;
       for (i = 0; i < 3; i++) {
-        var nx = px + s.pisW * (0.42 + 0.19 * i);
-        ctx.strokeRect(nx, s.yc - ph - 3, s.small ? 3 : 6, 3); ctx.strokeRect(nx, s.yc + ph, s.small ? 3 : 6, 3);
+        var nx = px + s.pisW * [.22,.4,.83][i];
+        ctx.strokeRect(nx, s.yc - ph, s.small ? 3 : 6, 3); ctx.strokeRect(nx, s.yc + ph - 3, s.small ? 3 : 6, 3);
       }
       if (!s.small) {
         text(ctx, 'PISTON', px + s.pisW * 0.63, s.yc - ph * 0.56, '500 8px ' + MONO, rgba(C.grn, 0.95), 'center');
@@ -591,17 +593,18 @@
       ctx.setLineDash([]); ctx.lineCap = 'butt';
 
       // electrode glow
-      [s.xA, s.xB].forEach(function (ex) {
-        var g = ctx.createRadialGradient(ex, s.yc, 0, ex, s.yc, s.er * 2.3);
+      [s.xA, s.xB].forEach(function (ex,j) {
+        var glowRadius = (j ? s.erB : s.er)*2.3;
+        var g = ctx.createRadialGradient(ex, s.yc, 0, ex, s.yc, glowRadius);
         g.addColorStop(0, rgba(C.amb, 0.2 + 0.4 * pw)); g.addColorStop(1, 'rgba(255,176,87,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ex, s.yc, s.er * 2.3, 0, TAU); ctx.fill();
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ex, s.yc, glowRadius, 0, TAU); ctx.fill();
       });
 
       // screens light up with the discharge
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = Math.min(2.6, s.halfWidth*1.5);
       s.screens.forEach(function (q, j) {
         ctx.strokeStyle = rgba(j % 2 ? C.red : C.teal, 0.1 + 0.4 * pw * (0.6 + 0.4 * Math.sin(t * 20 + j)));
-        rr(ctx, q.x - 2, s.yc - q.h, 4, q.h * 2, 2); ctx.stroke();
+        rr(ctx, q.x - s.halfWidth, s.yc - q.h, s.halfWidth*2, q.h * 2, s.halfWidth); ctx.stroke();
       });
 
       // magnetron output
@@ -656,14 +659,18 @@
         s.g = s.Rf * 0.16; s.Ri = s.Rf - 6;
         s.ends = [{ x: s.fx0, dir: -1 }, { x: s.fx1, dir: 1 }];
         var gw = b.small ? 4 : 7, bx0 = s.fx0 + s.Rf * 1.28, bx1 = s.fx1 - s.Rf * 1.28, bw = bx1 - bx0 - gw * 2;
-        var by0 = s.yc - s.Ri + (b.small ? 6 : 19), by1 = s.yc + s.Ri - (b.small ? 6 : 19);
-        var bh = b.small ? by1 - by0 : (by1 - by0 - gw) / 2, c1 = bw * 0.3, c2 = bw * 0.37, c3 = bw * 0.33;
+        var by0 = s.yc - s.Ri + (b.small ? 10 : 19), by1 = s.yc + s.Ri - (b.small ? 10 : 19);
+        var bh = (by1 - by0 - gw) / 2, c1 = bw * 0.3, c2 = bw * 0.37, c3 = bw * 0.33;
         var x2 = bx0 + c1 + gw, x3 = x2 + c2 + gw, yb = by0 + bh + gw;
-        s.blocks = b.small
-          ? { res: [bx0, by0, c1, bh], mcu: [x2, by0, c2, bh], hv: [x3, by0, c3, bh] }
-          : { gas: [bx0, by0, c1, bh], res: [bx0, yb, c1, bh], mcu: [x2, by0, c2, bh], prop: [x2, yb, c2, bh], hv: [x3, by0, c3, bh], he: [x3, yb, c3, bh] };
-        s.ductT = s.yc - s.Ri + 9; s.ductB = s.yc + s.Ri - 9;
+        s.blocks = { gas: [bx0, by0, c1, bh], res: [bx0, yb, c1, bh], mcu: [x2, by0, c2, bh], prop: [x2, yb, c2, bh], hv: [x3, by0, c3, bh], he: [x3, yb, c3, bh] };
+        s.ductT = s.yc - s.Ri + (b.small ? 4 : 9); s.ductB = 2 * s.yc - s.ductT;
         s.dx0 = s.fx0 + s.Rf * 1.0; s.dx1 = s.fx1 - s.Rf * 1.0;
+        // The poster shows two valves inline and two on the right branches.
+        s.feeds = [s.ductT, s.ductB].map(function (y, k) {
+          var end = s.yc + (k ? 1 : -1) * s.g * 0.29;
+          return { rgb: k ? C.vio : C.grn, y: y, vx: s.cx + (k ? 0.07 : 0) * s.Lf,
+            pts: [[s.dx1, end], [s.dx1, y], [s.dx0, y], [s.dx0, end]] };
+        });
         var ra = s.blocks.res, hv = s.blocks.hv, fl = s.fx0 + s.Rf * 1.13, fr = s.fx1 - s.Rf * 1.13;
         s.feedL = [[ra[0], ra[1] + ra[3] / 2], [fl, ra[1] + ra[3] / 2], [fl, s.yc], [s.fx0 + s.Rf, s.yc]];
         s.feedR = [[hv[0] + hv[2], hv[1] + hv[3] / 2], [fr, hv[1] + hv[3] / 2], [fr, s.yc], [s.fx1 - s.Rf, s.yc]];
@@ -705,10 +712,22 @@
         poly(c, s.feedL); c.stroke(); poly(c, s.feedR); c.stroke();
         // interior blocks
         var B = s.blocks;
+        // The master controller connects to the upper and lower inline valves,
+        // as well as the resolver immediately below it.
+        var sideX = B.mcu[0] + B.mcu[2] + (B.hv[0] - B.mcu[0] - B.mcu[2]) / 2;
+        var midY = B.mcu[1] + B.mcu[3] / 2;
+        c.strokeStyle = rgba(C.blu, 0.84); c.lineWidth = s.small ? 0.9 : 1.2;
+        poly(c, [[s.cx, s.ductT], [s.cx, B.mcu[1]]]); c.stroke();
+        poly(c, [[s.cx, B.mcu[1] + B.mcu[3]], [s.cx, B.prop[1]]]); c.stroke();
+        var bend = s.ductB - (s.small ? 3 : 5);
+        poly(c, [[B.mcu[0] + B.mcu[2], midY], [sideX, midY], [sideX, bend], [s.feeds[1].vx, bend], [s.feeds[1].vx, s.ductB]]); c.stroke();
         if (s.small) {
+          block(c, B.gas[0], B.gas[1], B.gas[2], B.gas[3], ['GAS MCU'], C.ink, 9, 'GAS');
           block(c, B.res[0], B.res[1], B.res[2], B.res[3], ['60 GHz'], C.amb, 10, '60GHz');
-          block(c, B.mcu[0], B.mcu[1], B.mcu[2], B.mcu[3], ['MASTER', 'MCU'], C.blu, 10, 'MCU');
-          block(c, B.hv[0], B.hv[1], B.hv[2], B.hv[3], ['60 GHz'], C.amb, 10, '60GHz');
+          block(c, B.mcu[0], B.mcu[1], B.mcu[2], B.mcu[3], ['MASTER MCU'], C.blu, 9, 'MCU');
+          block(c, B.prop[0], B.prop[1], B.prop[2], B.prop[3], ['RESOLVER'], C.blu, 9, 'INPUT');
+          block(c, B.hv[0], B.hv[1], B.hv[2], B.hv[3], ['60 GHz'], C.red, 10, '60GHz');
+          block(c, B.he[0], B.he[1], B.he[2], B.he[3], ['HELIUM'], C.vio, 9, 'He');
         } else {
           block(c, B.gas[0], B.gas[1], B.gas[2], B.gas[3], ['GAS MIXTURE MCU'], C.ink);
           block(c, B.res[0], B.res[1], B.res[2], B.res[3], ['HF ELECTRON RESIVOIR', '60GHz · mod 1.3–1.8GHz'], C.amb, 8.5, 'ELECTRON RESIVOIR');
@@ -716,18 +735,23 @@
           block(c, B.prop[0], B.prop[1], B.prop[2], B.prop[3], ['PROPULSIVE INPUT', 'RESOLVER'], C.blu, 8.5, 'INPUT RESOLVER');
           block(c, B.hv[0], B.hv[1], B.hv[2], B.hv[3], ['HF HV 60GHz DC+', 'fires in phase'], C.red, 8.5, 'HF HV 60GHz DC+');
           block(c, B.he[0], B.he[1], B.he[2], B.he[3], ['HELIUM LUBRICANT', 'for DIAPHRAGM'], C.vio, 8.5, 'HELIUM LUBRICANT');
-          // ion seed gas (top) and helium (bottom) lines, each with a valve
-          [[s.ductT, C.grn, 0.64, 'ION SEED GAS', s.Lf > 560 ? 'HEAT SATURATED ION SEED GAS – PROPANE' : 'PROPANE'], [s.ductB, C.vio, 0.56, 'HELIUM', '']].forEach(function (d) {
-            c.strokeStyle = rgba(d[1], 0.55); c.lineWidth = 1.1;
-            c.beginPath(); c.moveTo(s.dx0, d[0]); c.lineTo(s.dx1, d[0]); c.stroke();
-            var vx = s.fx0 + s.Lf * d[2];
-            c.fillStyle = PAPER; c.beginPath(); c.arc(vx, d[0], 5, 0, TAU); c.fill();
-            c.strokeStyle = rgba(C.red, 0.9); c.stroke();
-            c.beginPath(); c.moveTo(vx - 3, d[0] - 3); c.lineTo(vx + 3, d[0] + 3); c.moveTo(vx + 3, d[0] - 3); c.lineTo(vx - 3, d[0] + 3); c.stroke();
-            tag(c, d[3], s.dx0 + 14, d[0], mono(6.5), rgba(d[1], 0.95));
-            if (d[4]) tag(c, d[4], s.dx1 - 14, d[0], mono(6.5), rgba(d[1], 0.95), 'right');
-          });
         }
+        s.feeds.forEach(function (d, k) {
+          c.strokeStyle = rgba(d.rgb, 0.72); c.lineWidth = 1.1;
+          poly(c, d.pts); c.stroke();
+          if (!s.small) {
+            tag(c, k ? 'HELIUM' : 'ION SEED GAS', s.dx0 + 14, d.y, mono(6.5), rgba(d.rgb, 0.95));
+            if (!k) tag(c, s.dx1 - d.vx > 177 ? 'HEAT SATURATED ION SEED GAS – PROPANE' : 'PROPANE', s.dx1 - 14, d.y, mono(6.5), rgba(d.rgb, 0.95), 'right');
+          }
+          function valve(x, y) {
+            var r = s.small ? 3 : 5, a = r * 0.62;
+            c.fillStyle = PAPER; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+            c.strokeStyle = rgba(C.red, 0.96); c.stroke();
+            c.beginPath(); c.moveTo(x-a, y-a); c.lineTo(x+a, y+a); c.moveTo(x+a, y-a); c.lineTo(x-a, y+a); c.stroke();
+          }
+          valve(d.vx, d.y);
+          valve(s.dx1, (s.yc + d.y) * 0.5);
+        });
         if (s.small) return;
 
         // zone labels in and around the envelope
@@ -783,13 +807,13 @@
         var half = Math.floor(om / Math.PI);
         if (half !== lastHalf) { lastHalf = half; if (dyn > 0.5) bump('craft'); }
 
-        // gas lines
-        if (!s.small) {
-          ctx.lineWidth = 1.6; ctx.setLineDash([5, 10]); ctx.lineDashOffset = -t * 30;
-          ctx.strokeStyle = rgba(C.grn, 0.8 * dyn); ctx.beginPath(); ctx.moveTo(s.dx1, s.ductT); ctx.lineTo(s.dx0, s.ductT); ctx.stroke();
-          ctx.strokeStyle = rgba(C.vio, 0.8 * dyn); ctx.beginPath(); ctx.moveTo(s.dx1, s.ductB); ctx.lineTo(s.dx0, s.ductB); ctx.stroke();
-          ctx.setLineDash([]);
-        }
+        // The gas arrows in the poster point from the reservoirs toward the left.
+        ctx.lineWidth = 1.4; ctx.setLineDash([4, 12]); ctx.lineDashOffset = -t * 30;
+        s.feeds.forEach(function (d) {
+          ctx.strokeStyle = rgba(d.rgb, 0.58 * dyn);
+          ctx.beginPath(); ctx.moveTo(d.vx - 6, d.y); ctx.lineTo(s.dx0, d.y); ctx.lineTo(s.dx0, d.pts[3][1]); ctx.stroke();
+        });
+        ctx.setLineDash([]);
         // ion compression waves in the gap: a standing bunching plus a front that rides end to end
         var x0 = s.fx0 + s.Rf, Ls = s.Lf - 2 * s.Rf, n = Math.max(8, Math.floor(Ls / 8));
         var xp = x0 + Ls * (0.5 - 0.5 * Math.cos(om));
@@ -820,7 +844,7 @@
         }
         // modulating diaphragms: both ends push and pull together
         s.ends.forEach(function (e) {
-          var xd = e.x - e.dir * s.Rf * 0.58 + push * (s.small ? 2 : 3.5);
+          var xd = e.x - e.dir * s.Rf * 0.58 + e.dir * push * (s.small ? 2 : 3.5);
           ctx.strokeStyle = rgba(C.teal, 0.95); ctx.lineWidth = 1.7;
           [-1, 1].forEach(function (sg) {
             ctx.beginPath();
@@ -918,7 +942,9 @@
           { rgb: C.ink, pts: [P(0.66, 0.5), P(0.62, 0.5)] },
           { rgb: C.ink, pts: [P(0.49, -0.14), P(0.49, 0.16)] },
           { rgb: C.blu, pts: [P(0.42, -0.46), P(0.37, -0.46)] },
-          { rgb: C.grn, pts: [P(0.56, -0.5), P(0.6, -0.5)] }
+          { rgb: C.grn, pts: [P(0.56, -0.5), P(0.6, -0.5)] },
+          { rgb: C.grn, pts: [P(0.845, -0.5), P(0.932, -0.5), P(0.932, -0.22)] },
+          { rgb: C.ink, pts: [P(0.69, 0.8), P(0.69, 0.93), P(0.29, 0.93), P(0.29, 0.8)] }
         ];
         air = [];
         for (i = 0; i < (b.small ? 34 : 70); i++) air.push({ u: Math.random(), r: rand(4, 50) });
@@ -981,8 +1007,8 @@
         var n = s.inset;
         if (n) {
           c.strokeStyle = ink(0.4); c.lineWidth = 1; rr(c, n.x, n.y, n.w, n.h, 6); c.stroke();
-          text(c, 'PRESSURE ACROSS THE BUBBLE', n.x + 10, n.y + 13, mono(8), ink(0.95));
-          text(c, 'schematic', n.x + n.w - 10, n.y + 13, hand(11.5), ink(0.6), 'right');
+          text(c, 'PRESSURE PROFILE', n.x + 10, n.y + 13, mono(8), ink(0.95));
+          text(c, 'inferred', n.x + n.w - 10, n.y + 13, hand(11.5), ink(0.8), 'right');
           var by = n.y + n.h * 0.46;
           c.setLineDash([4, 4]); c.strokeStyle = ink(0.45);
           c.beginPath(); c.moveTo(n.x + 10, by); c.lineTo(n.x + n.w - 10, by); c.stroke(); c.setLineDash([]);

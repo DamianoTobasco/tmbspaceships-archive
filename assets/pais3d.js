@@ -1,4 +1,4 @@
-/* Pais 3D — a realistic, working 3D model of each patent's machine, drawn in the browser.
+/* Interactive reconstructions of the Pais filings and TMB drawings.
  *
  * No libraries and no downloads: every model is a signed-distance scene ray-marched in one
  * WebGL fragment shader (metal, ceramic, plasma glow, soft shadows), so it works offline and
@@ -37,7 +37,7 @@
   /* ════════════ shader: shared head, per-scene body, shared ray-marcher ════════════ */
   var HEAD = [
     'precision highp float;',
-    'uniform vec2 uRes; uniform float uT; uniform vec3 uRo, uRi, uUp, uFw; uniform float uFl;',
+    'uniform vec2 uRes; uniform float uT; uniform vec3 uRo, uRi, uUp, uFw; uniform float uFl; uniform float uOrtho;',
     'uniform float uCut; uniform vec4 uA; uniform vec4 uB; uniform vec4 uC; uniform float uFar;',
     'const float PI=3.14159265; const float TAU=6.2831853;',
     'float hash1(vec3 p){ p=fract(p*0.3183099+0.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }',
@@ -167,11 +167,14 @@
     }
     void main(){
       vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
-      vec3 rd=normalize(uRi*uv.x+uUp*uv.y+uFw*uFl);
+      // In side section the rays stay parallel, so depths do not change scale.
+      vec3 offset=uRi*uv.x+uUp*uv.y;
+      vec3 origin=uRo+offset*uOrtho;
+      vec3 rd=uOrtho>0. ? uFw : normalize(offset+uFw*uFl);
       float t=.001, m=-1.;
       vec3 vol=vec3(0.);
       for(int i=0;i<174;i++){
-        vec3 p=uRo+rd*t;
+        vec3 p=origin+rd*t;
         vec2 h=map(p);
         float cap=glowStep(p);
         vol+=glow(p)*clamp(min(h.x,cap),.002,.12);
@@ -181,7 +184,7 @@
       }
       vec3 col;
       if(m>0.){
-        vec3 p=uRo+rd*t;
+        vec3 p=origin+rd*t;
         vec3 n=calcNormal(p);
         vec3 alb,emi; float met,rgh;
         material(m,p,n,alb,met,rgh,emi);
@@ -189,7 +192,7 @@
         float ao=calcAO(p,n);
         float sh=dot(n,l)>.0?softShadow(p+n*.002,l):0.;
         vec3 scatter=lit(p,alb,n);
-        finish(p,m,t/(uRes.y*uFl),n,alb,rgh,met);
+        finish(p,m,(uOrtho>0.?uOrtho:t/uFl)/uRes.y,n,alb,rgh,met);
         vec3 r=reflect(rd,n);
         float fre=pow(1.-clamp(dot(n,v),.0,1.),5.);
         vec3 f0=mix(vec3(.042),alb,met);
@@ -311,14 +314,14 @@
         '<div class="p3d-dots" role="tablist" aria-label="How it is claimed to work">' +
           S.steps.map(function (s, i) { return '<button type="button" role="tab" data-step="' + i + '" aria-selected="false"><b>' + (i + 1) + '</b><span>' + esc(s.label) + '</span><i></i></button>'; }).join('') +
         '</div><p class="p3d-cap"></p>' +
-        (compact ? '<p class="concept-note">Illustrative reconstruction. Some dimensions and finishes are inferred. The sequence shows the proposed behavior.</p>' : '') + '</div>' +
+        (compact ? '<p class="concept-note">' + esc(S.claim || S.fig + '. Motion and fields illustrate the patent’s proposal.') + '</p>' : '') + '</div>' +
         (compact ? '<p class="p3d-detail"></p>' : '') +
       '</div>' +
       (compact ? '' : '<aside class="p3d-legend">' +
         '<h4>Parts <small>' + esc(S.partsNote || 'numbered as in the patent') + '</small></h4>' +
         '<ol>' + S.parts.map(function (p, i) { return '<li><button type="button" data-part="' + i + '"><b>' + esc(p.n) + '</b><span>' + esc(p.name) + '</span></button></li>'; }).join('') + '</ol>' +
         '<p class="p3d-detail"></p>' +
-        '<p class="p3d-note">' + esc(S.fig) + '. Drag to turn it; pinch, double-click or use + and − to zoom; click a part to zoom in on it. ' + esc(S.claim || 'Shown working as the patent claims; none of this has been demonstrated.') + '</p>' +
+        '<p class="p3d-note">' + esc(S.fig) + '. Drag to turn it; pinch, double-click or use + and − to zoom; click a part to zoom in on it. ' + esc(S.claim || 'This animation illustrates the patent’s proposed effects. It does not verify performance.') + '</p>' +
       '</aside>');
     var stage = host.querySelector('.p3d-stage'), cv = host.querySelector('.p3d-cv');
     var pins = Array.prototype.slice.call(host.querySelectorAll('.p3d-pin'));
@@ -407,6 +410,13 @@
       if (Q.length > 3 && MODES[Q[3]]) { st.mode = Q[3]; st.cut = st.cutCur = MODES[Q[3]].cut; st.qt = st.qtCur = MODES[Q[3]].qt; cutBtn.textContent = MODES[Q[3]].label; }
     }
 
+    if (!Q && opts && opts.side) {
+      var side = MODES.findIndex(function(m) { return m.side; });
+      if (side >= 0) {
+        st.mode = side; st.cutCur = st.cut = MODES[side].cut; st.qtCur = st.qt = MODES[side].qt;
+        cutBtn.textContent = MODES[side].label;
+      }
+    }
     if (compact) selectCut.value = st.mode;
     playState();
     pins.forEach(function (el,i) { el.title = S.parts[i].name; });
@@ -430,7 +440,7 @@
         var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        ['uRes', 'uT', 'uRo', 'uRi', 'uUp', 'uFw', 'uFl', 'uCut', 'uA', 'uB', 'uC', 'uFar'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+        ['uRes', 'uT', 'uRo', 'uRi', 'uUp', 'uFw', 'uFl', 'uOrtho', 'uCut', 'uA', 'uB', 'uC', 'uFar'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
       } catch (e) {
         failed = true; gl = null;
         if (window.console) console.warn('Pais3D: ' + key + ' could not start', e);
@@ -464,6 +474,7 @@
       // until someone turns it, the model sways gently around a view that suits the stage's shape
       var yaw = st.manual ? st.yaw : (narrow && S.cam.yawNarrow || S.cam.yaw) + (reduce ? 0 : S.cam.sway * Math.sin(st.time * 0.22));
       var pitch = st.pitch;
+      if (MODES[st.mode].side) { yaw = 0; pitch = 0; }
       st.curYaw = yaw;
       // a little air round the model at zoom 1; zooming moves the camera along its line of sight to the target
       var pad = compact && st.W > 680 && aspect < 2.6 && !host.classList.contains('expanded') ? 1.26 : 1.14;
@@ -490,6 +501,7 @@
       if (!pinBox.hidden) pins.forEach(function (el, i) {   // pins follow their parts
         var p = S.parts[i], v = [p.at[0] - C.ro[0], p.at[1] - C.ro[1], p.at[2] - C.ro[2]];
         var x = v[0] * C.ri[0] + v[1] * C.ri[1] + v[2] * C.ri[2], y = v[0] * C.up[0] + v[1] * C.up[1] + v[2] * C.up[2], z = v[0] * C.fw[0] + v[1] * C.fw[1] + v[2] * C.fw[2];
+        if (MODES[st.mode].side) z = C.D;
         var left = st.W/2+x/z*FL*st.H, top = st.H/2-y/z*FL*st.H;
         var hidden = z < .1 || pinHidden(p) || Math.abs(x/z*FL) > st.W/(st.H*2) || Math.abs(y/z*FL) > .5;
         if (!hidden) {
@@ -546,6 +558,7 @@
       gl.viewport(0, 0, cv.width, cv.height);
       gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uT, st.time);
       gl.uniform3fv(U.uRo, C.ro); gl.uniform3fv(U.uRi, C.ri); gl.uniform3fv(U.uUp, C.up); gl.uniform3fv(U.uFw, C.fw);
+      gl.uniform1f(U.uOrtho, MODES[st.mode].side ? C.D / FL : 0);
       gl.uniform1f(U.uFl, FL); gl.uniform1f(U.uCut, st.cutCur); gl.uniform1f(U.uFar, C.D + S.fit.hw * 1.3 + 3.5);
       gl.uniform4fv(U.uA, lv.A); gl.uniform4f(U.uB, B[0] || 0, B[1] || 0, B[2] || 0, st.qtCur); gl.uniform4fv(U.uC, st.phase);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -622,7 +635,10 @@
     function setCut(i) {
       var m = MODES[i];
       if (selectCut) selectCut.value = i;
+      var sideChanged = !!m.side !== !!MODES[st.mode].side;
       st.mode = i; st.cut = m.cut; st.qt = m.qt;
+      if (sideChanged && opts && opts.onSide) opts.onSide(!!m.side);
+      if (st.sel >= 0 && S.parts[st.sel].cut && (!m.cut || (S.parts[st.sel].cut === 'full' && m.qt))) select(st.sel);
       cutBtn.setAttribute('aria-pressed', m.cut ? 'true' : 'false'); cutBtn.textContent = m.label;
       poke();
     }
@@ -702,6 +718,12 @@
       }
       if (!drag) return;
       if (drag.pan) { panBy(e.clientX - drag.x, e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY; return; }
+      if (MODES[st.mode].side) {
+        var half = MODES.findIndex(function(m) { return m.cut && !m.qt && !m.side; });
+        if (half < 0) return;
+        setCut(half);
+        drag.yaw = 0; drag.pitch = 0; st.pitch = 0;
+      }
       st.yaw = drag.yaw - (e.clientX - drag.x) * 0.008;
       if (!drag.touch || host.classList.contains('expanded')) st.pitch = clamp(drag.pitch + (e.clientY - drag.y) * 0.006, -1.2, 1.3);
       poke();

@@ -14,10 +14,10 @@
     fig: 'After drawing TMB-1474 (shot 1474)',
     from: 'the notes on the original drawing',
     partsNote: 'named as on the drawing',
-    claim: 'Shown working the way the drawing’s notes describe it. The drawing itself adds: “no disclosure · you’re on your own”.',
+    claim: 'The sketch shows a side section. The continuous magnet ring, cooling connections and plume shape are interpretations. The animation illustrates the proposed sequence.',
     cam: { yaw: -0.355, pitch: 0.249, sway: 0.121, yawNarrow: -0.33 },
     fit: { hw: 2.73, hh: 1.185, hwNarrow: 2.54 },
-    cutModes: [{ label: 'Plume in section', cut: 1, qt: 0 }, { label: 'Whole plume', cut: 0, qt: 0 }],
+    cutModes: [{ label: 'Plume in section', cut: 1, qt: 0 }, { label: 'Whole plume', cut: 0, qt: 0 }, { label: 'Diaphragm cut', cut: 1, qt: 1 }],
     glsl: [
       "#define FAR 16.0",
       "#define GLOWK 2.35",
@@ -36,7 +36,7 @@
       "vec2 map(vec3 p){",
       "  float r=length(p.yz), x=p.x, xs=strokeX();",
         // Pressed 4130 disc. Only the centre translates, the rolled edge stays captive.
-      "  float flex=1.-smoothstep(.53,.93,r);",
+      "  float flex=1.-smoothstep(.655,.93,r);",
       "  float sheet=x-xs*flex-.069*(1.-r/RD);",
       "  float bead=abs(r-.808)-.054;",
       "  float ripple=.025*(1.-smoothstep(.0,.05,abs(bead)));",
@@ -51,11 +51,16 @@
       "    d=min(d,cyl2(vec2(length(b)-.026,abs(x)-.109))-.004);",
       "  }",
       "  if(d<res.x) res=vec2(d,2.);",
-        // The annular permanent magnet moves with the stamped disc.
-      "  float wind=x-xs-.159;",
-      "  d=sdBox2(vec2(wind,r-.314),vec2(.096,.027))-.01;",
-      "  d=min(d,sdBox2(vec2(abs(wind)-.084,r-.314),vec2(.012,.036))-.006);",
+        // The magnet faces the coil packs in the drawing. The circumferential
+        // continuation is inferred. Its base follows the moving sheet.
+      "  float wind=x-xs-.105;",
+      "  d=sdBox2(vec2(wind,r-.501),vec2(.058,.135))-.01;",
+      "  d=min(d,sdBox2(vec2(abs(wind)-.056,r-.501),vec2(.01,.145))-.006);",
+      "  d=min(d,sdBox2(vec2(sheet-.022,r-.501),vec2(.016,.142))-.005);",
       "  if(d<res.x) res=vec2(d,3.);",
+      // Section only the diaphragm assembly. Keep the antenna and pillars
+      // intact to reveal the clearance and the opposed magnet and windings.
+      "  res.x=max(res.x,p.z-mix(1.2,0.,uB.w));",
         // Rounded antenna and flared ceramic insulating collar.
       "  d=cylX(p+vec3(.434,0.,0.),.031,.472)-.014;",
       "  if(d<res.x) res=vec2(d,4.);",
@@ -74,7 +79,7 @@
       "  d=sdRBox(q,vec3(.535,.187,.227),.034);",
       "  d=min(d,sdRBox(vec3(x-2.011,p.y,p.z),vec3(.078,.818,.303),.032));",
       "  d=min(d,sdRBox(vec3(x-.606,q.y,q.z),vec3(.303,.204,.257),.028));",
-      "  d=min(d,sdRBox(vec3(x-.147,q.y-.235,q.z),vec3(.071,.175,.15),.022));",
+      "  d=min(d,sdRBox(vec3(x-.147,q.y-.264,q.z),vec3(.071,.164,.15),.022));",
       "  d=min(d,sdRBox(vec3(x-.296,q.y-.148,q.z),vec3(.121,.061,.149),.021));",
       "  if(d<res.x) res=vec2(d,7.);",
         // Four circular faces behind the winding pack on each pillar.
@@ -141,7 +146,7 @@
       "    alb=abs(x)<.011?dark:blue;",
       "    if(abs(x)>.093){alb=length(socketUV(p.yz))<.014?dark:steel;}",
       "  }else if(m<3.5){",
-      "    alb=abs(x-strokeX()-.159)>.067 ? steel : dark;",
+      "    alb=abs(x-strokeX()-.105)>.041 ? steel : dark;",
       "    rgh=.23;",
       "  }else if(m<4.5){",
       "    float tip=smoothstep(.1,.89,-x), heat=uA.y;",
@@ -177,20 +182,24 @@
       "    alb=copper;",
       "    rgh=.224;",
       "  }",
+      "  if(m<3.5 && uB.w>.01 && abs(p.z-mix(1.2,0.,uB.w))<.004 && n.z>.9){",
+      "    alb=(m>2.5 ? vec3(.28,.33,.4) : vec3(.83,.56,.28))*(.84+.16*hatchF(p));",
+      "    met=.67; rgh=.38;",
+      "  }",
       "}",
       "vec3 bg(vec3 rd){ return studioBg(rd,0.,0.); }"
     ].join('\n'),
     parts: [
-      { n: '1', name: 'Modulation diaphragm', at: [0.04, 0.6, 0.3], text: '“.250" stamped 4130 steel.” It strokes back and forth like a speaker cone. “Diaphragm modulation is kept < 70 Hz to constrain ionization.”' },
+      { n: '1', name: 'Modulation diaphragm', at: [0.025, 0.69, 0], text: 'The sketch specifies 0.250-inch stamped 4130 steel and motion below 70 Hz. The diaphragm flexes around the antenna opening.' },
       { n: '2', name: 'Heated antenna', at: [-0.6, 0.04, 0.0], text: 'A thorium coated antenna, heated, standing out through the hole in the diaphragm.' },
-      { n: '3', name: 'Permanent magnet', at: [0.159, 0.314, 0.0], text: 'The magnet sits on the back of the diaphragm, facing the drive coils on the supports.' },
-      { n: '4', name: 'Support pillar · diaphragm modulator', at: [1.5, 0.78, 0.1], text: 'Carries the diaphragm modulator and the feed.' },
-      { n: '5', name: 'Feed with water cooling', at: [1.4, 0.115, 0.05], text: 'High voltage, 60 GHz modulated at about 1.41 GHz, runs down the centre to the antenna, water cooled.' },
+      { n: '3', name: 'Permanent magnet', at: [0.105, 0.47, 0], text: 'In Diaphragm cut, the magnet faces the coils behind the moving plate. The model interprets the two profiles in the sketch as one ring.' },
+      { n: '4', name: 'Support pillar · diaphragm modulator', at: [1.5, 0.76, 0.1], text: 'The upper support is labeled as the feed for the diaphragm modulator, with water cooling.' },
+      { n: '5', name: 'High-voltage feed', at: [1.4, 0.115, 0.05], text: 'The central feed runs to the heated antenna. The sketch specifies 60 GHz modulated at about 1.41 GHz. The cooling connection shown here is inferred.' },
       { n: '6', name: 'Calcium copper titanate insulator', at: [0.2, 0.075, 0.03], text: '“Insulative calcium copper titanate” round the feed.' },
       { n: '7', name: 'Gas feed zone', at: [0.3, -0.14, 0.1], text: '“Cold gas like propane or thorium mercury”, drawn forward through the hole in the diaphragm.' },
       { n: '8', name: 'Electron rich zone', at: [-0.5, 0.2, 0.0], text: 'The innermost zone, hugging the antenna.' },
-      { n: '9', name: 'Ion-electron zone', at: [-0.95, 0.4, 0.0], text: 'The mixing zone between the two: the electron-ion mix.' },
-      { n: '10', name: 'Ion rich zone', at: [-1.5, 0.62, 0.0], text: 'The outermost zone, reaching furthest into the open air.' }
+      { n: '9', name: 'Ion-electron zone', at: [-0.95, -0.33, 0.0], text: 'The drawing labels a mixed region below the electron-rich core. It gives no measured boundary between the zones.' },
+      { n: '10', name: 'Ion rich zone', at: [-1.5, 0.47, 0.0], text: 'The upper outer region of the sketch is labeled ion-rich. The model extends the colored bands around the antenna for visibility.' }
     ],
     steps: [
       { d: 4, label: 'Gas feed', text: 'Cold gas, like propane or thorium mercury, is drawn through the hole in the diaphragm.' },

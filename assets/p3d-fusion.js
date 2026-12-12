@@ -10,7 +10,7 @@
   var smooth = P3.smooth;
   P3.scenes.fusion = {
     title: 'Plasma compression fusion device',
-    fig: 'After FIG. 1: the cross-duct configuration, with the fusor internals of FIG. 3',
+    fig: 'Figure 1 · Cross-duct with the optional grid and coil arrangement detailed in Figure 3',
     cam: { yaw: 0.42, pitch: 0.3, sway: 0.16, yawNarrow: 0.32 },
     fit: { hw: 1.98, hh: 1.93, hwNarrow: 1.94 },
     cutModes: [{ label: 'Duct opened', cut: 1, qt: 1 }, { label: 'Full section', cut: 1, qt: 0 }, { label: 'Closed duct', cut: 0, qt: 0 }],
@@ -145,25 +145,25 @@
       'vec3 bg(vec3 rd){ return studioBg(rd,0.0,0.0); }'
     ].join('\n'),
     parts: [
-      { n: '100', name: 'Hollow cross-duct', at: [0.82, 0.45, -0.2], text: 'The cross-shaped housing. The patent suggests 10–15 cm of boron carbide or tungsten alloy shielding around it, doubling as a Faraday cage and carrying the cooling channels.' },
-      { n: '110', name: 'Vacuum chamber', at: [0.3, -0.3, -0.2], cut: true, text: 'The space inside the duct, pumped down to about a hundred-thousandth of a torr before the fuel goes in.' },
+      { n: '100', name: 'Hollow cross-duct', at: [0.82, 0.45, -0.2], text: 'The cross-shaped housing contains the chamber. The filing also describes optional external shielding and cooling channels, omitted from this section.' },
+      { n: '110', name: 'Vacuum chamber', at: [0.3, -0.3, -0.2], cut: true, text: 'The enclosed space surrounding the four cones. The application gives a target vacuum of roughly 10⁻⁵ Torr.' },
       { n: '115', name: 'Inner surface', at: [-0.7, 0.18, -0.405], cut: true, text: 'Electrically charged and vibrated by embedded PZT films, to keep plasma particles from hitting the wall and quenching the plasma.' },
       { n: '116', name: 'Outer surface', at: [-0.82, 0.45, -0.2], text: 'Heat exchangers flush with this wall would carry the fusion heat to a thermoelectric generator.' },
-      { n: '200', name: 'Dynamic fusors', at: [0.75, 0.18, 0.18], cut: true, text: 'Counter-spinning conical structures of a high-capacitance tungsten alloy. Each spins the opposite way to the one facing it, so the magnetic flux always points at the core.' },
+      { n: '200', name: 'Dynamic fusors', at: [0.75, 0.18, 0.18], cut: true, text: 'Figure 1 shows two opposing pairs of cones. Each pair counter-rotates. Pais proposes that this could direct magnetic flux toward the core.' },
       { n: '201', name: 'Curved apex', at: [-0.32, 0.03, 0.04], cut: true, text: 'Each cone has a smoothly curved head pointing at the centre.' },
       { n: '205', name: 'Orifices', at: [0.09, 0.47, 0.09], cut: true, text: 'Openings near the apex through which the fuel gas, preferably deuterium, is injected into the chamber.' },
-      { n: '210', name: 'Charged outer surface', at: [0.19, -0.8, 0.19], cut: true, text: 'The outside of each cone is electrically charged. The patent says accelerating its spin produces magnetic fields that could exceed anything a superconducting magnet can make.' },
+      { n: '210', name: 'Charged outer surface', at: [0.19, -0.8, 0.19], cut: true, text: 'The application proposes spinning charged cones to generate the magnetic field. The animation does not calculate its strength.' },
       { n: '220', name: 'Hollow shafts', at: [1.45, 0.16, 0.13], text: 'Turn the cones and pressure-feed the fuel gas into them from a reservoir.' },
-      { n: '202', name: 'Electrified grids', at: [0.14, 0.75, 0.0], cut: 'full', text: 'Assemblies of grids inside each cone, held at opposite voltages. They ionize the gas and fire electrons into the core, as an ion thruster does.' },
-      { n: '203', name: 'Toroidal magnetic coil', at: [0.165, 0.84, 0.0], cut: 'full', text: 'Sits between two grids. Electrons follow its field lines out of the cone and into the core.' },
-      { n: '75', name: 'Plasma core', at: [0.0, 0.0, 0.0], cut: true, text: 'A roughly spherical ball of electrons and ions held between the cones. Compressed and heated here until, the patent claims, it ignites and gives more energy than it takes.' }
+      { n: '202', name: 'Electrified grids', at: [0.14, 0.75, 0.0], cut: 'full', text: 'The filing allows grids inside the cones. Figure 3 shows three grids in a truncated version. The model adapts that spacing to the curved cones in Figure 1.' },
+      { n: '203', name: 'Toroidal magnetic coil', at: [0.165, 0.84, 0.0], cut: 'full', text: 'The ring sits between two grids, perpendicular to the shaft. The application describes its role in guiding charged particles.' },
+      { n: '75', name: 'Plasma core', at: [0.0, 0.0, 0.0], cut: true, text: 'The central glow illustrates the roughly spherical plasma described in the application. Its color, size and brightness are illustrative.' }
     ],
     steps: [
       { d: 4, label: 'Fuel in', text: 'The chamber 110 is pumped down to vacuum. Deuterium gas runs down the hollow shafts 220 and out of the orifices 205 in each cone.' },
       { d: 5, label: 'Spin up', text: 'The charged cones 200 spin up, each one opposite to the cone facing it, faster and faster.' },
-      { d: 5, label: 'Compression', text: 'The patent says their accelerating spin makes a concentrated magnetic flux that squeezes the gas into a plasma core 75, and radiation that heats it.' },
-      { d: 5, label: 'Fusion', text: 'Grids 202 fire electrons into the core to make a deep potential well; ions circle through it and fuse. The charged, vibrating wall 115 keeps the plasma off the duct.' },
-      { d: 4, label: 'Energy gain', text: 'With more fuel fed in, the patent claims a net energy gain, with the heat carried off through the outer wall 116.' }
+      { d: 5, label: 'Compression', text: 'Pais proposes that magnetic flux could compress the gas into a plasma core 75 and electromagnetic radiation could heat it.' },
+      { d: 5, label: 'Fusion', text: 'The filing proposes that grids 202 could accelerate particles toward the core and that the vibrating inner wall 115 could limit plasma contact.' },
+      { d: 4, label: 'Energy gain', text: 'The filing predicts a net energy gain and proposes extracting heat at the outer wall 116. The glow illustrates the claim.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt), spin = smooth(4, 9, tt) * k;

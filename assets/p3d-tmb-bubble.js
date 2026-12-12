@@ -13,7 +13,7 @@
     fig: 'After drawing TMB-0403 (shot 0403), a “Crayola aided drawing”',
     from: 'the notes on the original drawing',
     partsNote: 'named as on the drawing',
-    claim: 'The sequence illustrates the proposed behavior in the drawing. Dimensions, finishes and fittings are inferred.',
+    claim: 'The source is an avionics block diagram. The cases, wiring routes and field visualization are interpretations. The proposed lift has not been demonstrated here.',
     cam: { yaw: 0.39, pitch: 0.19, sway: 0.17, yawNarrow: 0.29 },
     fit: { hw: 2.04, hh: 1.0, hwNarrow: 1.69 },
     cutModes: [{ label: 'Half section', cut: 1, qt: 0 }, { label: 'Quarter cut', cut: 1, qt: 1 }, { label: 'Body closed', cut: 0, qt: 0 }],
@@ -147,23 +147,23 @@
       'vec3 bg(vec3 rd){ return studioBg(rd,uC.x,uA.w); }'
     ].join('\n'),
     parts: [
-      { n: '1', name: 'Rigid body', at: [-1.176, 0.33, 0.02], text: 'The unmanned teaching model’s hull. Everything else sits inside it.' },
-      { n: '2', name: 'Heated antenna', at: [1.45, 0.017, 0], text: 'One at each end of the rigid body.' },
-      { n: '3', name: 'Attitude command and control', at: [-0.665, 0.205, 0.143], cut: true, text: 'Attitude command and control.' },
-      { n: '4', name: 'Main MCU', at: [-0.083, 0.185, 0.16], cut: true, text: 'The main controller.' },
-      { n: '5', name: 'Propulsive system', at: [0.43, 0.213, 0.147], cut: true, text: 'The propulsive system block.' },
+      { n: '1', name: 'Rigid body', at: [-1.176, 0.33, 0.02], text: 'The hull encloses the avionics. The two antenna tips project beyond its ends.' },
+      { n: '2', name: 'Heated antenna', at: [1.45, 0.017, 0], text: 'The drawing shows one antenna at each end, with separate paths from the buoyancy system.' },
+      { n: '3', name: 'Attitude command and control', at: [-0.665, 0.205, 0.143], cut: true, text: 'The upper left block connects to the main controller.' },
+      { n: '4', name: 'Main MCU', at: [-0.083, 0.185, 0.16], cut: true, text: 'The diagram links this controller to the attitude, propulsive and buoyancy systems.' },
+      { n: '5', name: 'Propulsive system', at: [0.43, 0.213, 0.147], cut: true, text: 'This block connects to the right antenna. The accompanying post says it would deform the proposed bubble to steer the vehicle.' },
       { n: '6', name: 'ESS AC buss', at: [-0.66, -0.169, 0.16], cut: 'full', text: 'The essential AC bus.' },
-      { n: '7', name: 'Bouyancy system', at: [-0.081, -0.165, 0.16], cut: 'full', text: 'The block that makes the oscillatory wave.' },
+      { n: '7', name: 'Buoyancy system', at: [-0.081, -0.165, 0.16], cut: 'full', text: 'The author describes a double-pulsed AC supply below 70 Hz connected to both end antennas.' },
       { n: '8', name: 'ESS DC buss', at: [0.455, -0.183, 0.16], cut: 'full', text: 'The essential DC bus.' },
       { n: '9', name: 'Battery', at: [0.91, -0.18, 0.132], cut: 'full', text: 'Feeds the DC bus.' },
-      { n: '10', name: 'Vacuum bubble', at: [0.2, 0.9, 0], cut: true, text: 'The edge of the region the air has been pushed out of. The drawing plots the pressure across it: low inside, a pressure front at the edge, ambient outside.' },
+      { n: '10', name: 'Vacuum bubble', at: [0.2, 0.86, 0], cut: true, text: 'The drawing shows arrows pointing away from the hull. The pressure curve in the animated blueprint is illustrative. The source gives no pressure measurements.' },
       { n: '11', name: 'Air pushed away', at: [-0.97, 0.95, 0], text: '“Air pushed away by HV LF AC oscillatory wave.”' }
     ],
     steps: [
       { d: 4, label: 'Antennas heat', text: 'The heated antenna at each end of the rigid body comes up to temperature.' },
-      { d: 5, label: 'Oscillatory wave', text: 'A double-pulsed, high-voltage, low-frequency AC oscillatory wave runs out from the body and pushes the air away.' },
-      { d: 5, label: 'Vacuum bubble', text: 'That leaves a bubble of lower pressure round the body. Its edge breathes with every pulse, with a pressure front where the air is shoved back.' },
-      { d: 6, label: 'Buoyancy', text: 'With less air inside the bubble than outside it, the model is buoyant.' }
+      { d: 5, label: 'Oscillatory wave', text: 'The post describes double pulses of high-voltage AC below 70 Hz. The arrows in the drawing show the proposed outward motion of the air.' },
+      { d: 5, label: 'Vacuum bubble', text: 'The luminous boundary illustrates the proposed low-pressure region around the hull. Its motion is an interpretation of the pulses.' },
+      { d: 6, label: 'Buoyancy', text: 'The upward motion illustrates the author’s proposed lift. The drawing supplies no measured thrust, pressure or lift data.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt), lift = smooth(14.5, 16.5, tt) * k;

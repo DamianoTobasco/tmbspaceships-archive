@@ -13,7 +13,7 @@
     fig: 'A stylised direct-fusion drive, the archive’s own illustration',
     from: 'the archive’s fusion drive illustration',
     partsNote: 'this model’s own labels',
-    claim: 'This concept is based on the archive’s own illustration.',
+    claim: 'The archive’s own illustration is the source for this concept. The hardware and exhaust are illustrative and do not represent a tested engine.',
     cam: { yaw: 0.39, pitch: 0.205, sway: 0.18, yawNarrow: 0.42 },
     fit: { hw: 2.54, hh: 1.24, hwNarrow: 2.21 },
     cutModes: [{ label: 'Closed', cut: 0, qt: 0 }, { label: 'Half section', cut: 1, qt: 0 }, { label: 'Quarter cut', cut: 1, qt: 1 }],
@@ -96,10 +96,13 @@
       '  float w=wall(x);',
       '  vec3 g=vec3(0.0);',
       '  if(x<END&&r<w&&(x>=XA||length(vec2(x-XA,r))<w)){',
-      '    float ratio=r/w;',
-      '    float flux=pow(0.5+0.5*cos(ratio*35.0),12.0)*smoothstep(0.2,0.57,ratio);',
-      '    g+=vec3(0.11,0.68,1.0)*flux*uA.y*0.24;',
       '    vec3 c=vec3((x+0.46)/0.775,p.y/0.349,p.z/0.349);',
+      // Invert reactor.js G.r(x,s). Open flux surfaces wrap around the
+      // separatrix and contract toward the axis again in the throat.
+      '    float sep2=0.349*0.349*max(0.0,1.0-c.x*c.x);',
+      '    float ratio=sqrt(max(0.0,r*r-sep2)/max(0.001,w*w-sep2));',
+      '    float flux=pow(0.5+0.5*cos((ratio-0.12)*42.84),10.0)*smoothstep(0.0,0.12,ratio);',
+      '    g+=vec3(0.11,0.68,1.0)*flux*uA.y*0.24;',
       '    float e=length(c);',
       '    float ring=pow(0.5+0.5*cos(e*26.0-uT*2.0),9.0);',
       '    float h=vnoise(p*13.0+vec3(uT*3.0,-uT*2.0,uT*2.3));',
@@ -176,14 +179,14 @@
       { n: '3', name: 'FRC plasmoid', at: [-0.46, 0, 0], cut: true, text: 'A field-reversed configuration: a self-contained plasmoid held on closed field lines inside its separatrix. Protons and boron-11 circulate in it and fuse.' },
       { n: '4', name: 'Neutral beam injectors', at: [-2.04, 1.027, 0.121], text: 'Fire fast neutral atoms into the plasmoid to heat and fuel it.' },
       { n: '5', name: 'Open flux surfaces', at: [-0.04, 0.46, 0], cut: true, text: 'Field lines outside the separatrix. They wrap the plasmoid, pinch at the mirror throat and spread through the nozzle.' },
-      { n: '6', name: 'Magnetic nozzle', at: [1.872, 0.912, -0.02], text: 'The field spreads here. Charged particles follow it out, turning their heat into directed thrust.' },
-      { n: '7', name: 'Exhaust', at: [2.23, 0.105, 0], text: 'p + ¹¹B → 3 ⁴He + 8.7 MeV. The three alpha particles escape the separatrix and stream out the nozzle, over standing shock diamonds.' }
+      { n: '6', name: 'Magnetic nozzle', at: [1.872, 0.783, -0.02], text: 'The illustration shows the field spreading through the flared nozzle. The concept uses that field to direct charged particles into the exhaust.' },
+      { n: '7', name: 'Exhaust', at: [2.23, 0.105, 0], text: 'The animation depicts alpha particles leaving the chamber. The bright bands are an artistic convention from the archive illustration.' }
     ],
     steps: [
       { d: 5, label: 'Coils', text: 'The coils energise one by one.' },
       { d: 4, label: 'Field lines', text: 'The magnetic field sweeps in: a mirror at each end of the chamber, spreading into the nozzle.' },
       { d: 6, label: 'Plasmoid', text: 'Neutral beams fire and the plasmoid lights. Protons and boron-11 circulate on its closed field lines: p + ¹¹B → 3 ⁴He + 8.7 MeV.' },
-      { d: 6, label: 'Exhaust', text: 'The nozzle opens. Alpha particles escape the separatrix and stream out as exhaust, over standing shock diamonds.' }
+      { d: 6, label: 'Exhaust', text: 'The exhaust lights up as the animation traces the proposed path of alpha particles through the fixed magnetic nozzle.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt);

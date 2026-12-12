@@ -10,7 +10,7 @@
   var smooth = P3.smooth;
   P3.scenes.heem = {
     title: 'Electromagnetic field generator',
-    fig: 'After FIG. 1 and 2: the spherical shell used in space',
+    fig: 'Figures 1 and 2 · Spherical shell proposed for space use',
     cam: { yaw: 0.48, pitch: 0.24, sway: 0.17, yawNarrow: 0.48 },
     fit: { hw: 1.23, hh: 1.185, hwNarrow: 1.21 },
     cutModes: [{ label: 'Quarter cut', cut: 1, qt: 1 }, { label: 'Half section', cut: 1, qt: 0 }, { label: 'Closed shell', cut: 0, qt: 0 }],
@@ -154,21 +154,21 @@
       'vec3 bg(vec3 rd){ return studioBg(rd,0.0,0.0); }'
     ].join('\n'),
     parts: [
-      { n: '100', name: 'Shell', at: [-0.62, 0.45, 0.64], text: 'An epoxy-ceramic composite in an aluminum matrix with polarized PZT crystal modules embedded in it. Charged to very high voltage, spun and made to vibrate. Pressurized inside to about 20 bar with sulfur hexafluoride.' },
-      { n: '200', name: 'Electrostatic generators (Pelletron)', at: [0.0, 0.62, 0.03], cut: true, text: 'Two of them, to charge the shell quickly. A Pelletron is a Van de Graaff generator with the belt replaced by a chain of metal pellets on insulating links; the patent expects 30 megavolts or more.' },
-      { n: '300', name: 'Pebble bed reactor', at: [0.285, 0.765, 0.0], cut: true, text: 'A small helium-cooled fission reactor that burns tennis-ball-sized uranium pebbles and delivers 1 to 10 megawatts of heat. Ring-shaped in this version.' },
+      { n: '100', name: 'Shell', at: [-0.62, 0.45, 0.64], text: 'Pais proposes an epoxy-ceramic composite in aluminum with embedded PZT modules. The panel pattern is inferred. The patent also describes other shell shapes.' },
+      { n: '200', name: 'Electrostatic generators (Pelletron)', at: [0.0, 0.62, 0.03], cut: true, text: 'Figure 1 places one generator above the strut framework and the other below it. Each uses a loop of pellets on insulating links to carry charge.' },
+      { n: '300', name: 'Pebble bed reactor', at: [0.285, 0.765, 0.0], cut: true, text: 'The proposed helium-cooled reactor forms a ring around the upper generator. The patent gives 1 to 10 megawatts as a design estimate.' },
       { n: '400', name: 'Thermoelectric generator', at: [0.3, 0.535, 0.0], cut: true, text: 'Turns the reactor’s heat into the electricity that runs the motor, the Pelletrons and the PZT modules.' },
-      { n: '500', name: 'Electric motor', at: [0.245, 0.255, 0.0], cut: true, text: 'A high-speed, variable-drive motor. Its drive shaft turns the cruciform strut framework, and with it the shell, at up to 30,000 RPM in the patent’s example.' },
+      { n: '500', name: 'Electric motor', at: [0.245, 0.255, 0.0], cut: true, text: 'The annular motor sits just above the struts. Its shaft would turn the frame and shell. The patent uses 30,000 RPM in an example calculation.' },
       { n: '101', name: 'Support structure', at: [-0.135, -0.5, 0.135], cut: true, text: 'An insulated mount that carries all the subsystems inside the shell.' },
       { n: '102', name: 'Low friction bearings', at: [-0.16, -0.895, 0.16], cut: true, text: 'Couple the support structure to the spinning shell.' },
-      { n: '103', name: 'Cruciform strut framework', at: [-0.23, 0.1, 0.25], cut: true, text: 'Four struts fixed to the inside of the shell. Because the shell carries a huge charge they are made of strong non-conducting material, such as carbon nanotube or graphite-epoxy composite.' }
+      { n: '103', name: 'Cruciform strut framework', at: [-0.198, 0.115, 0.205], cut: true, text: 'Four struts fixed to the inside of the shell. Because the shell carries a huge charge they are made of strong non-conducting material, such as carbon nanotube or graphite-epoxy composite.' }
     ],
     steps: [
       { d: 4, label: 'Reactor on', text: 'The pebble bed reactor 300 makes heat and the thermoelectric generator 400 turns it into electricity.' },
       { d: 4, label: 'Charging', text: 'The two Pelletron generators 200 charge the shell 100 to a very high voltage.' },
       { d: 4.5, label: 'Spin', text: 'The motor 500 drives the cruciform struts 103, spinning the charged shell faster and faster.' },
       { d: 4, label: 'Vibration', text: 'Voltage on the PZT crystal modules makes the shell vibrate at high frequency as it spins.' },
-      { d: 5, label: 'Field', text: 'The patent says the charged, spinning, vibrating shell throws an extremely intense electromagnetic field outward, with nothing inside the shell affected by it.' }
+      { d: 5, label: 'Field', text: 'The field lines illustrate the outward energy flow claimed by the patent. The animation does not measure field strength.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt), spin = smooth(8, 12.5, tt) * k, charge = smooth(4, 7, tt) * k;

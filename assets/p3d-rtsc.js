@@ -1,7 +1,7 @@
 /* Pais 3D scene 3 · Piezoelectricity-induced room temperature superconductor (US 2019/0058105 A1),
  * FIG. 2: a wire 100 with an insulator core 110 and a thin PZT (or aluminum) coating 120, a pulsed
  * current source V(t), and a helical EM coil 200 round it with its own pulsed source V*(t).
- * The coating is about a micron thick in the patent; it is drawn far thicker here so it can be seen.
+ * The application gives a micron-scale example. Thickness is exaggerated for visibility.
  * uA = (current, vibration, coil, supercurrent)  uB = (outside magnetic field, expulsion)  uC = (wire pulses, coil pulses) */
 (function () {
   'use strict';
@@ -10,7 +10,7 @@
   var smooth = P3.smooth;
   P3.scenes.rtsc = {
     title: 'Piezoelectricity-induced room temperature superconductor',
-    fig: 'After FIG. 2. The coating is really about a micron thick; it is drawn much thicker here',
+    fig: 'Figure 2 · Separate sources for wire and coil. Coating thickness is exaggerated',
     cam: { yaw: 0.43, pitch: 0.255, sway: 0.13, yawNarrow: 0.958 },
     fit: { hw: 2.34, hh: 1.42, hwNarrow: 1.97 },
     cutModes: [{ label: 'Layers peeled', cut: 1, qt: 1 }, { label: 'Whole wire', cut: 0, qt: 0 }],
@@ -131,18 +131,18 @@
       'vec3 bg(vec3 rd){ return studioBg(rd,0.0,0.0); }'
     ].join('\n'),
     parts: [
-      { n: '100', name: 'Wire', at: [-1.2, 0.2, 0.13], text: 'A composite wire that the patent says becomes superconducting at room temperature when it is abruptly vibrated while a pulsed current runs through it.' },
-      { n: '120', name: 'Coating', at: [-0.05, 0.154, 0.154], cut: true, text: 'Lead zirconate titanate (PZT) laid down by vacuum evaporation and then polarized, or aluminum. Its thickness is on the order of the London penetration depth: about a micron.' },
-      { n: '110', name: 'Insulator core', at: [1.0, 0.1, 0.0], cut: true, text: 'Teflon or another flexible non-conducting polymer. No charge moves in the core; the patent expects the supercurrent along its boundary with the coating.' },
+      { n: '100', name: 'Wire', at: [-1.2, 0.2, 0.13], text: 'The application proposes that pulsed current and vibration could induce superconductivity in the coated wire at room temperature.' },
+      { n: '120', name: 'Coating', at: [-0.05, 0.218, 0.0], cut: true, text: 'Figure 2 shows a lead zirconate titanate (PZT) coating. The application gives a micron-scale example and allows thicker films. The model exaggerates this layer.' },
+      { n: '110', name: 'Insulator core', at: [1.0, 0.1, 0.0], cut: true, text: 'The proposed core is an insulating polymer such as Teflon. Pais places the hypothetical supercurrent at the interface with the coating.' },
       { n: '200', name: 'Helical EM coil', at: [0.25, 0.42, 0.02], text: 'Wound round the wire and pulsed at a different frequency, to add a strong changing magnetic field and excite non-linear vibration. It can be made of the same wire.' },
-      { n: 'V', name: 'Pulsed current source V(t)', at: [0.0, -0.98, 0.17], text: 'Drives the current through the wire. The patent stresses that the current must be pulsed for maximum effect.' },
-      { n: 'V*', name: 'Pulsed current source V*(t)', at: [0.0, 1.0, 0.16], text: 'A second source for the coil, at its own frequency.' }
+      { n: 'V', name: 'Pulsed current source V(t)', at: [0.0, -0.98, 0.17], text: 'Feeds the wire through the lower circuit in Figure 2. The source enclosure and displayed waveform are illustrative.' },
+      { n: 'V*', name: 'Pulsed current source V*(t)', at: [0.0, 1.0, 0.16], text: 'Feeds the coil through the upper circuit in Figure 2. The filing specifies a different frequency from the wire, without a fixed ratio.' }
     ],
     steps: [
-      { d: 4, label: 'Pulsed current', text: 'A pulsed current source V(t) drives current through the wire 100: a thin PZT or aluminum coating 120 on an insulating core 110.' },
-      { d: 5, label: 'Vibration', text: 'The polarized PZT coating makes the wire vibrate abruptly, like plucking a guitar string again and again.' },
+      { d: 4, label: 'Pulsed current', text: 'The lower source V(t) pulses the wire 100. Figure 2 shows coating 120 surrounding the insulating core 110.' },
+      { d: 5, label: 'Vibration', text: 'Pais proposes using polarized PZT to vibrate the wire. The animation exaggerates the motion to make it visible.' },
       { d: 5, label: 'Coil', text: 'The helical coil 200 is pulsed at a different frequency by its own source V*(t), adding a strong, changing magnetic field.' },
-      { d: 7, label: 'Supercurrent', text: 'The patent claims a supercurrent then flows along the boundary between coating and core at room temperature, and that the wire pushes out an outside magnetic field (the Meissner effect).' }
+      { d: 7, label: 'Supercurrent', text: 'The glow illustrates the proposed supercurrent along the coating and core interface. The curved field lines illustrate the Meissner effect the application predicts.' }
     ],
     levels: function (tt, total) {
       var k = 1 - smooth(total - 0.9, total - 0.1, tt), cur = smooth(0.3, 2, tt) * k;

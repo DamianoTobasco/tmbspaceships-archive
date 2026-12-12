@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   const P3 = window.Pais3D;
+  const modelVersion = new URL(document.currentScript.src).search;
+  const imageFor = key => 'assets/models/' + key + '.webp' + modelVersion;
   const hero = document.getElementById('hero');
   const stage = document.getElementById('stage');
   const sw = document.getElementById('viewmode');
@@ -31,7 +33,7 @@
   buttons.forEach((b,i) => {
     const name = keys[i];
     const thumb = document.createElement('img');
-    thumb.src = 'assets/models/' + keyOf(name) + '.webp';
+    thumb.src = imageFor(keyOf(name));
     thumb.alt = '';
     b.prepend(thumb);
     b.querySelector('b').textContent = pais ? patents[name][2] : drawings[name][0];
@@ -61,6 +63,7 @@
     strip.scrollTo({left: b.offsetLeft - (strip.clientWidth - b.offsetWidth)/2, behavior: canMove ? 'smooth' : 'instant'});
   }
 
+  let side = !pais && hero.dataset.exhibit === 'pump' && new URLSearchParams(location.search).get('section') === 'side';
   let instance, shown, mode, inView = true, webgl = P3 && P3.ok;
   function run() {
     if (!instance) return;
@@ -78,10 +81,18 @@
         const host = document.createElement('div');
         host.className = 'p3d hero3d';
         stage.appendChild(host);
-        if (webgl) instance = P3.create(host,key,{compact:true});
+        if (webgl) instance = P3.create(host,key,{
+          compact:true, side,
+          onSide(active) { side = active; updateLink(); }
+        });
         if (!instance) {
           host.className = 'still-model';
-          host.innerHTML = '<img alt="3D rendering" src="assets/models/' + key + '-large.webp"><p>Static view · WebGL unavailable</p>';
+          const still = new Image();
+          still.alt = document.getElementById('modelName').textContent + (side ? ' in side section' : ' in 3D');
+          still.src = imageFor(key + (side ? '-side-large' : '-large'));
+          const note = document.createElement('p');
+          note.textContent = 'Static view · WebGL unavailable';
+          host.append(still,note);
         }
       }
     }
@@ -97,6 +108,8 @@
       const url = new URL(location.href);
       url.searchParams.set('exhibit', hero.dataset.exhibit);
       url.searchParams.set('viz',mode);
+      if (side) url.searchParams.set('section','side');
+      else url.searchParams.delete('section');
       history.replaceState(history.state,'',url);
     } catch (_) { /* file URLs in private windows */ }
   }
@@ -132,7 +145,7 @@
       next.focus({preventScroll:true});
     });
   }
-  hero.addEventListener('exhibit', () => { describe(); mount(); updateLink(); });
+  hero.addEventListener('exhibit', () => { side = false; describe(); mount(); updateLink(); });
   hero.addEventListener('p3d-fail', () => { webgl = false; shown = null; mount(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
     inView = entries[0].isIntersecting;

@@ -13,3 +13,9 @@ The [TMB collection](https://damianotobasco.github.io/tmbspaceships-archive/?viz
 The first four TMB reconstructions follow drawings in archive posts 0566, 0712, 0403 and 1474. The fusion drive is based on the archive’s own illustration. The Pais collection follows the patent drawings and reference numbers in the accompanying patent library. All models interpret conceptual sources. Relative positions follow the drawings where possible. Unspecified dimensions, finishes and fittings are illustrative, and the animations do not establish physical performance.
 
 The WebGL renderer in `assets/pais3d.js` uses signed distance fields defined in `assets/p3d-*.js`. Thumbnails and stills in `assets/models/` are rendered from these scenes. Browsers without WebGL can display the stills and switch to the animated schematics. No external 3D assets or rendering services are required.
+
+## Reading the ion pump drawing
+
+Open the [side section](https://damianotobasco.github.io/tmbspaceships-archive/?exhibit=pump&viz=3d&section=side) for a view without perspective. The **Blueprint** tab displays a redrawn schematic. **Original sketch** opens the [archived drawing](media/1863076717251719301_01.jpg). Dragging the side section switches back to free rotation in half section.
+
+The [original post](https://x.com/TMBSPACESHIPS/status/1863076717251719301) shows a row of 18 screen outlines with alternating contacts between two orange circles. The [later description](https://x.com/TMBSPACESHIPS/status/1871980825434292643) discusses flat collecting plates and repeats the same side view. We read the screens as discs across the tube. The two orange circles are drawn face-on here. Their exact shape, orientation in depth and mounting are open to interpretation. Arc paths, instrument traces, mesh pattern, winding geometry and animation timing are illustrative.
