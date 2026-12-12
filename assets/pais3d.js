@@ -687,11 +687,14 @@
         focus(p);
         var record = window.EngineeringNotes?.[key]?.parts[p.n];
         if (record) {
+          var ideas = window.MaterialIdeas?.parts[key]?.[p.n] || [];
           var material = record.basis === 'unknown' ? (record.material === 'Not specified' ? 'Material not specified' : record.material) :
             (record.basis === 'option' ? 'Proposed option · ' : record.basis === 'named' ? 'Named in source · ' : 'Feature or effect · ') + record.material;
           detail.insertAdjacentHTML('beforeend', '<span class="part-material">' + esc(material) + '</span>' +
+            (ideas.length ? '<span class="part-suggestions">Suggested · ' + ideas.map(function (idea) { return esc(idea.name); }).join(' / ') + '</span>' : '') +
             '<button type="button" class="part-reference" aria-haspopup="dialog" data-engineering="' +
-            esc(key) + '" data-refnum="' + esc(p.n) + '">Materials &amp; evidence <span aria-hidden="true">↗</span></button>');
+            esc(key) + '" data-refnum="' + esc(p.n) + '">' + (ideas.length ? 'Compare materials' : 'Materials &amp; evidence') +
+            ' <span aria-hidden="true">↗</span></button>');
         }
         if (compact) {
           detail.insertAdjacentHTML('afterbegin',tool('unpin','x','Close part detail'));

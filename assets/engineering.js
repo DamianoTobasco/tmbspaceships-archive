@@ -5,7 +5,9 @@
   const dialog = document.getElementById('engineering');
   const viewer = window.Hero3D;
   const notes = window.EngineeringNotes;
+  const materials = window.MaterialIdeas;
   const basis = { named:'Named in source', option:'Proposed option', unknown:'Unspecified', effect:'Feature or effect' };
+  const normalize = s => s.toLowerCase().replace(/metamaterials/g,'metamaterial').replace(/[-‐‑–—]/g,' ').replace(/\s+/g,' ').trim();
   const icon = path => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
   const close = icon('M6 6l12 12M6 18 18 6');
   const expand = icon('M6 9l6 6 6-6');
@@ -63,31 +65,47 @@
       '" style="width:' + (125000/w) + '%;left:' + (-100*x/w) + '%;top:' + (-100*y/h) + '%"></span>' +
       '<span>' + esc(r.source) + '</span>' + open + '</button>';
   }
+  function comparisons(ideas) {
+    if (!ideas.length) return '';
+    return '<div class="ref-comparison"><h4>Suggested materials</h4>' +
+      '<p>These ideas are unverified for this design. The links cover material properties and research.</p>' +
+      '<div class="ref-choices">' + ideas.map(idea => {
+        const source = materials.sources[idea.source];
+        return '<div class="ref-idea"><strong>' + esc(idea.name) + '</strong>' +
+          '<p>' + esc(idea.reason) + '</p><p>' + esc(idea.limit) + '</p>' +
+          '<a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(source.label) + open + '</a></div>';
+      }).join('') + '</div></div>';
+  }
   function partRow(p, i, selected) {
     const r = p.record;
     const id = esc(p.n);
     const qualifier = r.basis === 'unknown' ? '' : '<em>' + basis[r.basis] + '</em>';
+    const preview = p.ideas.length ? '<span class="ref-preview"><em>Suggested</em> ' +
+      p.ideas.map(idea => esc(idea.name)).join(' / ') + '</span>' : '';
     return '<details class="ref-row" data-kind="' + r.basis + '" data-number="' + id + '"' + (i === selected ? ' open data-initial' : '') + '>' +
       '<summary><span class="ref-id">' + id + '</span><span class="ref-item"><strong>' + esc(p.name) + '</strong>' +
-      '<span class="ref-material">' + qualifier + esc(r.material === 'Not specified' ? 'Material not specified' : r.material) + '</span></span>' + expand + '</summary>' +
+      preview + '<span class="ref-material">' + qualifier + esc(r.material === 'Not specified' ? 'Material unspecified in source' : r.material) + '</span></span>' + expand + '</summary>' +
       '<div class="ref-description"><p>' + esc(r.role) + '</p><p><b>Limits</b> ' + esc(r.limit) + '</p>' +
+      comparisons(p.ideas) +
       '<div class="ref-actions">' + citation(r) + (info.canLocate ? '<button class="ref-locate" data-locate="' + id + '">' + target + 'Show in 3D</button>' : '') +
       '</div></div></details>';
   }
   function register(selected) {
     const options = Object.entries(basis).map(([k,v]) => {
-      const count = rows.filter(p => p.record.basis === k).length;
-      return count ? '<option value="' + k + '">' + v + ' (' + count + ')</option>' : '';
+      const entries = rows.filter(p => p.record.basis === k);
+      const label = k === 'unknown' && entries.every(p => p.ideas.length) ? 'Suggestions' : v;
+      return entries.length ? '<option value="' + k + '">' + label + ' (' + entries.length + ')</option>' : '';
     }).join('');
     return '<section class="ref-register" aria-label="Parts and materials"><div class="ref-filters">' +
       '<h3>Parts &amp; materials <span class="ref-count" role="status"></span></h3>' +
       '<div><label>' + search + '<input type="search" placeholder="Find a part or material" aria-label="Find a part or material"></label>' +
-      '<select aria-label="Filter by material evidence"><option value="">All entries</option>' + options + '</select></div></div>' +
+      '<select aria-label="Filter by material evidence or suggestions"><option value="">All entries</option>' + options + '</select></div></div>' +
       '<div class="ref-list">' + rows.map((p,i) => partRow(p,i,selected)).join('') +
       '<p class="ref-empty" hidden>No matching entries. <button data-clear>Clear filters</button></p></div></section>';
   }
   function filter() {
-    const term = $('input').value.trim().toLowerCase();
+    const term = normalize($('input').value);
     const kind = $('select').value;
     let count = 0;
     rows.forEach(p => {
@@ -99,14 +117,20 @@
     $('.ref-list').scrollTop = 0;
   }
   function downloadURL() {
-    const cols = ['Concept','Source','Ref','Entry','Material or medium','Evidence','Proposed role','Unresolved details','Source location','Source link','Reference link','Scope'];
+    const choices = ['A','B'];
+    const cols = ['Concept','Source','Ref','Entry','Material or medium','Evidence','Proposed role','Unresolved details','Source location','Source link','Reference link','Scope',
+      ...choices.flatMap(k => ['Suggestion ' + k, 'Rationale ' + k, 'Limitation ' + k, 'Property source ' + k])];
     const doc = info.filing ? 'pais/pdf/' + info.filing.gp + '.pdf' : info.post ? sourceImage(info) : '?exhibit=reactor&viz=bp';
     const href = new URL(doc, location.href).href;
     const data = rows.map(p => {
       const r = p.record;
       const link = new URL('?exhibit=' + info.name + '&details=' + encodeURIComponent(p.n), location.href);
       return [info.title,info.id,p.n,p.name,r.material,basis[r.basis],r.role,r.limit,r.source,href,link.href,
-        'Concept reference only. No fabrication scale or verified performance.'];
+        'Concept reference only. No fabrication scale or verified performance. Material suggestions are unverified for this design.',
+        ...choices.flatMap((_,i) => {
+          const idea = p.ideas[i];
+          return idea ? [idea.name,idea.reason,idea.limit,materials.sources[idea.source].url] : ['','','',''];
+        })];
     });
     const csv = [cols,...data].map(row => row.map(c => '"' + c.replace(/"/g,'""') + '"').join(',')).join('\r\n');
     return 'data:text/csv;charset=utf-8,%EF%BB%BF' + encodeURIComponent(csv);
@@ -117,11 +141,13 @@
     const note = notes[info.key];
     rows = window.Pais3D.scenes[info.key].parts.map(p => {
       const record = note.parts[p.n];
-      return {n:p.n, name:p.name, record,
-        search:[p.n,p.name,record.material,record.role,record.limit,record.source].join(' ').toLowerCase()};
+      const ideas = materials?.parts[info.key]?.[p.n] || [];
+      return {n:p.n, name:p.name, record, ideas,
+        search:normalize([p.n,p.name,record.material,record.role,record.limit,record.source,
+          ...ideas.flatMap(idea => [idea.name,idea.reason,idea.limit])].join(' '))};
     });
     const explicit = rows.findIndex(p => p.n === number);
-    const first = rows.findIndex(p => p.record.basis === 'named' || p.record.basis === 'option');
+    const first = rows.findIndex(p => p.record.basis !== 'effect');
     const selected = explicit < 0 ? Math.max(0, first) : explicit;
     const type = info.filing ? (info.filing.gp.endsWith('A1') ? 'Application · ' : 'Patent · ') : '';
     dialog.innerHTML = '<header class="ref-top"><div><div class="ref-kicker">Engineering reference <span>' + type + esc(info.id) + '</span></div>' +
@@ -153,7 +179,7 @@
     }
     if (row.open) {
       updateLink(row.dataset.number);
-      if (row.getBoundingClientRect().bottom > dialog.getBoundingClientRect().bottom) row.scrollIntoView({block:'nearest'});
+      if (row.getBoundingClientRect().bottom > dialog.getBoundingClientRect().bottom) row.scrollIntoView({block:'start'});
     } else updateLink($('.ref-row[open]')?.dataset.number);
   }, true);
   dialog.addEventListener('click', e => {

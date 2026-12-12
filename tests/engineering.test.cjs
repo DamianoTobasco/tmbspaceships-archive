@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '..');
 global.window = { Pais3D: { scenes: {} }, location: { search: '' } };
 global.location = window.location;
 require('../assets/engineering-data.js');
+require('../assets/material-ideas.js');
 require('../assets/patents.js');
 require('../data/pais.js');
 require('../data/posts.js');
@@ -17,6 +18,27 @@ for (const file of fs.readdirSync(path.join(root, 'assets'))) {
 const notes = window.EngineeringNotes;
 test('All exhibits have an engineering reference', () => {
   assert.deepEqual(Object.keys(notes).sort(), Object.keys(scenes).sort());
+});
+test('Only unspecified parts have suggestions, with two distinct candidates per part', () => {
+  const {parts, sources} = window.MaterialIdeas;
+  const used = new Set();
+  assert.deepEqual(Object.keys(parts).sort(), Object.keys(notes).sort());
+  for (const [key, note] of Object.entries(notes)) {
+    const missing = Object.keys(note.parts).filter(n => note.parts[n].basis === 'unknown');
+    assert.deepEqual(Object.keys(parts[key]).sort(), missing.sort(), key);
+    for (const n of missing) {
+      const ideas = parts[key][n];
+      assert.equal(ideas.length, 2, key + '/' + n);
+      assert.notEqual(ideas[0].name, ideas[1].name);
+      for (const idea of ideas) {
+        for (const field of ['name','reason','limit','source']) assert.ok(idea[field].trim(), key + '/' + n);
+        assert.ok(sources[idea.source]?.label.trim(), idea.source);
+        assert.equal(new URL(sources[idea.source].url).protocol, 'https:');
+        used.add(idea.source);
+      }
+    }
+  }
+  assert.deepEqual([...used].sort(), Object.keys(sources).sort());
 });
 const sheets = { 'tmb-pump':[566,0], 'tmb-craft':[712,2], 'tmb-bubble':[403,0], 'tmb-mod':[1474,0] };
 const byName = { 'heem/200':'Pelletron', 'hfgw/700':'composite metal wire', 'rtsc/V':'pulsed current source', 'rtsc/V*':'helical coil' };
