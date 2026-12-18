@@ -10,7 +10,7 @@
     const panel=document.createElement('section');
     panel.className='sheet-view';
     panel.setAttribute('aria-label','Source comparison');
-    const files = filing ? window.PAIS[filing.gp].figs.map((_,i)=>'pais/fig/'+filing.gp+'-'+i+'.png') :
+    const files = filing ? window.PAIS[filing.gp].figs.map((_,i)=>info.library+'/fig/'+filing.gp+'-'+i+'.png') :
       [post ? 'media/'+post.md[info.image].f : 'assets/models/reactor-drawing.webp'];
     if (!filing && !post) panel.classList.add('archive-art');
     panel.innerHTML = '<div class="sheet-bar"><strong></strong>'+
@@ -29,8 +29,10 @@
     function paint() {
       if (!loaded) return;
       const w=paper.clientWidth, h=paper.clientHeight;
-      const factor=Math.min(w/img.naturalWidth,h/img.naturalHeight);
-      const iw=img.naturalWidth*factor, ih=img.naturalHeight*factor;
+      const turn=panel.dataset.rotated==='true';
+      const aW=turn?img.naturalHeight:img.naturalWidth, aH=turn?img.naturalWidth:img.naturalHeight;
+      const factor=Math.min(w/aW,h/aH);
+      const iw=aW*factor, ih=aH*factor;
       if (focus) {
         const [a,b,c,d]=focus.crop, k=iw/1250;
         zoom=Math.min(9,Math.max(1,Math.min(w/(c*k),h/(d*k))*.82));
@@ -39,8 +41,8 @@
       }
       x=cap(x,Math.max(0,(iw*zoom-w)/2));
       y=cap(y,Math.max(0,(ih*zoom-h)/2));
-      img.style.width=iw*zoom+'px';
-      img.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px)';
+      img.style.width=(turn?ih:iw)*zoom+'px';
+      img.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px)'+(turn?' rotate(90deg)':'');
       paper.classList.toggle('magnified',zoom>1.001);
       get('output').textContent=Math.round(zoom*100)+'%';
       get('[data-sheet=in]').disabled=zoom>=10;
@@ -65,9 +67,15 @@
     img.onload=()=>{loaded=true;paint();};
     if (filing) {
       files.forEach((_,i)=>picker.append(new Option(i?'Sheet '+i:'Front page',i)));
-      picker.addEventListener('change',()=>changeSheet(picker.selectedIndex));
+      picker.addEventListener('change',()=>showSheet(picker.selectedIndex));
     }
-    changeSheet(0);
+    function showSheet(i) {
+      if (picker) picker.selectedIndex=i;
+      const rotation=filing?.turn?.includes(i) ? 90 : 0;
+      panel.dataset.rotated=String(rotation!==0);
+      changeSheet(i);
+    }
+    showSheet(filing?.sheet || 0);
     panel.addEventListener('click',event=>{
       const action=event.target.closest('[data-sheet]')?.dataset.sheet;
       if(action==='fit') fit();
@@ -98,11 +106,22 @@
     });
     paper.addEventListener('lostpointercapture',()=>{grab=null;});
     panel.locate=number=>{
+      if (filing && info.library==='advanced') {
+        const detail=window.ComponentData[key].extras.find(p=>p.n===number);
+        const i=detail?.sheet ?? window.EngineeringNotes[key].parts[detail?.parent || number]?.sheet;
+        if (Number.isInteger(i) && files[i] && i!==picker.selectedIndex) showSheet(i);
+        return;
+      }
       if (!post) return;
       const parent=window.ComponentData[key].extras.find(p=>p.n===number)?.parent || number;
       focus=window.EngineeringNotes[key].parts[parent];
       if (focus?.crop) paint(); else fit();
     };
+    if (window.ResizeObserver) {
+      const observer=new ResizeObserver(paint);
+      observer.observe(paper);
+      panel.dispose=()=>observer.disconnect();
+    }
     panel.resize=paint;
     return panel;
   }

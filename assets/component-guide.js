@@ -12,6 +12,8 @@
   function parts(key, primary) {
     const sheet = data[key];
     return primary.map(p => ({...p,short:sheet.short[p.n]})).concat(sheet.extras.map(p => {
+      const track = window.Pais3D?.scenes[key]?.tracks?.[p.n];
+      if (track) return {...p, track};
       if (!p.motion) return p;
       return {...p, track: (_,t,lv) => [p.at[0] + motion[p.motion](t,lv), p.at[1], p.at[2]]};
     }));

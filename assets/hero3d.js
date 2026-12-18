@@ -1,4 +1,4 @@
-/* The two collections share a viewer. The original drawings are independent
+/* The collections share a viewer. The original drawings are independent
  * canvases, so a loss of WebGL never prevents reading a drawing. */
 (function () {
   'use strict';
@@ -18,7 +18,7 @@
     mod: ['Plasma Modulator', 'Low-frequency modulator for open-air combustion', '1474', '1963368183693201644', 0],
     reactor: ['Fusion Drive', 'Proton–boron fusion concept', '', '', 0]
   };
-  const patents = {
+  const patents = window.AdvancedPhysics?.labels || {
     craft: ['Inertial Mass Reduction', 'Craft with a resonant cavity shroud', 'Inertial Mass Craft'],
     heem: ['EM Field Generator', 'High-energy electromagnetic field generator', 'Field Generator'],
     rtsc: ['Superconductor', 'Piezoelectric wire and helical coil', 'Superconductor'],
@@ -99,6 +99,7 @@
       if (instance) instance.destroy();
       selectedPart = null;
       instance = null;
+      stage.querySelector('.sheet-view')?.dispose?.();
       stage.replaceChildren();
       shown = identity;
       stage.classList.toggle('comparison',mode === 'compare');
@@ -228,7 +229,7 @@
     const data = (pais ? patents : drawings)[name];
     const filing = pais && window.PaisViz.list[i];
     const post = !pais && data[3] && window.TMB.posts.find(p => p.id === data[3]);
-    return { key, name, title:data[0], index:i, filing, post, image:post && data[4],
+    return { key, name, title:data[0], index:i, library:window.AdvancedPhysics ? 'advanced' : 'pais', filing, post, image:post && data[4],
       id:filing ? filing.no : post ? 'TMB-' + data[2] : 'Archive illustration',
       canLocate:!!webgl && !lite };
   }

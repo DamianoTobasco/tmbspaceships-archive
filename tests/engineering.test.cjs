@@ -10,6 +10,12 @@ require('../assets/engineering-data.js');
 require('../assets/material-ideas.js');
 require('../assets/patents.js');
 require('../data/pais.js');
+const paisDocs=window.PAIS, paisList=window.PaisViz.list;
+require('../data/advanced.js');
+const advancedDocs=window.PAIS;
+require('../assets/advanced.js');
+const filings=[...paisList,...window.PaisViz.list];
+const docs={...paisDocs,...advancedDocs};
 require('../data/posts.js');
 const scenes = window.Pais3D.scenes;
 for (const file of fs.readdirSync(path.join(root, 'assets'))) {
@@ -47,15 +53,31 @@ for (const [key, scene] of Object.entries(scenes)) {
     const note = notes[key];
     assert.ok(note.overview && note.reading && note.gaps.length);
     assert.deepEqual(Object.keys(note.parts).sort(), scene.parts.map(p => p.n).sort());
-    const patent = window.PaisViz.list.find(d => d.key === key);
+    const patent = filings.find(d => d.key === key);
     for (const [n, item] of Object.entries(note.parts)) {
       assert.ok(['named','option','unknown','effect'].includes(item.basis));
       for (const field of ['material','role','limit','source']) assert.ok(item[field].trim());
       if (patent) {
-        const p = window.PAIS[patent.gp].description[item.paragraph];
+        const d=docs[patent.gp];
+        const p=d.description[item.paragraph];
+        if(advancedDocs[patent.gp]){
+          assert.ok(d.figs[item.sheet], key+' / '+n+' drawing sheet');
+          for(const suffix of ['text/'+patent.gp+'.txt','pdf/'+patent.gp+'.pdf','fig/'+patent.gp+'-'+item.sheet+'.png'])
+            assert.ok(fs.existsSync(path.join(root,'advanced',suffix)));
+        }
         assert.equal(p.t,'p');
         const para = item.source.match(/¶(\d+)/);
         if (para) assert.equal(+p.n,+para[1]);
+        if (key==='tajmar') {
+          const token=({A:'axis of rotation A', R:'axis of rotation R',g:'gravitational field'})[n]||' '+n;
+          assert.ok(p.html.includes(token),key+'/'+n);
+          continue;
+        }
+        if(key==='white' && ['G','IN','REF','V'].includes(n)) {
+          assert.match(p.html,/oscilloscope/);
+          assert.match(p.html,/grounded/);
+          continue;
+        }
         assert.ok(p.html.includes(byName[key + '/' + n] || '<b>' + n + '</b>'), n + ' passage moved');
       } else if (sheets[key]) {
         const [post, image] = sheets[key];
@@ -71,3 +93,30 @@ for (const [key, scene] of Object.entries(scenes)) {
     }
   });
 }
+
+test('Advanced Physics manifest covers every local source and unaltered sheet', () => {
+  const {createHash} = require('node:crypto');
+  const archive = path.join(root,'advanced');
+  const files = new Set();
+  for (const line of fs.readFileSync(path.join(archive,'MANIFEST.txt'),'utf8').trim().split('\n').slice(4)) {
+    const [hash,bytes,file] = line.trim().split(/\s+/);
+    const contents = fs.readFileSync(path.join(archive,file));
+    assert.equal(contents.length,Number(bytes),file);
+    assert.equal(createHash('sha256').update(contents).digest('hex'),hash,file);
+    assert.ok(!files.has(file),file);
+    files.add(file);
+  }
+  require('../assets/component-data.js');
+  for (const {gp,key,sheet,turn=[]} of window.PaisViz.list) {
+    const doc = advancedDocs[gp];
+    assert.ok(files.delete('pdf/'+gp+'.pdf'));
+    assert.ok(files.delete('text/'+gp+'.txt'));
+    doc.figs.forEach((_,i) => assert.ok(files.delete('fig/'+gp+'-'+i+'.png')));
+    for (const i of [sheet,...turn]) assert.ok(doc.figs[i],gp+' / '+i);
+    for (const item of window.ComponentData[key].extras) {
+      const page = item.sheet ?? notes[key].parts[item.parent].sheet;
+      assert.ok(doc.figs[page],key+' / '+item.n);
+    }
+  }
+  assert.equal(files.size,0);
+});

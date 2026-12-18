@@ -1,10 +1,10 @@
-/* Search both collections without loading the other page's shaders or changing its archive query. */
+/* Search all collections without loading the other page's shaders or changing its archive query. */
 (function () {
   'use strict';
   const catalog = window.FinderData;
   const guide = window.ComponentData;
-  const collections = {tmb:'TMB Spaceships', pais:'Pais Patents'};
-  const collectionOf = key => key.startsWith('tmb-') ? 'tmb' : 'pais';
+  const collections = {tmb:'TMB Spaceships', pais:'Pais Patents', advanced:'Advanced Physics'};
+  const collectionOf = key => catalog[key].collection || (key.startsWith('tmb-') ? 'tmb' : 'pais');
   const origin = {named:'Named in source', option:'Source option', unknown:'Suggested materials', ...window.ComponentGuide.evidence};
   const scopes = {'':'All entries', primary:'Parts & systems', detail:'Component details',
     material:'Source materials', unknown:'Suggested materials', model:'Model interpretations', effect:'Illustrated effects'};
@@ -42,7 +42,7 @@
       const collection = collectionOf(key);
       const modelWords = [item.title, item.source, item.source.replace(/[,\s/]/g,''),
         item.source.replace(/\D/g,''),
-        item.filing || '', collections[collection], key].join(' ');
+        item.inventors || '', item.filing || '', collections[collection], key].join(' ');
       function add(n, name, short, basis, material, context, parent) {
         const terms = [name,short,n].join(' ');
         const text = [terms,material,parent,modelWords].join(' ');
@@ -99,7 +99,7 @@
   function row(item, words) {
     const {key,n,name,collection,basis,material,parent} = item;
     const info = catalog[key];
-    const url = (collection === 'tmb' ? 'index.html' : 'pais.html') + '?exhibit=' + key.replace(/^tmb-/,'');
+    const url = (collection === 'tmb' ? 'index.html' : collection + '.html') + '?exhibit=' + key.replace(/^tmb-/,'');
     const id = encodeURIComponent(n);
     const label = esc(n + ' · ' + name + ' · ' + info.title);
     const term = words.find(w => !matches(item.summary,w));
@@ -118,7 +118,7 @@
     const query = normalize(searchBox.value);
     const words = query ? query.split(' ').map(w => w.length > 4 ? w.replace(/([^s])s$/,'$1') : w) : [];
     const active = window.Hero3D?.reference()?.key;
-    const counts = {'':0,tmb:0,pais:0};
+    const counts = {'':0,tmb:0,pais:0,advanced:0};
     const kind = scope.value;
     const hits = [];
     for (const item of entries) {

@@ -39,6 +39,11 @@ NAVY, INK, BLUE, GRAY, RULE = '#0a1a2a', '#10263a', '#006783', '#455b70', '#c9d5
 ICE, WARM, ORANGE, WHITE = '#94e6ff', '#ffb376', '#93410d', '#ffffff'
 REG, BOLD, MONO = 'Plex', 'PlexSemibold', 'JetBrains'
 SUBTITLES = {
+    'volfson':'Boris Volfson  /  Rotating field generators inside a shielded hull',
+    'haisch':'Bernhard Haisch and Garret Moddel  /  Casimir channel array',
+    'tajmar':'Martin Tajmar and Clovis de Matos  /  Dual rotation in a cryostat',
+    'white':'Harold “Sonny” White  /  Conductive walls and a sensing antenna',
+    'mcguire':'Thomas John McGuire  /  Lockheed Martin magnetic confinement',
     'tmb-pump':'Closed-cycle plasma alternator',
     'tmb-craft':'Field propulsion spacecraft',
     'tmb-bubble':'Buoyancy and steering concept',
@@ -109,12 +114,13 @@ class Reference:
         self.title=doc['title']
         self.orig=doc['original']
         self.pat=self.orig.get('document')
-        self.url=WEB+('pais.html' if self.pat else '')
+        self.library=self.orig.get('library','pais')
+        self.url=WEB+(self.library+'.html' if self.pat else '')
         self.dest=ROOT/'engineering'/(self.key+'.pdf')
         self.main={p['n']:p for p in doc['parts']}
         self.extra={p['n']:p for p in doc['guide']['extras']}
         self.all={**self.main,**self.extra}
-        self.source=WEB+'pais/pdf/'+self.pat+'.pdf' if self.pat else (
+        self.source=WEB+self.library+'/pdf/'+self.pat+'.pdf' if self.pat else (
             WEB+'media/'+self.orig['image'] if self.orig else self.href(viz='bp'))
         self.source_type=('Published application' if self.pat.endswith('A1') else 'Issued patent') if self.pat else (
             'Archive illustration' if not self.orig else 'Original poster' if self.key=='tmb-craft' else 'Original sketch')
@@ -122,7 +128,7 @@ class Reference:
         self.pics={}
         self.plans=[('Assembly map',self.cover,None),('Source and limits',self.source_page,None),
                     ('Exploded view',self.exploded,None)]
-        self.plan('Parts and materials',self.register,balanced(list(self.main),4))
+        self.plan('Parts and materials',self.register,balanced(list(self.main),3 if self.library=='advanced' else 4))
         self.plan('Component views',self.details,doc['views'][1:])
         self.plan('Material suggestions',self.candidates,balanced([n for n in self.main if n in doc['ideas']],3))
         self.plans.append(('Research evidence',self.research,None))
@@ -309,6 +315,8 @@ class Reference:
         self.rect(M,646,540,129,'#eff5f7')
         self.text(M+16,671,'How to read this reference',13.7,BOLD)
         kind='the filing’s reference marks' if self.pat else 'numbers assigned by the archive'
+        if self.key=='white':kind='patent numbers and archive IDs for the test circuit'
+        if self.key=='haisch':kind='the illustrated loop and array references'
         body=f'The {len(self.main)} main entries use {kind}. The archive adds {len(self.extra)} lettered labels for details. These labels distinguish what the source shows from the model’s interpretations and visual effects.'
         yy=self.para(M+16,691,body,505,10.9,14,GRAY)
         self.para(M+16,yy+5,'The illustration has no fabrication scale. The drawings, animations and material candidates do not establish safe operating limits or verify the proposed performance.',505,10.9,14,INK)
@@ -317,17 +325,24 @@ class Reference:
         title=self.orig.get('title') or (self.d['id']+'  /  '+self.title if self.orig else 'Fusion Drive  /  Archive illustration')
         self.header('Source and limits',title)
         origin=self.source_type.upper()
-        if self.pat:origin+='   /   SALVATORE CEZAR PAIS'
+        if self.pat:origin+='   /   '+self.orig.get('inventor','Salvatore Cezar Pais').upper()
         elif self.orig:origin+='   /   @TMBSPACESHIPS'
         self.text(M,131,origin,9,MONO,BLUE,406)
         self.action(W-M-121,131,self.source_label,self.source,10)
         if self.pat:
-            files=[ROOT/'pais/fig'/(self.pat+'-'+str(i)+'.png') for i in range(1,self.orig['figs'])]
+            indices=[self.orig['sheet']] if self.orig.get('sheet') else range(1,self.orig['figs'])
+            files=[ROOT/self.library/'fig'/(self.pat+'-'+str(i)+'.png') for i in indices]
         elif self.orig:files=[ROOT/'media'/self.orig['image']]
         else:files=[self.cache/'reactor.png']
         for i,f in enumerate(files):
             w=540/len(files)
-            self.image(f,M+i*w,144,w,402)
+            if self.orig.get('sheet') in (self.orig.get('turn') or []):
+                self.c.saveState()
+                self.c.translate(M+i*w+w/2,H-345)
+                self.c.rotate(-90)
+                self.image(f,-201,H-w/2,402,w)
+                self.c.restoreState()
+            else:self.image(f,M+i*w,144,w,402)
             self.link(self.source,M+i*w,144,w,402)
         self.line(M,556,W-M,556)
         self.text(M,583,'Reading the drawing',15,BOLD)
@@ -475,6 +490,8 @@ class Reference:
         required={n for n,r in self.d['note']['parts'].items() if r['basis']!='effect'}
         required.update(n for n,r in self.extra.items() if r['basis']!='effect')
         if self.key=='tmb-mod': required.discard('7')
+        if self.key=='white': required.discard('108')  # space between the walls
+        if self.key=='mcguire': required.discard('310')  # plasma, outside hardware register
         assert required<=set(mapped),(self.key,'unmapped hardware',required-set(mapped))
         assert len(set(mapped))==len(mapped),(self.key,'duplicate hardware')
         self.text(M,418,'Assembly groups',15,BOLD)

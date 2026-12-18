@@ -33,7 +33,7 @@
     if (filing) {
       return '<button data-act="read" data-doc="' + filing.gp + '" data-tab="drawings">Drawings ' + open + '</button>' +
         '<button data-act="read" data-doc="' + filing.gp + '" data-tab="claims">Claims ' + open + '</button>' +
-        '<a target="_blank" rel="noopener" href="pais/pdf/' + filing.gp + '.pdf">PDF ' + open + '</a>';
+        '<a target="_blank" rel="noopener" href="' + info.library + '/pdf/' + filing.gp + '.pdf">PDF ' + open + '</a>';
     }
     if (post) {
       return '<button data-act="drawing" data-id="' + post.id + '" data-index="' + image + '">Full drawing ' + open + '</button>' +
@@ -140,7 +140,7 @@
     const choices = ['A','B'];
     const cols = ['Concept','Source','Ref','Entry','Material or medium','Evidence','Proposed role','Unresolved details','Source location','Source link','Reference link','Scope',
       ...choices.flatMap(k => ['Suggestion ' + k, 'Rationale ' + k, 'Limitation ' + k, 'Property source ' + k]), 'Component details'];
-    const doc = info.filing ? 'pais/pdf/' + info.filing.gp + '.pdf' : info.post ? sourceImage(info) : '?exhibit=reactor&viz=bp';
+    const doc = info.filing ? info.library + '/pdf/' + info.filing.gp + '.pdf' : info.post ? sourceImage(info) : '?exhibit=reactor&viz=bp';
     const href = new URL(doc, location.href).href;
     const data = rows.map(p => {
       const r = p.record;

@@ -1,4 +1,4 @@
-/* Pais Patents page: hero exhibits, full-text search, the five patents, their original drawings,
+/* Shared Pais and Advanced Physics pages with five exhibits each, full-text search, drawings,
  * the backup library and a reader for each document's abstract, description, claims, drawings and
  * legal record.
  *
@@ -21,6 +21,7 @@
 
   /* ════════════ documents ════════════ */
   var HOME = 'index.html';
+  var advanced = window.AdvancedPhysics, library = advanced ? 'advanced' : 'pais';
   var GP = 'https://patents.google.com/patent/';
   var P = V.list, REC = {};
   P.forEach(function (r, i) { r.i = i; REC[r.gp] = r; });
@@ -33,9 +34,9 @@
   function fbytes(n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 1e3) + ' KB'; }
   function fint(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function pad4(n) { return String(n).padStart(4, '0'); }
-  function pdfHref(id) { return 'pais/pdf/' + id + '.pdf'; }
-  function txtHref(id) { return 'pais/text/' + id + '.txt'; }
-  function figHref(id, i) { return 'pais/fig/' + id + '-' + i + '.png'; }
+  function pdfHref(id) { return library + '/pdf/' + id + '.pdf'; }
+  function txtHref(id) { return library + '/text/' + id + '.txt'; }
+  function figHref(id, i) { return library + '/fig/' + id + '-' + i + '.png'; }
   function postHref(p) { return MODE === 'web' ? HOME + '#shot-' + p.n : HOME + '#post=' + p.id; }
   function plain(h) { return String(h).replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); }
   function figName(id, i) { var n = D[id].figs.length - 1; return i === 0 ? 'Front-page drawing' : 'Sheet ' + i + ' of ' + n; }
@@ -202,7 +203,7 @@
 
   /* ════════════ readouts + hints ════════════ */
   function initReadouts() {
-    var granted = P.filter(function (r) { return r.status === 'lapsed'; }).length;
+    var granted = P.filter(function (r) { return r.status === 'lapsed' || r.status === 'granted'; }).length;
     var items = [['Filings', P.length], ['Granted', granted], ['Drawings', TOTAL.figs], ['PDF pages', TOTAL.pages], ['Words', TOTAL.words]];
     var el = $('#readouts');
     el.innerHTML = items.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + fint(r[1]) + '</dd></div>'; }).join('');
@@ -218,7 +219,7 @@
       requestAnimationFrame(step);
     });
   }
-  var HINTS = ['vacuum polarization', 'Pelletron', 'xenon', 'gravitational wave', 'Lawson', 'London penetration depth', 'Schwinger'];
+  var HINTS = advanced ? ['Casimir', 'superconductor', 'plasma confinement', 'Harold White', 'solenoids'] : ['vacuum polarization', 'Pelletron', 'xenon', 'gravitational wave', 'Lawson', 'London penetration depth', 'Schwinger'];
   function initHints() {
     var el = $('#hints');
     if (!el) return;
@@ -236,6 +237,7 @@
   function buildIndex() {
     DOCS.forEach(function (id) {
       var d = D[id], head = '';
+      if (advanced) IDX.push({id:id, tab:'record', a:'', label:'Inventors and filing', html:esc([d.title,d.inventor,d.assignee,id,REC[id].summary].join(' · '))});
       IDX.push({ id: id, tab: 'abstract', a: 'abs', label: 'Abstract', html: d.abstract });
       d.description.forEach(function (b, k) {
         if (b.t === 'h') { head = plain(b.html); return; }
@@ -292,10 +294,10 @@
     var by = {};
     SQ.hits.forEach(function (h) { by[h.id] = (by[h.id] || 0) + 1; });
     var ndocs = Object.keys(by).length;
-    stat.innerHTML = '<b>' + SQ.hits.length + '</b> passages<span class="of"> · ' + ndocs + ' of ' + DOCS.length + ' documents</span><span class="ms"> · ' + Math.max(1, Math.round(ms)) + ' ms</span>';
+    stat.innerHTML = '<b>' + SQ.hits.length + '</b> passage' + (SQ.hits.length === 1 ? '' : 's') + '<span class="of"> · ' + ndocs + ' of ' + DOCS.length + ' documents</span><span class="ms"> · ' + Math.max(1, Math.round(ms)) + ' ms</span>';
     var list = SQ.doc ? SQ.hits.filter(function (h) { return h.id === SQ.doc; }) : SQ.hits, CAP = 150;
     box.innerHTML = '<section class="panel hits-panel">' +
-      '<div class="panel-head"><h2><span class="ph-k">Full-text hits</span><span class="ph-sub">“' + esc(SQ.q) + '” in the abstract, description and claims</span></h2>' +
+      '<div class="panel-head"><h2><span class="ph-k">Full-text hits</span><span class="ph-sub">“' + esc(SQ.q) + '” in ' + (advanced ? 'filing details, abstract, description and claims' : 'the abstract, description and claims') + '</span></h2>' +
       '<button class="tool-btn" type="button" data-act="clear">Clear search</button></div>' +
       (SQ.hits.length ? '<div class="chips hit-docs">' + DOCS.filter(function (id) { return by[id]; }).map(function (id) {
         var m = meta(id);
@@ -308,7 +310,7 @@
           '<span class="hit-t">' + esc(m.title) + '</span>' +
           '<span class="hit-x">' + snippet(h, SQ.terms) + '</span></button></li>';
       }).join('') + '</ol>' + (list.length > CAP ? '<p class="pp-src">Showing the first ' + CAP + ' of ' + list.length + ' passages. Add a word to narrow it down.</p>' : '')
-        : '<div class="empty"><div class="empty-orb" aria-hidden="true"></div><h3>No signal</h3><p>None of the six documents contains every word of this query. Try fewer or shorter words.</p></div>') +
+        : '<div class="empty"><div class="empty-orb" aria-hidden="true"></div><h3>No signal</h3><p>No passage contains every word of this query. Try fewer or shorter words.</p></div>') +
       '</section>';
     box.hidden = false; ov.hidden = true;
   }
@@ -332,6 +334,7 @@
           '<p class="pp-no"><span class="pp-num">' + esc(r.no) + '</span><span class="pp-status ' + r.status + '">' + esc(r.statusText) + '</span></p></div>' +
         '</header>' +
         '<div class="pp-acts">' +
+          (advanced ? '<button type="button" data-present="' + i + '" class="tool-btn pp-go">Inspect model ↗</button>' : '') +
           '<button class="tool-btn" type="button" data-engineering="' + r.key + '" aria-haspopup="dialog">Engineering details</button>' +
           '<button class="tool-btn pp-go" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="description">Read the full ' + (r.gp.endsWith('A1') ? 'application' : 'patent') + ' <span>' + fint(d.words) + ' words</span></button>' +
           '<button class="tool-btn" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="claims">Claims · ' + d.claims.length + '</button>' +
@@ -341,13 +344,14 @@
         '</div>' +
         '<div class="pp-cols">' +
           '<div class="pp-text"><p>' + esc(r.plain) + '</p>' +
-            '<blockquote class="pp-quote">“' + esc(r.claim) + '”<cite>— from the patent</cite></blockquote>' +
+            (advanced ? '<div class="pp-quote"><b>What to look for</b> ' + esc(r.focus) + '</div>' :
+            '<blockquote class="pp-quote">“' + esc(r.claim) + '”<cite>— from the patent</cite></blockquote>') +
             '<p class="pp-note">' + esc(r.note) + '</p></div>' +
           '<div class="pp-side">' +
             '<dl class="pp-dates">' + keyDates(r.gp).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' +
             '<dl class="pp-nums">' + r.nums.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
             '<p class="pp-figk">Original drawings</p><div class="pp-figs">' + figThumbs(r.gp, 'pp-fig') + '</div>' +
-            '<p class="pp-by">Inventor: ' + esc(d.inventor || 'Salvatore Cezar Pais') + ' · Assignee: US Navy</p>' +
+            '<p class="pp-by">' + esc(d.inventor) + ' · ' + esc(advanced ? d.assignee : 'US Navy') + '</p>' +
           '</div>' +
         '</div>' +
       '</div></article>';
@@ -367,8 +371,7 @@
   function libraryHTML() {
     return '<section class="panel pp-section" id="library">' +
       '<div class="panel-head"><h2><span class="ph-k">Patent backup library</span><span class="ph-sub">stored with this site · ' + TOTAL.pdfs + ' PDFs · ' + fbytes(TOTAL.bytes) + '</span></h2></div>' +
-      '<p class="lib-intro">Every document in the family is kept here, so it all stays readable offline and if Google Patents, the USPTO or X ever go away: the official PDF, each original drawing sheet, the full text in this reader and a plain-text copy that opens in any editor. The three granted patents also keep the application as it was first published. The sixth entry is the follow-up “high temperature” superconductor application.' +
-        (RETRIEVED ? ' Copied from Google Patents on ' + fdate(RETRIEVED) + '; <code>pais/MANIFEST.txt</code> lists a checksum for every file.' : '') + '</p>' +
+      '<p class="lib-intro">Each record includes the published PDF, original drawings and a text copy. Use the PDF for the original equations and layout. <a href="' + library + '/MANIFEST.txt">Source files and checksums</a></p>' +
       '<ol class="lib">' + DOCS.map(function (id, k) {
         var m = meta(id), d = D[id];
         return '<li class="lib-row">' +
@@ -404,6 +407,7 @@
       }).join('') + '</ol></section>';
   }
   function introHTML() {
+    if (advanced) return advanced.intro();
     var tl = V.timeline.map(function (e, i) {
       return '<li class="pp-tl-' + e[2] + '" style="--i:' + i + '"><span class="pp-tl-d">' + e[0] + '</span><span class="pp-tl-x">' + esc(e[1]) + '</span></li>';
     }).join('');
@@ -432,9 +436,17 @@
   var vizzes = [], vRunning = false, vRaf = 0, vLast = 0, io = null;
   function buildOverview() {
     var el = $('#overview');
-    el.innerHTML = introHTML() + P.map(cardHTML).join('') + drawingsHTML() + libraryHTML() + tmbHTML() +
-      '<p class="pp-src">Sources: the patents on Google Patents (text, drawings and PDFs copied here as backups); US Navy test records released under FOIA in 2021 (HEEMFG test report, August 2019). Patent text is quoted from the filings.</p>';
+    el.innerHTML = introHTML() + P.map(cardHTML).join('') + drawingsHTML() + libraryHTML() + (advanced ? advanced.researchers() : tmbHTML() +
+      '<p class="pp-src">Sources: the patents on Google Patents (text, drawings and PDFs copied here as backups); US Navy test records released under FOIA in 2021 (HEEMFG test report, August 2019). Patent text is quoted from the filings.</p>');
     sideHTML();
+    if (advanced) el.addEventListener('click', function (e) {
+      var button=e.target.closest('[data-present]');
+      if (!button) return;
+      heroSet(+button.dataset.present);
+      window.Hero3D.set('3d',true);
+      hero.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+      $('#viewmode [data-viz="3d"]').focus({preventScroll:true});
+    });
     vizzes = $$('canvas[data-viz]', el).map(function (cv) {
       return { cv: cv, ctx: cv.getContext('2d'), d: P[+cv.getAttribute('data-viz')].viz, s: null, on: false, t: 2 + Math.random() * 3, key: '' };
     });
@@ -606,8 +618,9 @@
         '<p class="rd-k">Application events</p><ol class="pp-tl rd-tl">' + evs + '</ol>' +
         (legal ? '<p class="rd-k">Legal events</p><table class="syntax rd-legal"><tbody>' + legal + '</tbody></table>' : '') +
         (cpc ? '<p class="rd-k">Classifications</p><ul class="rd-cpc">' + cpc + '</ul>' : '') +
-        '<p class="pp-src">From the Google Patents record for ' + esc(m.no) + '. “Adjusted expiration” is the date the patent would have run to had its fees been paid.</p>' + docLinks(id);
+        '<p class="pp-src">From the Google Patents record for ' + esc(m.no) + '. Status reflects the indexed record and may change.</p>' + docLinks(id);
     }
+    if (id.startsWith('WO')) h='<p class="rd-note">Description and claims translated from German by Google Patents. See the original <a target="_blank" rel="noopener" href="'+pdfHref(id)+'">published PDF</a> for wording and equations.</p>'+h;
     return h;
   }
   function highlight(root, terms) {
@@ -694,6 +707,7 @@
   }
   function lbShow() {
     var x = LB.list[LB.i], m = meta(x.id), src = figHref(x.id, x.i);
+    $('#lbStage').classList.toggle('turned', !!(m.turn && m.turn.includes(x.i)));
     $('#lbStage').innerHTML = '<img src="' + src + '" alt="' + esc(m.title + ': ' + figName(x.id, x.i)) + '">';
     $('#lbCap').innerHTML = '<span class="shot-no">' + esc(m.no) + ' · ' + esc(figName(x.id, x.i)) + '</span>' + esc(m.title);
     $('#lbCount').textContent = (LB.i + 1) + ' / ' + LB.list.length;
@@ -770,7 +784,7 @@
     if (e.key === '/') { e.preventDefault(); $('#q').focus(); $('#q').select(); }
   });
   function readHash() {
-    var h = decodeURIComponent(location.hash.slice(1)), m = /^read-(US\w+?)(?:-(abstract|description|claims|drawings|record))?$/.exec(h);
+    var h = decodeURIComponent(location.hash.slice(1)), m = /^read-((?:US|WO)\w+?)(?:-(abstract|description|claims|drawings|record))?$/.exec(h);
     if (m && D[m[1]]) { openReader(m[1], m[2] || 'abstract'); return; }
     if (h && document.getElementById(h)) requestAnimationFrame(function () { jumpTo(h); });
   }

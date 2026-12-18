@@ -205,5 +205,105 @@ window.ResearchData = {
     ],
     "conjecture": "The patent proposes that fields from the vibrating shell and the two rotating cavities could generate high-frequency gravitational waves. Gold ripples visualize that conjecture.",
     "evidence": "The key evidence would be a reproducible strain signal distinguishable from acoustic vibration, electromagnetic pickup and mechanical coupling to the drive."
+  },
+  "volfson": {
+    "question": "Would the rotating shield produce thrust in vacuum?",
+    "established": [
+      {
+        "text": "A superconductor can expel a magnetic field from its interior under suitable conditions. This is the Meissner effect. It describes magnetic shielding.",
+        "source": "US Department of Energy · Superconductivity",
+        "url": "https://www.energy.gov/sites/default/files/2023-09/2022%20CABLE%20Workshop%20Report_final_compliant_V2.pdf#page=61"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Noever and colleagues tested superconducting disks in a rotating magnetic field. They detected no corresponding gravity change within the sensitivity of their instrument. Their setup differed from the spacecraft.",
+        "source": "NASA · Superconducting disk measurements",
+        "url": "https://ntrs.nasa.gov/citations/19990019627"
+      }
+    ],
+    "conjecture": "Volfson proposes that rotation relative to the field generators lowers vacuum pressure ahead of the vehicle. The attraction toward that region would have to accelerate the entire craft.",
+    "evidence": "Measure the force on the complete assembly in vacuum, including controls for magnetic coupling to its surroundings, vibration, outgassing and heat. An independent gravity measurement would test the proposed cause."
+  },
+  "haisch": {
+    "question": "Could the gas deliver more energy than the loop consumes?",
+    "established": [
+      {
+        "text": "Closely spaced conducting surfaces change the electromagnetic modes available between them. The resulting Casimir force has been measured. Recovering energy from a repeating cycle raises a separate question.",
+        "source": "NIST · Quantum vacuum forces",
+        "url": "https://www.nist.gov/news-events/news/2013/02/calculating-quantum-vacuum-forces-nanostructures"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Dmitriyeva and Moddel passed gases through porous membranes and detected infrared radiation. The experiment left the origin of the signal unresolved.",
+        "source": "Dmitriyeva & Moddel · Gas flow experiments",
+        "url": "https://www.colorado.edu/faculty/moddel/media/59#page=5"
+      }
+    ],
+    "conjecture": "Haisch and Moddel propose that atoms release energy on entering a cavity and regain it from the surrounding vacuum after exit. The collector would capture the energy released on each pass.",
+    "evidence": "Compare heat and electrical output with pump work, stored gas energy and environmental heat over repeated cycles. Matched membranes with different optical properties could help separate cavity effects from ordinary gas flow."
+  },
+  "tajmar": {
+    "question": "Could a rotating superconducting ring amplify frame dragging?",
+    "established": [
+      {
+        "text": "Gravity Probe B measured a tiny change in gyroscope orientation consistent with general relativity. The rotating mass responsible for that frame dragging was Earth.",
+        "source": "NASA · Gravity Probe B results",
+        "url": "https://www.nasa.gov/image-article/results-implications/"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "In 2006 ESA described preliminary signals near an accelerating superconducting ring and called for further verification.",
+        "source": "ESA · Rotating ring study",
+        "url": "https://www.esa.int/Enabling_Support/Preparing_for_the_Future/Discovery_and_Preparation/Towards_a_new_test_of_general_relativity"
+      },
+      {
+        "text": "In a later related study, Tajmar found no anomalous gyroscope signal above three times the noise level near rotating niobium or helium.",
+        "source": "Tajmar · Follow-up measurements",
+        "url": "https://tu-dresden.de/ing/maschinenwesen/ilr/rfs/ressourcen/dateien/forschung/folder-2007-08-21-5231434330/ag_raumfahrtantriebe/FrameDraggingIOP.pdf?lang=de"
+      }
+    ],
+    "conjecture": "The application proposes that a superconducting ring rotating about two axes could generate a controllable gravitational field. The studies above investigated related effects in different apparatus.",
+    "evidence": "Compare an isolated test mass and a gyroscope against controls as the material changes superconducting state. A repeatable signal must be separable from mechanical vibration, magnetic pickup and thermal drift."
+  },
+  "white": {
+    "question": "Can the antenna supply sustained power to a load?",
+    "established": [
+      {
+        "text": "A Kelvin probe maps the contact potential difference between its tip and a surface. A voltage map alone does not establish how much current a cell can sustain.",
+        "source": "NIST · Kelvin probe force microscopy",
+        "url": "https://www.nist.gov/mml/mmsd/nanomechanical/kelvin-probe-force-microscopy-developments-and-applications"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Two teams mapped local voltage differences on the same gold-coated surface used in a Casimir force experiment. They used those maps to estimate how much ordinary electrostatic forces might contribute.",
+        "source": "Behunin et al. · Surface potential measurements",
+        "url": "https://arxiv.org/abs/1407.3741"
+      }
+    ],
+    "conjecture": "White attributes a voltage between the antenna and nearby walls to the Casimir effect. The patent includes a microscope image and potential measurements. Identifying the energy source requires a separate test.",
+    "evidence": "Measure voltage and current together across a known load for long enough to exclude discharge of stored charge. Compare with matched devices and track stray electrical pickup, contact potentials and temperature differences."
+  },
+  "mcguire": {
+    "question": "Could three magnetic wells retain enough plasma for net power?",
+    "established": [
+      {
+        "text": "A magnetic field bends the paths of charged particles in a plasma. Heat and particles can still escape, so the duration of confinement matters as much as the initial heating.",
+        "source": "US Department of Energy · Plasma confinement",
+        "url": "https://www.energy.gov/science/doe-explainsplasma-confinement"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Park and colleagues reported improved confinement of energetic electrons in a different cusp experiment when the plasma pressure approached the magnetic pressure. Their study concerned a Polywell configuration.",
+        "source": "Park et al. · Magnetic cusp experiment",
+        "url": "https://arxiv.org/abs/1406.0133"
+      }
+    ],
+    "conjecture": "McGuire proposes combining two suspended coils with a central ring, outer coils and end mirrors. Particles would circulate between the wells with limited leakage at the ends.",
+    "evidence": "Measure losses at the two ends, the internal shields and their supports. Compare recoverable power against all heating, magnet, cooling and fuel-system inputs for the same operating interval."
   }
 };

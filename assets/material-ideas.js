@@ -188,8 +188,8 @@ window.MaterialIdeas = {
       "url": "https://www.goodfellow.com/global/molybdenum-rod-group"
     },
     "vacOFE": {
-      "label": "Copper Development Association · C10100",
-      "url": "https://alloys.copper.org/alloy/C10100"
+      "label": "Aurubis · C10100 copper",
+      "url": "https://www.aurubis.com/en/dam/jcr%3A411b63c7-fe07-4508-ba63-027cf5083f30/cu-ofe-c10100-pna-203_en.pdf"
     },
     "vacTiN": {
       "label": "Goodfellow · Conductive films",
@@ -216,8 +216,8 @@ window.MaterialIdeas = {
       "url": "https://home.cern/science/engineering/cryogenics-low-temperatures-high-performance"
     },
     "vacAluminum": {
-      "label": "Lesker · Aluminum chambers",
-      "url": "https://www.lesker.com/newweb/chambers/aluminum-chambers.cfm"
+      "label": "Argonne · Aluminum vacuum chambers",
+      "url": "https://www.osti.gov/servlets/purl/379062#page=3"
     },
     "vacCeramic": {
       "label": "Kyocera · Insulating ceramics",
@@ -226,6 +226,22 @@ window.MaterialIdeas = {
     "vacEpoxy": {
       "label": "Norplex-Micarta · Glass–epoxy supports",
       "url": "https://www.norplex-micarta.com/grades/rm500a/"
+    },
+    "cfrMagnets": {
+      "label": "F4E · ITER poloidal coils",
+      "url": "https://fusionforenergy.europa.eu/news/production-completed-for-european-poloidal-field-coils-conductor/"
+    },
+    "cfrStrain": {
+      "label": "CERN · High-field conductors",
+      "url": "https://home.cern/high-luminosity-lhc-were-halfway-there/"
+    },
+    "cfrWall": {
+      "label": "F4E · ITER divertor targets",
+      "url": "https://fusionforenergy.europa.eu/news/divertor-inner-vertical-target-f4e-alsymex-series-manufacturing/"
+    },
+    "cfrClamp": {
+      "label": "F4E · First wall prototype",
+      "url": "https://fusionforenergy.europa.eu/news/f4e-signs-contracts-for-the-blanket-first-wall-full-scale-prototype/"
     }
   },
   "parts": {
@@ -1002,6 +1018,352 @@ window.MaterialIdeas = {
           "reason": "Rigid, electrically insulating alumina offers a ceramic alternative for keeping windings mechanically separated.",
           "limit": "The drawing leaves vibration loads and thermal expansion at the joints unresolved.",
           "source": "vacCeramic"
+        }
+      ]
+    },
+    "volfson": {
+      "5": [
+        {
+          "source": "mcTi",
+          "name": "Ti-6Al-4V support brackets",
+          "reason": "Titanium alloy offers high strength for support brackets with limited mass.",
+          "limit": "A bracket crossing the insulation could conduct heat toward the cold shell."
+        },
+        {
+          "source": "vacEpoxy",
+          "name": "Glass–epoxy supports",
+          "reason": "A reinforced insulating support could interrupt electrical paths through the assembly.",
+          "limit": "The laminate needs qualification for transverse loads, contraction and repeated thermal cycling."
+        }
+      ],
+      "6": [
+        {
+          "source": "mc6061",
+          "name": "6061 aluminum carrier",
+          "reason": "A machined ring can locate multiple winding supports with relatively little mass.",
+          "limit": "Electrical conductivity can lead to losses in a changing magnetic field."
+        },
+        {
+          "source": "mcTi",
+          "name": "Ti-6Al-4V hub",
+          "reason": "A compact, high-strength hub could connect the upper drive to the array.",
+          "limit": "Joints to the larger carrier require fatigue and thermal mismatch testing."
+        }
+      ],
+      "7": [
+        {
+          "source": "vacEpoxy",
+          "name": "Glass–epoxy mounting plate",
+          "reason": "An insulating plate could separate the lower coil supports from conducting mounts.",
+          "limit": "Strength and thermal contraction vary with laminate orientation."
+        },
+        {
+          "source": "mc6061",
+          "name": "6061 aluminum frame",
+          "reason": "A machined lower frame could keep neighboring coils aligned.",
+          "limit": "Induced currents could heat a continuous conducting ring. Measured losses would govern its suitability."
+        }
+      ],
+      "8": [
+        {
+          "source": "vacOFE",
+          "name": "Oxygen-free copper winding",
+          "reason": "Copper offers a conventional conductor for comparing resistive coil behavior.",
+          "limit": "Winding resistance adds heat near the cold shield."
+        },
+        {
+          "source": "vacCryo",
+          "name": "Niobium–titanium winding",
+          "reason": "This established superconducting magnet conductor offers a separate low-temperature research comparison.",
+          "limit": "It would need a substantially colder circuit than the proposed 40 K shell. Field and current limits would still apply."
+        }
+      ],
+      "9": [
+        {
+          "source": "avCu",
+          "name": "Copper winding wire",
+          "reason": "A conventional wound coil could help characterize coupling at the lower shell.",
+          "limit": "Heat and insulation stress would have to be measured at the operating temperature."
+        },
+        {
+          "source": "vacWire",
+          "name": "Aluminum winding wire",
+          "reason": "Lower mass could reduce the load on the moving assembly.",
+          "limit": "Greater conductor area and different terminations could change the coil geometry."
+        }
+      ],
+      "11": [
+        {
+          "source": "avBus",
+          "name": "Copper distribution bar",
+          "reason": "Copper could carry current from a supply to separate loads.",
+          "limit": "A conducting bar alone supplies no energy. Mass, isolation and heating require assessment."
+        },
+        {
+          "source": "avBus",
+          "name": "Aluminum distribution bar",
+          "reason": "An aluminum link could reduce the mass of the distribution hardware.",
+          "limit": "For the same resistance, it generally requires greater cross section and suitable joints."
+        }
+      ],
+      "13": [
+        {
+          "source": "avRigid",
+          "name": "FR-4 controller board",
+          "reason": "A glass–epoxy board could hold low-power processing and signal circuits in the cabin.",
+          "limit": "Its thermal behavior and sensitivity to electromagnetic interference need testing."
+        },
+        {
+          "source": "avPower",
+          "name": "Alumina circuit substrate",
+          "reason": "An electrically insulating ceramic substrate could carry driver electronics.",
+          "limit": "Brittle ceramic and its metal interfaces require mechanical and thermal qualification."
+        }
+      ]
+    },
+    "haisch": {
+      "22": [
+        {
+          "name": "316L stainless housing",
+          "reason": "Corrosion resistance and a machinable sealing face could suit a gas pump enclosure.",
+          "limit": "The heavier body would need support independent of the wafer.",
+          "source": "mcSteel"
+        },
+        {
+          "name": "6061 aluminum housing",
+          "reason": "A light alloy could reduce the mass carried by the mounting plate.",
+          "limit": "Seal compatibility and surface treatment would depend on the selected gas.",
+          "source": "mc6061"
+        }
+      ],
+      "26": [
+        {
+          "name": "C110 copper spreader",
+          "reason": "High thermal conductivity could spread heat from a small coupling into the exchanger.",
+          "limit": "Additional thermal mass could mask a small transient signal.",
+          "source": "mcCopper"
+        },
+        {
+          "name": "6061 aluminum fins",
+          "reason": "A light extruded section could provide a large surface for thermal transfer.",
+          "limit": "Contact resistance at the bath connection could dominate the assembly.",
+          "source": "mc6061"
+        }
+      ],
+      "28": [
+        {
+          "name": "316L stainless tubing",
+          "reason": "A rigid stainless line could support repeatable gas connections.",
+          "limit": "The tube and fittings could conduct pump heat into the experiment.",
+          "source": "mcSteel"
+        },
+        {
+          "name": "Copper tubing",
+          "reason": "Copper could simplify formed bends in the return path.",
+          "limit": "Its thermal conductivity could introduce heat flow that must be measured.",
+          "source": "mcCopper"
+        }
+      ],
+      "49": [
+        {
+          "name": "Alumina collar",
+          "reason": "A stiff insulating ring could form a ceramic interface to sapphire.",
+          "limit": "Brittle edges would be sensitive to bending loads from the feed line.",
+          "source": "pumpAlumina"
+        },
+        {
+          "name": "316L stainless collar",
+          "reason": "A metal ring could support a machined connection to the feed line.",
+          "limit": "Differential expansion at the adhesive joint could cause leakage.",
+          "source": "mcSteel"
+        }
+      ]
+    },
+    "tajmar": {
+      "3": [
+        {
+          "source": "vacLesker",
+          "name": "316L stainless steel vessel",
+          "reason": "A weldable steel shell offers a conventional starting point for a vacuum-insulated enclosure.",
+          "limit": "Wall thickness, contraction and the magnetic response of formed and welded areas require checks."
+        },
+        {
+          "source": "vacAluminum",
+          "name": "Aluminum alloy jacket",
+          "reason": "An aluminum outer vessel would reduce the mass of a large cylindrical enclosure.",
+          "limit": "High thermal conductivity can increase heat leakage through structural connections."
+        }
+      ],
+      "5": [
+        {
+          "source": "vacOFE",
+          "name": "Oxygen-free copper winding",
+          "reason": "Copper offers a familiar conductor for measuring rotating-field losses.",
+          "limit": "Dissipation adds heat to the cryogenic system. Insulation needs qualification for thermal cycling."
+        },
+        {
+          "source": "vacCryo",
+          "name": "Niobium–titanium winding",
+          "reason": "This magnet conductor could be considered for a helium-cooled research variant.",
+          "limit": "Changing fields add losses. A nitrogen bath would not maintain superconductivity in this alloy."
+        }
+      ]
+    },
+    "white": {
+      "G": [
+        {
+          "name": "Copper reference trace",
+          "reason": "Copper could provide a compact low-resistance link between the wall contacts.",
+          "limit": "Contact resistance and the properties of thin deposited layers would need measurement.",
+          "source": "avBus"
+        },
+        {
+          "name": "Aluminum reference trace",
+          "reason": "Aluminum would allow a shared conductor where the electrode process also uses aluminum.",
+          "limit": "The surface oxide complicates formation of repeatable low-resistance contacts.",
+          "source": "avBus"
+        }
+      ],
+      "IN": [
+        {
+          "name": "Copper signal wire",
+          "reason": "A copper conductor offers a low-resistance connection to the voltage input.",
+          "limit": "A small signal still requires control of pickup and thermal gradients.",
+          "source": "avCu"
+        },
+        {
+          "name": "Copper-clad aluminum wire",
+          "reason": "A lightweight core could limit the mechanical load of a supported lead.",
+          "limit": "Dissimilar metal interfaces need characterization for low-level voltage work.",
+          "source": "avClad"
+        }
+      ],
+      "REF": [
+        {
+          "name": "Copper reference wire",
+          "reason": "A copper return could match the signal lead and reduce material changes along the measurement pair.",
+          "limit": "Matched conductors alone cannot eliminate offsets across different terminal materials.",
+          "source": "avCu"
+        },
+        {
+          "name": "Copper-clad aluminum return",
+          "reason": "A copper surface could keep the contact finish similar to that on a copper signal lead.",
+          "limit": "The higher conductor resistance could shift the reference under load.",
+          "source": "avClad"
+        }
+      ],
+      "V": [
+        {
+          "name": "Aluminum instrument case",
+          "reason": "A conductive enclosure could help screen the sensitive input circuitry.",
+          "limit": "The effectiveness of the shield depends on seams, ports and grounding.",
+          "source": "avCase"
+        },
+        {
+          "name": "Polycarbonate housing",
+          "reason": "An insulating shell could protect the controls while keeping exposed surfaces electrically isolated.",
+          "limit": "A separate internal shield may be necessary to reduce pickup.",
+          "source": "avCase"
+        }
+      ]
+    },
+    "mcguire": {
+      "120": [
+        {
+          "name": "316L stainless steel",
+          "reason": "A candidate for the welded enclosure because low-carbon stainless grades are used for vacuum hardware.",
+          "limit": "Assess magnetic permeability after forming, weld leakage and radiation response.",
+          "source": "mcSteel"
+        },
+        {
+          "name": "Aluminum chamber alloy",
+          "reason": "Consider a lightweight shell for an unheated geometry demonstrator.",
+          "limit": "Heated service would require separate assessments of strength, sealing and thermal expansion.",
+          "source": "vacAluminum"
+        }
+      ],
+      "130": [
+        {
+          "name": "Niobium–tin",
+          "reason": "A conductor to study for a strong central field. CERN selected this compound for high-field accelerator magnets.",
+          "limit": "Brittle strands complicate forming and strain management. Cooling is essential.",
+          "source": "cfrStrain"
+        },
+        {
+          "name": "Niobium–titanium",
+          "reason": "A ductile alternative for a reduced-field magnet study.",
+          "limit": "The field and temperature margins require assessment for this ring.",
+          "source": "cfrMagnets"
+        }
+      ],
+      "150": [
+        {
+          "name": "Niobium–titanium",
+          "reason": "Consider for steady outer field shaping, by analogy with the rings in ITER’s poloidal system.",
+          "limit": "Cryogenic lines and protective cases would add space outside the vessel.",
+          "source": "cfrMagnets"
+        },
+        {
+          "name": "Oxygen-free copper",
+          "reason": "A possible conductor for brief, low-field mapping with accessible winding connections.",
+          "limit": "Resistive heating limits continuous operation and must be included in the power budget.",
+          "source": "vacOFE"
+        }
+      ],
+      "160": [
+        {
+          "name": "Niobium–tin",
+          "reason": "A high-field conductor to assess for the smaller mirror diameter.",
+          "limit": "The winding’s bending strain and support loads need limits for the selected cable.",
+          "source": "cfrStrain"
+        },
+        {
+          "name": "Niobium–titanium",
+          "reason": "A candidate for a lower-field mirror test where flexibility matters.",
+          "limit": "A test field would need measured margins against loss of superconductivity.",
+          "source": "cfrMagnets"
+        }
+      ],
+      "170": [
+        {
+          "name": "Tungsten facing",
+          "reason": "Consider a refractory insert for a port edge exposed to plasma. ITER uses tungsten on plasma-facing targets.",
+          "limit": "Sputtered tungsten can contaminate a plasma. Heat extraction and joint integrity need separate evaluation.",
+          "source": "cfrWall"
+        },
+        {
+          "name": "Copper–chromium–zirconium",
+          "reason": "A possible heat-spreading support behind a port liner, drawing on in-vessel copper alloy hardware.",
+          "limit": "The hot face and backing serve different functions. Thermal fatigue at their interface is unresolved.",
+          "source": "cfrClamp"
+        }
+      ],
+      "710": [
+        {
+          "name": "Niobium–tin strands",
+          "reason": "Useful as a comparison for high-field cable in a protective conduit.",
+          "limit": "The cable would be vulnerable to strain during winding and operation. Neutron exposure adds uncertainty.",
+          "source": "cfrStrain"
+        },
+        {
+          "name": "Niobium–titanium strands",
+          "reason": "A possible alternative for a shielded coil with lower field requirements.",
+          "limit": "Cryogenic heat loads inside the plasma region may constrain the operating margin.",
+          "source": "cfrMagnets"
+        }
+      ],
+      "750": [
+        {
+          "name": "Austenitic stainless steel",
+          "reason": "A candidate for the main support by analogy with structural elements behind fusion targets.",
+          "limit": "A stiff metallic path can conduct heat toward the superconducting coil.",
+          "source": "cfrWall"
+        },
+        {
+          "name": "Copper–chromium–zirconium",
+          "reason": "An option for a conductive support at the hot attachment, by analogy with the layered wall prototype for ITER.",
+          "limit": "Its performance as a loaded support would need separate mechanical and fatigue tests.",
+          "source": "cfrClamp"
         }
       ]
     }

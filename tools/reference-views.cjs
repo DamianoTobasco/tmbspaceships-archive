@@ -16,8 +16,9 @@ const save = (file, data) => fs.writeFileSync(path.join(dir,file), Buffer.from(d
       };
     });
     const books=[];
-    for(const file of ['index.html','pais.html']){
-      await p.goto(base+file+'?viz=bp&still=1&exhibit='+(file==='index.html'?'reactor':'craft'));
+    for(const file of ['index.html','pais.html','advanced.html']){
+      if(process.env.GUIDE_PAGE && process.env.GUIDE_PAGE!==file) continue;
+      await p.goto(base+file+'?viz=bp&still=1&exhibit='+(file==='index.html'?'reactor':file==='pais.html'?'craft':'volfson'));
       await p.evaluate(()=>document.fonts.ready);
       if(file==='index.html'){
         const reactor=await p.evaluate(()=>document.getElementById('reactor').toDataURL('image/png'));
@@ -29,7 +30,7 @@ const save = (file, data) => fs.writeFileSync(path.join(dir,file), Buffer.from(d
         const x=Hero3D.reference(key), f=x.filing, s=Pais3D.scenes[key];
         return {key,name:x.name,title:x.title,index:x.index,id:x.id,fig:s.fig,claim:s.claim,
           note:EngineeringNotes[key],assembly:s.assembly.groups,research:ResearchData[key],parts:s.parts,steps:s.steps,guide:ComponentData[key],ideas:MaterialIdeas.parts[key],
-          original:f?{document:f.gp,title:f.title,figs:PAIS[f.gp].figs.length}:
+          original:f?{document:f.gp,title:PAIS[f.gp].title,library:x.library,inventor:PAIS[f.gp].inventor,sheet:f.sheet,turn:f.turn,figs:PAIS[f.gp].figs.length}:
             x.post?{image:x.post.md[x.image].f,post:x.post.id}:{},sources:MaterialIdeas.sources};
       }));
       for(const doc of docs) {
@@ -85,7 +86,7 @@ const save = (file, data) => fs.writeFileSync(path.join(dir,file), Buffer.from(d
         console.log(doc.key, doc.views.length+1,'illustrations');
       }
     }
-    if(books.length!==10)throw Error('Expected ten designs');
+    if(books.length!==(process.env.GUIDE_PAGE ? 5 : 15))throw Error('Incomplete guide set');
     fs.writeFileSync(path.join(dir,'books.json'),JSON.stringify(books,null,2));
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

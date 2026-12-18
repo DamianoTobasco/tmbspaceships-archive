@@ -5,7 +5,7 @@ const fs = require('node:fs'), path = require('node:path');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8392/');
 function save(name,uri) {
   const data=Buffer.from(uri.split(',')[1], 'base64');
-  if (!uri.startsWith('data:image/webp') || data.length<6000) throw Error('Empty render for '+name);
+  if (!uri.startsWith('data:image/webp') || data.length<(name.endsWith('-large')?6000:2000)) throw Error('Empty render for '+name);
   fs.writeFileSync(path.join(__dirname,'../assets/models',name+'.webp'), data);
   console.log(name, data.length);
 }
@@ -19,10 +19,32 @@ function save(name,uri) {
         return get.call(this,type,type==='webgl'?{...options,preserveDrawingBuffer:true}:options);
       };
     });
-    await page.goto(new URL('?exhibit=reactor&viz=bp&still=1',base).href);
-    await page.evaluate(()=>document.fonts.ready);
-    save('reactor-drawing',await page.locator('#reactor').evaluate(cv=>cv.toDataURL('image/webp',.97)));
-    for(const file of ['index.html','pais.html']) {
+    if (!process.env.MODEL_PAGE) {
+      await page.goto(new URL('?exhibit=reactor&viz=bp&still=1',base).href);
+      await page.evaluate(()=>document.fonts.ready);
+      save('reactor-drawing',await page.locator('#reactor').evaluate(cv=>cv.toDataURL('image/webp',.97)));
+    }
+    for(const file of ['index.html','pais.html','advanced.html']) {
+      if(process.env.MODEL_PAGE && file!==process.env.MODEL_PAGE) continue;
+      if (file==='advanced.html') {
+        await page.goto(new URL(file+'?viz=3d&keep=on&labels=off',base).href);
+        await page.evaluate(()=>document.fonts.ready);
+        for(const button of await page.locator('#hero .model-strip button').all()){
+          await button.click();
+          await page.locator('#hero .hero3d.ready').waitFor();
+          const [key,full,thumb]=await page.evaluate(async()=>{
+            await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+            const c=document.querySelector('#hero .p3d-cv'),dest=document.createElement('canvas');
+            dest.width=390;dest.height=255;
+            const g=dest.getContext('2d'),s=c.height*1.01;
+            const w=s*390/255;
+            g.imageSmoothingQuality='high';
+            g.drawImage(c,(c.width-w)/2,(c.height-s)/2,w,s,0,0,390,255);
+            return [Hero3D.reference().key,c.toDataURL('image/webp',.95),dest.toDataURL('image/webp',.94)];
+          });
+          save(key+'-large',full); save(key,thumb);
+        }
+      }
       await page.goto(new URL(file+'?viz=exploded&spread=100',base).href);
       for(const button of await page.locator('#hero .model-strip button').all()) {
         await button.click();
