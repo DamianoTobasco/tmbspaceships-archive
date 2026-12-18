@@ -4,6 +4,48 @@
   'use strict';
   const V=window.PaisViz, D=window.PAIS;
   const list=[
+    {key:'cohen',gp:'DFD2019',no:'NIAC · 2019',sheet:0,study:true,
+      title:'Direct Fusion Drive',short:'Fusion drive',summary:'Samuel Cohen · Princeton field-reversed configuration',status:'study',statusText:'Mission study · 2019',
+      fig:'FIG. 1  /  ENGINE SECTION',stamp:'2019',
+      plain:'A closed magnetic field would confine the fusion core. A separate stream of propellant travels along the open field lines around it, picks up energy and leaves through a magnetic nozzle.',
+      focus:'Start at the feed on the right. Follow the outer plasma layer to the exhaust on the left. The magnetic topology in Figure 60 of the NASA report is drawn in the opposite direction.',
+      note:'Princeton’s PFRC machines are plasma experiments. The drive, its performance projections and the proposed Pluto mission belong to the design study.',
+      nums:[['Engine','Fig. 1'],['Power flow','Fig. 2'],['Shield','Fig. 27'],['Magnetic field','Fig. 60']]},
+    {key:'rostoker',gp:'US6891911B2',no:'US 6,891,911 B2',sheet:14,turn:[16],
+      title:'Field-reversed confinement',short:'FRC chamber',summary:'Rostoker, Binderbauer, Garate & Bystritskii · Plasma confinement',status:'lapsed',statusText:'Grant · expired',
+      fig:'FIG. 25  /  CONFINEMENT CHAMBER',stamp:'2005',
+      plain:'The patent describes a circulating plasma current strong enough to reverse the magnetic field near the axis. The resulting closed field lines form a confinement region inside an evacuated cylinder.',
+      focus:'Compare the long coil on the centerline with the outer windings and paired mirror coils. The end guns and tangential ports point in different directions.',
+      note:'Figure 25 describes a confinement device. A demonstration of field reversal alone would say little about energy gain or sustained fusion power.',
+      nums:[['Chamber','310'],['Betatron coil','320'],['Mirror coils','330'],['Plasma layer','335']]},
+    {key:'slough',gp:'US9082516B2',no:'US 9,082,516 B2',sheet:10,turn:[6,8,11],
+      title:'Pulsed fusion thruster',short:'Pulse drive',summary:'John Slough · Magnetically compressed plasma',status:'granted',statusText:'US patent · 2015',
+      fig:'FIG. 16  /  PULSED THRUST',stamp:'2015',
+      plain:'Slough proposes sending a compact plasma target into a chamber where magnetic pulses drive metal bands inward. The compressed liner would heat, expand and provide propellant for the exhaust.',
+      focus:'Read Figure 16 from injection to exhaust. Compare the direction of the moving target with the inward motion of the metal bands.',
+      note:'The patent contains several configurations. This model follows the single-ended engine. Pulse timing and the luminous exhaust illustrate the proposed sequence.',
+      nums:[['Target','1602'],['Chamber','1604'],['Throat','1608'],['Nozzle','1620']]},
+    {key:'vera',gp:'EPJC2021',no:'EPJ C · 81, 677',sheet:0,study:true,
+      title:'Casimir pillar array',short:'Pillar array',summary:'White, Vera, Han, Bruccoleri & MacArthur · Cavity study',status:'study',statusText:'Numerical study · 2021',
+      fig:'FIG. 1  /  PILLAR ARRAY',stamp:'2021',
+      plain:'Conducting plates flank a row of small pillars. The team investigated how inserting structures in the gap changes the calculated distribution of vacuum energy around them.',
+      focus:'Trace the common leads between the cells and the measuring instrument. Compare the array with White’s separate 2025 power-cell patent.',
+      note:'The published work describes a numerical calculation and early fabrication trials. A geometric resemblance to a warp metric does not demonstrate spacetime manipulation.',
+      nums:[['Test layout','Fig. 1'],['Fabrication','Fig. 2'],['Method','Worldline numerics'],['Journal','EPJ C']]},
+    {key:'davis',gp:'STAIF2006',no:'STAIF · 2006',sheet:0,study:true,
+      title:'Squeezed-light experiment',short:'Optical bench',summary:'Eric Davis & Hal Puthoff · Proposed optical experiment',status:'study',statusText:'Laboratory proposal · 2006',
+      fig:'FIG. 3  /  OPTICAL LAYOUT',stamp:'2006',
+      plain:'A nonlinear crystal in an optical resonator is followed by a rotating mirror array. The authors ask whether a mirror could separate intervals of different field energy density in squeezed light.',
+      focus:'Follow the light from the pump to the resonator and the mirror assembly. The split paths show a hypothesis about timing. The colors are explanatory.',
+      note:'Optical squeezing is measurable. The authors’ proposed sorting of negative energy remains hypothetical, and the model supplies no experimental evidence for it.',
+      nums:[['Setup','Fig. 3'],['Resonator','LiNbO₃'],['Proceedings','AIP 813'],['Pages','1362–1373']]},
+    {key:'rueda',gp:'RH2005',no:'RH · 2005',sheet:0,study:true,
+      title:'Vacuum inertia test',short:'Cavity balance',summary:'Alfonso Rueda & Bernhard Haisch · Resonator weighing proposal',status:'study',statusText:'Thought experiment · 2005',
+      fig:'PAGE 9  /  WEIGHING SEQUENCE',stamp:'2005',
+      plain:'Rueda and Haisch ask whether a cold conducting cavity would weigh more as a closed resonator than the sum of its separate walls. Their idealized test compares the two weighings.',
+      focus:'Inspect the six faces as a closed volume, then open Exploded to see the pieces that would be weighed separately. A wave pattern illustrates one possible resonant mode.',
+      note:'The authors describe the procedure in words. The instrument, mount and proportions are archive interpretations. The balance displays the measurement sequence without inventing a mass difference.',
+      nums:[['Resonator','Rectangular'],['Test','Page 9'],['Mode energy','Eq. 15'],['Limits','Page 10']]},
     {key:'volfson',gp:'US6960975B1',no:'US 6,960,975 B1',sheet:1,turn:[1,6],
       title:'Vacuum-pressure craft',short:'Vacuum craft',summary:'Boris Volfson · Counter-rotating field generators',status:'lapsed',statusText:'Grant · expired',
       fig:'FIG. 1  /  HULL SECTION',stamp:'2005',
@@ -41,7 +83,7 @@
       nums:[['Plasma','310'],['Mirror coils','160'],['Coil shields','Fig. 7'],['Enclosure','Fig. 8']]}
   ];
   const reading=[
-    ['Bernhard Haisch, Alfonso Rueda & Hal Puthoff','A 1994 paper asks whether electromagnetic fluctuations in a vacuum could account for inertia. This is the research connection behind Haisch’s work.','Physical Review A','https://pubmed.ncbi.nlm.nih.gov/9910287/'],
+    ['Bernhard Haisch, Alfonso Rueda & Hal Puthoff','A 1994 paper asks whether electromagnetic fluctuations in a vacuum could account for inertia. Rueda and Haisch later outlined the cavity weighing test shown here.','Physical Review A','https://pubmed.ncbi.nlm.nih.gov/9910287/'],
     ['Eric Davis & Hal Puthoff','The authors examine possible laboratory tests of negative energy densities and the limits imposed by quantum theory.','Institute for Advanced Studies at Austin','https://www.earthtech.org/publications/davis_STAIF_conference_1.pdf'],
     ['Harold White, Jerry Vera, Arum Han, Alexander Bruccoleri & Jonathan MacArthur','A numerical study of the vacuum around a patterned Casimir cavity compares the computed energy distribution with an Alcubierre metric. No spacecraft flew in this study.','European Physical Journal C','https://link.springer.com/article/10.1140/epjc/s10052-021-09484-z'],
     ['Stephanie Thomas, Michael Paluszek & Samuel Cohen','The Direct Fusion Drive study applies Princeton’s field-reversed configuration to a proposed Pluto mission. The design links a plasma experiment to a spacecraft concept.','NASA Innovative Advanced Concepts','https://ntrs.nasa.gov/citations/20190031807'],
@@ -50,8 +92,8 @@
   ];
   function intro(){
     const timeline=[...list].sort((a,b)=>a.stamp.localeCompare(b.stamp)).map(d=>
-      '<li class="pp-tl-'+(d.gp.startsWith('WO')?'n':'g')+'"><span class="pp-tl-d">'+D[d.gp].issued.slice(0,7)+'</span><span class="pp-tl-x">'+d.short+(d.gp.startsWith('WO')?' application published':' patent granted')+'</span></li>').join('');
-    return '<section class="pp-intro panel" id="intro"><div class="pp-intro-txt"><p class="eyebrow">Patent library  /  2005–2025</p><h2 class="pp-h">Gravity, vacuum energy and fusion</h2><p>Four US patents and one international application describe five ways to manipulate fields, matter and energy. Explore the machines, then follow a numbered component back to its drawing and the inventor’s description.</p><p class="pp-small">These animations illustrate proposed operation. In Engineering details, open Research &amp; evidence to see what experiments measured and what remains unknown.</p><nav class="pp-jump" aria-label="Jump to a filing">'+list.map((d,i)=>'<a href="#pais-'+d.key+'" data-jump="pais-'+d.key+'"><b>0'+(i+1)+'</b>'+d.short+'</a>').join('')+'</nav></div><ol class="pp-tl" aria-label="Publication timeline">'+timeline+'</ol></section>';
+      '<li class="pp-tl-'+(d.gp.startsWith('WO')?'n':'g')+'"><span class="pp-tl-d">'+D[d.gp].issued.slice(0,7)+'</span><span class="pp-tl-x">'+d.short+(d.study?' study':d.gp.startsWith('WO')?' application published':' patent granted')+'</span></li>').join('');
+    return '<section class="pp-intro panel" id="intro"><div class="pp-intro-txt"><p class="eyebrow">Research library  /  2005–2025</p><h2 class="pp-h">Gravity, vacuum energy and fusion</h2><p>Explore eleven designs through six US patents, one international application and four research publications. Select a component to find its source and see which details the archive reconstructed.</p><p class="pp-small">These animations illustrate proposed operation. In Engineering details, open Research &amp; evidence to see what experiments measured and what remains unknown.</p><nav class="pp-jump" aria-label="Jump to a design">'+list.map((d,i)=>'<a href="#pais-'+d.key+'" data-jump="pais-'+d.key+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+d.short+'</a>').join('')+'</nav></div><ol class="pp-tl" aria-label="Publication timeline">'+timeline+'</ol></section>';
   }
   function researchers(){
     return '<section class="panel pp-section" id="researchers"><div class="panel-head"><h2><span class="ph-k">Related research</span><span class="ph-sub">Papers, studies and patents</span></h2></div><div class="ap-reading">'+reading.map(([name,desc,title,url])=>'<a target="_blank" rel="noopener" href="'+url+'"><b>'+V.esc(name)+'</b><p>'+V.esc(desc)+'</p><small>'+V.esc(title)+' ↗</small></a>').join('')+'</div></section>';
@@ -87,7 +129,128 @@
     }
     const labels=[];
     const pin=(x,y,caption,col=blue)=>labels.push({x,y,caption,col});
-    if(key==='volfson'){
+    if(key==='cohen'){
+      // The flow in Fig. 60 is mirrored here to match the cutaway in Fig. 1.
+      for(const sign of [-1,1]){
+        c.save();c.scale(1,sign);
+        const wall='M-229 51L-187 19H-133L-115 46H25L44 19H93V35H38L20 62H-110L-128 35H-183L-229 65Z';
+        curve(wall,white,wash,2);
+        curve('M-181 28H-130L-112 54H23L41 28H91',blue);
+        trace('M-179 28H-130L-112 54H23L41 28H91',gold,37);
+        curve('M-227 101H209V27',blue,null,2);
+        for(let j=0;j<12;j++){
+          const x=-216+27*j, y=j<2?75:j>3&&j<10?72:45;
+          curve('M'+x+' '+(y+10)+'V101',blue);
+          coil(x,y,8,10);
+        }
+        for(let x of [-128,-42])rect(x,86,81,8,gold,wash,2);
+        const path='M105 5H57C23 5 23 40 -45 40S-112 5 -147 5H-185L-285 29';
+        curve(path,blue);trace(path,ice,89);
+        const flux='M-125 0Q-45 68 35 0Z';
+        curve(flux,violet,'rgba(182,153,255,.16)');
+        oval(-45,15,44,9,violet);
+        dot(-45+44*Math.cos(t*2.4),15+9*Math.sin(t*2.4),white,2.4);
+        c.restore();
+      }
+      rect(-78,-119,13,74,white,well);
+      trace('M-71 -115V-4',gold,64);
+      rect(91,-30,30,60,white,wash,6);
+      rect(121,-35,80,70,blue,wash,9);rect(201,-26,52,52,white,wash,7);
+      for(let x of [135,141,147,168,174,180,186])curve('M'+x+' -34v68',blue);
+      rect(220,-27,9,54,gold,wash,1);
+      const pipe='M284 0H103';curve(pipe,white,null,7);curve(pipe,well,null,5);trace(pipe,ice,56);
+      trace('M-177 0H-287',white,113);
+      curve('M-274 -6L-287 0L-274 6',white);
+      pin(-216,-75,'9   Nozzle coils',gold);pin(104,-13,'2   Gas box',ice);
+      pin(-59,17,'7   Closed core',violet);pin(4,31,'8   Open flow',ice);
+    } else if(key==='rostoker'){
+      for(const sign of [1,-1]){
+        c.save();c.scale(1,sign);
+        curve('M-268 0v109h536V0',white,wash,2);
+        for(const x of [-245,-216,-158,-129,-100,-32,32,100,129,158,216,245])coil(x,125,12,13);
+        curve('M-195 57C-174 11 174 11 195 57C172 103 -172 103 -195 57Z',ice,'rgba(42,202,255,.15)');
+        for(let j=0;j<3;j++){
+          const b=14+j*9;
+          trace('M-170 57C-131 '+(57-b)+' 131 '+(57-b)+' 170 57C133 '+(57+b)+' -131 '+(57+b)+' -170 57Z',ice,sign*25);
+        }
+        rect(219,47,72,14,blue,well);trace('M220 54H150',gold,68);
+        c.restore();
+      }
+      rect(-267,-14,535,28,gold,well);
+      for(let i=-260;i<265;i+=12)curve('M'+i+' -14l4 28',gold);
+      for(const x of [-118,0,118]){oval(x,-82,12,12,white,well);dot(x,-82,gold,5)}
+      pin(-128,-128,'325   Windings',gold);pin(231,-126,'330   Mirrors',gold);pin(-116,6,'320   Axial coil',blue);pin(95,64,'335   Plasma',ice);
+    } else if(key==='slough'){
+      const a=t*.22%1, crush=Math.min(1,Math.max(0,(a-.26)/.33));
+      for(const dir of [1,-1]){
+        c.save();c.scale(1,dir);
+        curve('M-267 0v62h110V32h22v94H33Q78 126 112 16h12L276 85V0',null,wash);
+        curve('M-267 0v62h110V32h22v94H33Q78 126 112 16h12L276 85',white,null,3);
+        for(let j=0;j<3;j++)coil(-101+j*49,140,16,7);
+        for(let j=0;j<4;j++)coil(-249+j*25,70,9,6);
+        curve('M129 21L276 90',gold,null,3);
+        if(a<.62)for(let j=0;j<3;j++){
+          const x=(-93+j*42)*(1-crush)+(102+j*5)*crush,y=118-110*crush;
+          curve('M'+x+' '+y+'h'+(28-21*crush),ice,null,5);
+        }
+        if(a>.59)for(let j=0;j<45;j++){
+          const f=(a-.59)*2.45*j/45;
+          dot(111+188*f,(8+f*47)*Math.sin(j*19),j%3?gold:white,2);
+        }
+        c.restore();
+      }
+      if(a<.63)oval(-223+333*Math.min(1,a/.56),0,30-20*crush,18-11*crush,ice,'#47cddd75');
+      pin(-222,-57,'1606   Driver');pin(93,-60,'1608   Throat',ice);pin(-45,137,'708   Coils',gold);pin(219,59,'1620   Nozzle',gold);
+    } else if(key==='vera'){
+      rect(-52,-147,104,57,white,well);rect(-41,-135,57,33,blue);
+      curve('M-38 -113h13q4 -34 9 0H12',ice);dot(-39+(52*t*.4)%52,-113,ice);
+      for(let i=0;i<3;i++)dot(26+i*8,-116,white,2);
+      curve('M33 -90v20H-191M33 -70H191',gold,null,2);
+      for(const x of [-191,0,191]){
+        curve('M'+x+' -70v141',gold,null,3);
+        for(const dir of [-1,1]){
+          const u=x+dir*56;
+          rect(u-8,-36,16,128,white,wash);
+          curve('M'+u+' 92v27m-14 0h28m-23 6h18m-14 6h10',blue);
+        }
+        for(const y of [-25,16,57]){
+          curve('M'+x+' '+y+'l-25 20',gold,null,6);
+          dot(x-25,y+20,white,3);
+          for(let j=0;j<7;j++)dot(x+21+7*Math.sin(t*2+j),y-5+j*4,ice,1.3);
+        }
+      }
+      pin(-190,-70,'Pickup bus',gold);pin(17,-114,'Scope',ice);pin(-247,56,'Grounded wall');pin(177,71,'Center pillars',gold);
+    } else if(key==='davis'){
+      rect(-286,-28,76,56,blue,wash);rect(-213,-12,17,24,gold,well);
+      rect(-158,-23,120,46,blue,wash,22);
+      curve('M-148 -18q-16 18 0 36M-48 -18q16 18 0 36',white,null,4);
+      curve('M-196 0H36',gold,null,2);trace('M-193 0H30',white,72);
+      c.save();c.translate(36,0);c.rotate(t*.74);
+      for(let j=0;j<8;j++){rect(4,-4,66,8,white,wash);c.rotate(tau/8)}c.restore();
+      oval(36,0,11,11,blue,well);
+      for(let dir of [-1,1]){
+        const col=dir===1?'#ffd866':'#ff806a';
+        for(let i=0;i<9;i++){
+          const f=(i+t*2.4)%9/9;oval(61+198*f,dir*(16+122*f),6,3,col,col);
+        }
+        label(dir===1?'−':'＋',270,dir*135,col,20);
+      }
+      pin(-247,-22,'Pump laser');pin(45,-44,'Mirror array',white);pin(-101,16,'Resonator',gold);pin(216,113,'Proposed path','#ffd866');
+    } else if(key==='rueda'){
+      const z=12+24*(.5-.5*Math.cos(1.2*t));
+      rect(-196,-91,218,156,white,wash);
+      rect(-183,-78,192,130,gold,well);
+      for(let j=0;j<4;j++){
+        let d='M-183 -13';
+        for(let x=0;x<=192;x+=2)d+='L'+(x-183)+' '+(-13+54*Math.sin(Math.PI*x/192)*Math.cos(t*1.95+j*1.57));
+        curve(d,ice,null,1.7);
+      }
+      rect(-218,67,261,10,blue,well);rect(-95,77,17,25,white);
+      rect(-212,102,251,45,blue,wash);rect(-147,111,119,27,ice,well);label('ASSEMBLED',-88,125,ice,15);
+      for(let i=0;i<6;i++)rect(112+(i%2)*10,-109+i*z,146,8,gold,wash);
+      curve('M63 -121v236',blue);label('6 ×',184,131,gold,20);
+      pin(-189,-42,'Conductor',gold);pin(189,-108,'Loose walls',gold);pin(-178,110,'Balance');pin(-66,-12,'Mode sketch',ice);
+    } else if(key==='volfson'){
       for(const [rx,ry,color] of [[280,145,white],[273,139,blue],[261,130,blue],[222,105,white],[212,96,blue]])oval(0,0,rx,ry,color,rx===280?wash:null,2);
       for(const dir of [-1,1]){
         c.save();c.scale(1,dir);

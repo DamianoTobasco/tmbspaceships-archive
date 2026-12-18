@@ -15,7 +15,7 @@ const index = window.FinderData;
 test('One search index covers all three collections and both craft entries', () => {
   assert.deepEqual(Object.keys(index).sort(), Object.keys(scenes).sort());
   assert.notEqual(index.craft.title, index['tmb-craft'].title);
-  assert.equal(Object.values(index).filter(x=>x.collection==='advanced').length,5);
+  assert.equal(Object.values(index).filter(x=>x.collection==='advanced').length,11);
 });
 for (const [key,scene] of Object.entries(scenes)) {
   test(key+' ties assembly labels to the geometry and register', () => {

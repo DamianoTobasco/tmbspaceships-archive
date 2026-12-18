@@ -2,8 +2,8 @@
  *
  * No libraries and no downloads: every model is a signed-distance scene ray-marched in one
  * WebGL fragment shader (metal, ceramic, plasma glow, soft shadows), so it works offline and
- * inside the hosted copy alike. Each scene follows the patent's own description and reference
- * numerals; the parts list and the step-by-step run quote what the patent says happens.
+ * inside the hosted copy alike. The scene, parts list and step sequence interpret each source.
+ * Individual scenes identify the reference marks or archive labels used.
  * What is shown is the machine as claimed. None of the effects has been demonstrated.
  *
  * This file is the engine. The scenes register themselves from p3d-<key>.js (key as in patents.js):
@@ -364,7 +364,7 @@
     var total = S.steps.reduce(function (a, s) { return a + s.d; }, 0);
     host.innerHTML =
       '<div class="p3d-stage">' +
-        '<canvas class="p3d-cv" role="img" aria-label="3D model of the ' + esc(S.title.toLowerCase()) + ', built from ' + esc(S.from || 'the patent’s description') + '"></canvas>' +
+        '<canvas class="p3d-cv" role="img" aria-label="3D model of the ' + esc(S.title.toLowerCase()) + ', built from ' + esc(S.from || 'the source description') + '"></canvas>' +
         '<div class="p3d-pins" aria-hidden="true">' + parts.map(function (p, i) { return '<button type="button" class="p3d-pin" data-part="' + i + '" tabindex="-1">' + esc(p.n) + '</button>'; }).join('') + '</div>' +
         (compact ? studioControls(MODES) : '<div class="p3d-ctl">' + keepButton(false) +
           '<button type="button" class="p3d-btn" data-p3d="cut" aria-pressed="true" title="Switch the cutaway view">' + esc(initial.label) + '</button>' +
@@ -541,8 +541,8 @@
     // clock keeps driving the moving parts even when the walkthrough is held.
     st.sequence = st.time;
     st.keep = !!(opts && opts.keep);
-    // All ten scenes reach their operating state just before the final fade.
-    var operating = S.levels(total - 1, total);
+    // Pulsed scenes can define their own repeating state for continuous playback.
+    var operating = S.operating || S.levels(total - 1, total);
     keepState();
     if (compact) selectCut.value = st.mode;
     playState();

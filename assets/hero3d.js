@@ -38,6 +38,12 @@
     b.prepend(thumb);
     b.querySelector('b').textContent = pais ? patents[name][2] : drawings[name][0];
   });
+  for (const arrow of hero.querySelectorAll('[data-direction]')) {
+    arrow.addEventListener('click', () => {
+      const i = keys.indexOf(hero.dataset.exhibit);
+      buttons[(i + Number(arrow.dataset.direction) + keys.length) % keys.length].click();
+    });
+  }
   function describeView() {
     const name = hero.dataset.exhibit;
     const summary = document.getElementById('modelSummary');
@@ -71,7 +77,7 @@
       source.dataset.id = data[3];
       source.dataset.index = data[4];
     }
-    source.innerHTML = (pais ? 'Patent drawings' : name === 'craft' ? 'Original poster' : 'Original sketch') +
+    source.innerHTML = (filing?.study ? 'Study diagrams' : pais ? 'Patent drawings' : name === 'craft' ? 'Original poster' : 'Original sketch') +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>';
     buttons.forEach((b,j) => b.tabIndex = j === i ? 0 : -1);
     const b = buttons[i];

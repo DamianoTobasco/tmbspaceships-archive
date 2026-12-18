@@ -21,9 +21,9 @@ for (const [key,scene] of Object.entries(scenes)) {
     const phase = [0,0,0,0];
     const tracked = scene.parts.filter(part => part.track);
     const paths = tracked.map(() => new Set());
-    for (let t=0; t<total+2; t+=.125) {
+    for (let t=0; t<total+6; t+=.125) {
       // Hold the fully active levels while time and the rotating assemblies keep advancing.
-      const lv = scene.levels(t < total ? t : total-1, total);
+      const lv = t < total ? scene.levels(t,total) : scene.operating || scene.levels(total-1,total);
       assert.equal(lv.A.length,4);
       assert.equal(lv.B.length,3);
       assert.equal(lv.rate.length,4);

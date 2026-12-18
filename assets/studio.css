@@ -454,3 +454,21 @@ body .console-k,body.pais .console-k {color:var(--muted)}
   .advanced .lb-stage.turned img {rotate:90deg;max-width:100cqh;max-height:100cqw}
 }
 @media(max-width:540px){.advanced #stat .ms,.advanced #stat .of{display:none}}
+/* Keep all eleven designs in the same keyboard-accessible tab strip. */
+.advanced .model-nav{display:flex;align-items:stretch;justify-content:center}
+.advanced .model-strip{display:flex;flex:1 1 0;min-width:0;max-width:var(--maxw);margin:0;scroll-snap-type:x proximity}
+.advanced .model-strip button{flex:0 0 20%;min-width:0;scroll-snap-align:center}
+.advanced .rail-step{flex:0 0 clamp(38px,4.25vw,76px);display:grid;place-items:center;color:#acc5d9;background:#0b1018;border:solid #28415966;border-width:0 1px;outline-offset:-3px}
+.advanced .rail-step svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+.advanced .rail-step:hover,.advanced .rail-step:focus-visible{background:#152230;color:var(--ice)}
+.advanced .pp-status.study{color:#acddff;border:1px solid #86c5ff4d;background:#102133}
+.advanced .st.study{background:#8cd6ff}
+.advanced .pp-jump a{min-width:0}
+.advanced .rd-figs figcaption{flex-wrap:wrap;gap:6px}
+.advanced .rd-toc button{text-transform:none}
+@media(max-width:740px){
+  .advanced .model-strip button{flex-basis:33.333%}
+  .advanced .rail-step{flex-basis:32px}
+  .advanced .model-strip button b{font-size:clamp(11px,3vw,13px)}
+}
+@media(max-width:370px){.advanced .model-strip button{flex-basis:50%}}

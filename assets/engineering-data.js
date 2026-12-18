@@ -1474,5 +1474,692 @@ window.EngineeringNotes = {
         "sheet": 13
       }
     }
+  },
+  "cohen": {
+    "overview": "The Princeton team proposes keeping a hot fusion plasma on closed magnetic paths. Energy from fusion products would heat a second plasma flowing around the core. A magnetic nozzle would direct that stream into space.",
+    "reading": "Figure 1 faces left. Figure 60 reverses the drawing, placing the gas box on the left. This model combines the engine cutaway with the field paths of Figure 60 and the wall layers of Figure 27. The coil count follows the illustration. It is not a finalized winding schedule.",
+    "gaps": [
+      "An integrated layout resolving the antenna access, supports, insulation, coolant return paths and stresses around the nozzle coils.",
+      "Measurements of sustained fusion power, losses through the open ends, plasma stability and energy transfer to the propellant.",
+      "A calibrated thrust test with mass flow, exhaust direction, wall heating and the electrical demand of the entire engine."
+    ],
+    "parts": {
+      "1": {
+        "basis": "named",
+        "material": "Deuterium propellant",
+        "role": "A pipe from the spacecraft side delivers gas to the upstream chamber. Propellant mass flow would change thrust and exhaust speed.",
+        "limit": "The system diagram identifies the gas. It leaves the tubing, valves and feed metering unspecified.",
+        "source": "Fig. 1, p. 9 · Fig. 2, p. 12",
+        "sheet": 0,
+        "paragraph": 1
+      },
+      "2": {
+        "basis": "named",
+        "material": "Deuterium gas and plasma",
+        "role": "The gas box is the upstream source for the open plasma stream. Ionizing the added gas consumes part of the available power.",
+        "limit": "The laboratory gas-puff experiment used hydrogen. It did not reproduce the proposed flight environment.",
+        "source": "Fig. 60, p. 93 · §3.4.2, pp. 54–55",
+        "sheet": 1,
+        "paragraph": 3
+      },
+      "3": {
+        "basis": "unknown",
+        "material": "Injector port materials unspecified",
+        "role": "The beam path enters the main chamber through an upper port. It represents replenishment of the core fuel separately from the propellant flow.",
+        "limit": "The report identifies the fuels but gives no injector cross section or detailed beam delivery method.",
+        "source": "Fig. 1, p. 9 · Appendix A, p. 94",
+        "sheet": 0,
+        "paragraph": 5
+      },
+      "4": {
+        "basis": "unknown",
+        "material": "Antenna conductor unspecified",
+        "role": "Paired loops produce a rotating magnetic field that would heat particles and drive plasma current. Its polarity changes across the midplane.",
+        "limit": "The visible loops represent the field geometry. Their spacing, feeds, matching network and supports are illustrative.",
+        "source": "Figs. 60–61, pp. 93–94",
+        "sheet": 0,
+        "paragraph": 7
+      },
+      "5": {
+        "basis": "option",
+        "material": "High-temperature superconducting tape",
+        "role": "A sequence of coils would establish the external axial field. Conductor choice affects winding mass, cooling load and tolerance to neutron exposure.",
+        "limit": "The report compares several magnet layouts. The twelve visible rings across both banks and the nozzle follow the artwork.",
+        "source": "Fig. 1, p. 9 · §3.1, pp. 16–24 · p. 81",
+        "sheet": 0,
+        "paragraph": 9
+      },
+      "6": {
+        "basis": "option",
+        "material": "Lithium hydride, tungsten and a capture layer",
+        "role": "The inner layers absorb X-rays and remove heat. A moderator slows neutrons from side reactions before an additional layer captures them.",
+        "limit": "The shield thickness varies with location and mission duration. The absorber, first wall and fluid layers are enlarged here.",
+        "source": "Figs. 26–27, pp. 40–41 · Table 22, p. 81",
+        "sheet": 3,
+        "paragraph": 11
+      },
+      "7": {
+        "basis": "named",
+        "material": "Deuterium and helium-3 plasma",
+        "role": "Plasma current would reverse the central magnetic field. Closed field lines form a compact toroidal region around the axis without a central magnet.",
+        "limit": "The light shows the proposed confinement region. Maintaining fusion conditions and stable operation remains a separate test.",
+        "source": "Fig. 60, p. 93 · Appendix A, pp. 94–95",
+        "sheet": 1,
+        "paragraph": 13
+      },
+      "8": {
+        "basis": "named",
+        "material": "Cooler plasma from the gas box",
+        "role": "The scrape-off layer carries propellant past the hot core on open magnetic field lines. Fast charged products would transfer energy to the passing stream.",
+        "limit": "The motion follows a schematic. The actual energy coupling and loss rates depend on the plasma distribution.",
+        "source": "Fig. 60, p. 93 · §3.4.3, p. 55",
+        "sheet": 1,
+        "paragraph": 15
+      },
+      "9": {
+        "basis": "option",
+        "material": "Superconducting nozzle windings",
+        "role": "The end coils would shape a narrowing and then diverging magnetic field to direct plasma out of the open end.",
+        "limit": "The mechanical housing is illustrative. The report identifies high winding stress and leaves plume steering unresolved.",
+        "source": "Fig. 60, p. 93 · pp. 32, 81, 84",
+        "sheet": 1,
+        "paragraph": 17
+      },
+      "10": {
+        "basis": "named",
+        "material": "Helium–xenon gas in ceramic passages",
+        "role": "Gas channels would collect heat from the wall and shielding. Hot working fluid could deliver some of this heat to a power conversion system.",
+        "limit": "Channel depth is exaggerated. Thermal contact, pumping losses and radiation effects require an integrated design.",
+        "source": "Fig. 15, p. 26 · Figs. 26–27, pp. 40–41",
+        "sheet": 3,
+        "paragraph": 19
+      },
+      "11": {
+        "basis": "option",
+        "material": "Gas cycle with ceramic turbine option",
+        "role": "The proposed Brayton heat engine would turn recovered heat into mechanical work for an electrical generator. A radiator must reject the remaining heat.",
+        "limit": "Figure 1 indicates the package location. Radiators and the spacecraft electrical system lie outside the model.",
+        "source": "Fig. 2, p. 12 · Fig. 15, p. 26",
+        "sheet": 2,
+        "paragraph": 21
+      },
+      "12": {
+        "basis": "unknown",
+        "material": "Cold distribution line material unspecified",
+        "role": "A refrigeration stage removes heat from the superconducting magnets. External lines represent distribution to the individual coil stations.",
+        "limit": "The flight design leaves the cold plumbing, actual heat load and number of cryocoolers unresolved.",
+        "source": "Fig. 1, p. 9 · §3.1, pp. 28–32",
+        "sheet": 0,
+        "paragraph": 23
+      },
+      "13": {
+        "basis": "option",
+        "material": "Gallium nitride switches and graphite spreader",
+        "role": "Switching amplifiers would drive the RF antennas. Relative timing between channels would generate the rotating field.",
+        "limit": "The colored housing locates the subsystem. The report studies candidate circuits without specifying the final package.",
+        "source": "Fig. 1, p. 9 · Fig. 44, pp. 56–57",
+        "sheet": 0,
+        "paragraph": 25
+      },
+      "14": {
+        "basis": "unknown",
+        "material": "Bus conductor unspecified",
+        "role": "The power supply delivers current to the magnet system through a bus. Its route is separate from the antenna cabling.",
+        "limit": "A single line identifies this circuit in the model. Current returns, isolation and magnet protection are unresolved.",
+        "source": "Fig. 1, p. 9 · §3.7.2, p. 80",
+        "sheet": 0,
+        "paragraph": 27
+      }
+    }
+  },
+  "rostoker": {
+    "overview": "Rostoker, Binderbauer, Garate and Bystritskii describe a plasma ring circulating around a long coil. Its current opposes the applied magnetic field near the axis. The resulting closed field lines could help retain charged particles.",
+    "reading": "The model combines the chamber in Figure 25 with the tangential feed in Figure 28. The cyan contours adapt Figure 8 to the section. Figure 30 reports measurements from a separate betatron experiment. The fittings, colors, clearances and pacing are illustrative.",
+    "gaps": [
+      "Sections through the end seals, coil supports, cooling paths and beam ports, including the effect of conducting walls on changing magnetic fields.",
+      "Time-resolved magnetic measurements linking beam capture and current growth to the field profile across the full chamber.",
+      "Independent measurements of particle loss and plasma stability. Energy recovery would require a complete balance of injection, confinement and auxiliary power."
+    ],
+    "parts": {
+      "80": {
+        "basis": "effect",
+        "material": "Magnetic field line",
+        "role": "Outer field lines extend past the confinement region. Particles following them can reach the ends of the chamber.",
+        "limit": "The cyan line illustrates connectivity. The rendering does not predict the amount of escaping plasma.",
+        "source": "Fig. 8 · ref. 80 · ¶0078",
+        "paragraph": 83,
+        "sheet": 3
+      },
+      "82": {
+        "basis": "effect",
+        "material": "Magnetic field line",
+        "role": "These contours return within the chamber. Field reversal refers to the change in direction across the plasma current layer.",
+        "limit": "Line spacing is illustrative. Confinement time also depends on particle orbits, collisions and instability.",
+        "source": "Fig. 8 · ref. 82 · ¶0078",
+        "paragraph": 83,
+        "sheet": 3
+      },
+      "84": {
+        "basis": "effect",
+        "material": "Boundary between field regions",
+        "role": "This surface separates the closed magnetic contours from lines that extend out of the ends. The cutaway shows its intersection with an axial plane.",
+        "limit": "Its actual shape varies with current distribution and external fields. It is a moving magnetic boundary, with no solid wall.",
+        "source": "Fig. 8 · ref. 84 · ¶0078",
+        "paragraph": 83,
+        "sheet": 3
+      },
+      "305": {
+        "basis": "option",
+        "material": "Steel or acrylic with flux control",
+        "role": "The cylindrical shell defines the vacuum boundary. The authors discuss how wall permeability and induced currents can affect changing fields.",
+        "limit": "The acrylic option needs a separate means of limiting flux. The wall grade, seals and magnetic response remain open.",
+        "source": "Fig. 25 · ref. 305 · ¶0159",
+        "paragraph": 166,
+        "sheet": 14
+      },
+      "310": {
+        "basis": "effect",
+        "material": "Vacuum or near vacuum",
+        "role": "This space between the wall and the center coil holds the plasma. Low background gas density helps limit collisions with neutral atoms.",
+        "limit": "The volume shown has illustrative clearances. Pumping ports, gas load and leakage paths require separate analysis.",
+        "source": "Fig. 25 · ref. 310 · ¶0156",
+        "paragraph": 163,
+        "sheet": 14
+      },
+      "315": {
+        "basis": "effect",
+        "material": "Geometric reference",
+        "role": "The chamber, center coil and external winding packs share this centerline. Axial motion follows it, while circulation wraps around it.",
+        "limit": "The axis has no physical thickness. The drawing gives no alignment tolerance between the coil bore and chamber.",
+        "source": "Fig. 25 · ref. 315 · ¶0156",
+        "paragraph": 163,
+        "sheet": 14
+      },
+      "320": {
+        "basis": "unknown",
+        "material": "Winding metal unspecified",
+        "role": "The central coil changes the magnetic flux through the plasma ring. That changing flux induces an electric field around the ring.",
+        "limit": "The source describes parallel windings. The individual turns, terminations and insulation in the cutaway are illustrative.",
+        "source": "Fig. 25 · ref. 320 · ¶0156",
+        "paragraph": 163,
+        "sheet": 14
+      },
+      "325": {
+        "basis": "unknown",
+        "material": "Outer conductor unspecified",
+        "role": "Windings outside the vessel establish the background field. The field is approximately parallel to the axis near the middle.",
+        "limit": "The depicted gaps follow the drawing. A measured field map would be needed to assess uniformity and wall effects.",
+        "source": "Fig. 25 · ref. 325 · ¶0157",
+        "paragraph": 164,
+        "sheet": 14
+      },
+      "330": {
+        "basis": "unknown",
+        "material": "End winding material unspecified",
+        "role": "The stronger field near each end can reflect some approaching charged particles. Others may pass through the mirror region.",
+        "limit": "The double packs follow the drawing. Neither their outline nor the field overlay supplies an end-loss measurement.",
+        "source": "Fig. 25 · ref. 330 · ¶0157",
+        "paragraph": 164,
+        "sheet": 14
+      },
+      "335": {
+        "basis": "named",
+        "material": "Circulating plasma ions",
+        "role": "The moving ions carry a ring current. Its magnetic field subtracts from the imposed field toward the axis and adds to it farther out.",
+        "limit": "Colors show direction and overlap. The simulation does not solve for the density or velocity distribution of the ions.",
+        "source": "Fig. 25 · ref. 335 · ¶0160",
+        "paragraph": 167,
+        "sheet": 14
+      },
+      "340": {
+        "basis": "unknown",
+        "material": "Inlet tube material unspecified",
+        "role": "Each port delivers a beam tangent to the intended orbit. This alignment gives incoming particles a component of velocity along the circulation.",
+        "limit": "The source permits multiple ports. Their external flanges and the spacing of the three modeled inlets are inferred.",
+        "source": "Fig. 25 · ref. 340 · ¶0160",
+        "paragraph": 167,
+        "sheet": 14
+      },
+      "345": {
+        "basis": "unknown",
+        "material": "Emitter body material unspecified",
+        "role": "The sources introduce lower-energy plasma toward the axial center of the chamber. The seed layer provides a medium for beam capture.",
+        "limit": "The right-end layout follows Figure 25. The number of sources around the hidden circumference is an interpretation.",
+        "source": "Fig. 25 · ref. 345 · ¶0161",
+        "paragraph": 168,
+        "sheet": 14
+      },
+      "350": {
+        "basis": "named",
+        "material": "Ion beam neutralized with electrons",
+        "role": "The authors propose that contact with the plasma drains the incoming beam’s polarization. Its ions would then turn into the circulating ring.",
+        "limit": "The amber pulses identify the path. Tests would need to distinguish captured ions from scattered particles.",
+        "source": "Figs. 26–27 · ref. 350 · ¶0168",
+        "paragraph": 176,
+        "sheet": 14
+      }
+    }
+  },
+  "slough": {
+    "overview": "John Slough proposes making each metal liner do two jobs. Magnetic forces drive it inward to compress a magnetized plasma. The heated metal would then expand as propellant through a magnetic nozzle.",
+    "reading": "Figure 16 follows one pulse from left to right. The three hoops move inward and downstream. Their thickness, speed, spacing and colors are illustrative. Figure 17 shows a different test assembly. Keep on repeats the pulse and assumes fresh hoops each time.",
+    "gaps": [
+      "An integrated design for foil replacement, waste removal and timing over many pulses. The drawing omits the reload system.",
+      "Measurements linking target position, foil convergence, plasma compression and the energy absorbed by the liner during the same pulse.",
+      "An impulse measurement and energy balance that include the magnetic drivers, electrical recovery, propellant use, cooling and nozzle losses."
+    ],
+    "parts": {
+      "206": {
+        "basis": "option",
+        "material": "Metal hoops, including a lithium proposal",
+        "role": "The hoops are consumable material. They would compress the plasma and then supply the mass expelled from the nozzle.",
+        "limit": "Paragraph 0120 discusses lithium in propulsion. Paragraph 0123 describes aluminum in a different example. The model uses a neutral metal finish.",
+        "source": "Fig. 16a · ref. 206 · ¶0114",
+        "paragraph": 118,
+        "sheet": 10
+      },
+      "708": {
+        "basis": "option",
+        "material": "7075 aluminum in a related example",
+        "role": "Three inclined drivers induce currents in the metal hoops. The magnetic interaction would accelerate them toward the throat.",
+        "limit": "Paragraph 0122 discusses aluminum plate for Figure 17. The propulsion drawing leaves conductor construction open.",
+        "source": "Fig. 16a · ref. 708 · ¶0114",
+        "paragraph": 118,
+        "sheet": 10
+      },
+      "1602": {
+        "basis": "effect",
+        "material": "Field-reversed plasma region",
+        "role": "A compact region of plasma carries trapped magnetic flux toward the throat. The design relies on that region remaining coherent during translation.",
+        "limit": "The blue oval shows the intended position. Its brightness does not measure temperature, density or confinement time.",
+        "source": "Fig. 16a · ref. 1602 · ¶0114",
+        "paragraph": 118,
+        "sheet": 10
+      },
+      "1604": {
+        "basis": "unknown",
+        "material": "Thruster wall material unspecified",
+        "role": "The expanded chamber accommodates the metal hoops and provides space for them to collapse toward the moving target.",
+        "limit": "Figure 17 discusses fused silica for another assembly. The flight concept needs its own wall, load and thermal assessment.",
+        "source": "Fig. 16a · ref. 1604 · ¶0114",
+        "paragraph": 118,
+        "sheet": 10
+      },
+      "1606": {
+        "basis": "unknown",
+        "material": "Launch winding metal unspecified",
+        "role": "The inlet windings supply the changing field that transports the plasma target from its formation chamber toward the right.",
+        "limit": "The source leaves the winding cross section, magnetic coupling and current leads unresolved in this schematic.",
+        "source": "Fig. 16a · ref. 1606 · ¶0114",
+        "paragraph": 118,
+        "sheet": 10
+      },
+      "1608": {
+        "basis": "effect",
+        "material": "Narrowest passage",
+        "role": "The plasma slows near the constriction. The metal liner would close around the plasma at approximately the same location.",
+        "limit": "This is a geometric feature. The drawing leaves the clearance for motion, wall erosion and timing errors unresolved.",
+        "source": "Fig. 16b · ref. 1608 · ¶0115",
+        "paragraph": 119,
+        "sheet": 10
+      },
+      "1610": {
+        "basis": "named",
+        "material": "Converging liner metal",
+        "role": "The moving rings appear as curved segments in an axial cut. They must reach the same region as the target while retaining a suitable shape.",
+        "limit": "The smooth convergence is a kinematic illustration. It omits unequal deformation, fragmentation and losses.",
+        "source": "Fig. 16b–c · ref. 1610 · ¶0116",
+        "paragraph": 120,
+        "sheet": 10
+      },
+      "1612": {
+        "basis": "named",
+        "material": "Compressed liner metal",
+        "role": "The converging metal would surround the plasma briefly, compressing the target and receiving its energy.",
+        "limit": "Energy deposition depends on plasma behavior, losses and shell coverage. The flash only identifies the proposed event.",
+        "source": "Fig. 16c · ref. 1612 · ¶0116",
+        "paragraph": 120,
+        "sheet": 10
+      },
+      "1614": {
+        "basis": "unknown",
+        "material": "Auxiliary coil metal unspecified",
+        "role": "An additional coil around the throat would help contain the compressed metal blanket during the proposed heating interval.",
+        "limit": "The patent presents it as optional. The mounting interface, heat transfer and mechanical loads remain unspecified.",
+        "source": "Fig. 16c · ref. 1614 · ¶0116",
+        "paragraph": 120,
+        "sheet": 10
+      },
+      "1616": {
+        "basis": "named",
+        "material": "Vaporized and ionized liner material",
+        "role": "The concept turns the hot blanket into expanding propellant. Charged material would interact with the diverging magnetic field.",
+        "limit": "The drawing supplies no measured impulse or repeated firing record for this assembly. Plume color and speed are illustrative.",
+        "source": "Fig. 16d · ref. 1616 · ¶0117",
+        "paragraph": 121,
+        "sheet": 10
+      },
+      "1618": {
+        "basis": "unknown",
+        "material": "Field winding metal unspecified",
+        "role": "Windings on a widening cone shape the field around the exhaust. The inventors also propose recovering some electrical energy during expansion.",
+        "limit": "The drawing specifies neither the winding stack nor a validated energy-recovery circuit. The amber bands are a visual convention.",
+        "source": "Fig. 16d · ref. 1618 · ¶0117",
+        "paragraph": 121,
+        "sheet": 10
+      },
+      "1620": {
+        "basis": "effect",
+        "material": "Field-guided exhaust aperture",
+        "role": "The magnetic nozzle redirects expanding charged particles into an axial exhaust. The opening identifies the exit plane.",
+        "limit": "Field geometry, plasma detachment and thermal loads would need direct measurement. The dark inner liner is an inferred support surface.",
+        "source": "Fig. 16d · ref. 1620 · ¶0117",
+        "paragraph": 121,
+        "sheet": 10
+      }
+    }
+  },
+  "vera": {
+    "overview": "White and colleagues propose sampling a line of pillars inside parallel plates. Their model predicts a brief voltage when an instrument connects. They report fabrication trials and numerical work. The curve shown here is a prediction.",
+    "reading": "Figure 1 places three horizontal pillars on each pickup spine. Each cell shares the same input. The model enlarges the 4 µm gap relative to the 40 µm walls and combines the circuit with one of the trial fabrication routes. It shows three representative cells.",
+    "gaps": [
+      "Measured gap, pillar alignment, surface roughness and film continuity across the array.",
+      "A complete input circuit with measured leakage, capacitance and switching transients.",
+      "Repeatable blinded comparisons with control structures under matched electrical and thermal conditions."
+    ],
+    "parts": {
+      "1": {
+        "basis": "option",
+        "material": "Printed SU-8 2025 polymer in one trial",
+        "role": "A square wall sets the first boundary. The study describes a target side length of about 40 µm.",
+        "limit": "The printed structures are test samples. The publication leaves the final array dimensions and plate thickness open.",
+        "source": "Fig. 1 and Section 1 · printed walls",
+        "paragraph": 1,
+        "sheet": 0
+      },
+      "2": {
+        "basis": "option",
+        "material": "Printed SU-8 or an etched wafer structure",
+        "role": "This grounded wall faces the first across a nominal 4 µm gap. Removing part of it reveals the three stacked rods.",
+        "limit": "The authors also report a separate etched trial without finished pillars. These manufacturing routes are distinct.",
+        "source": "Figs. 1–2 · opposed plates",
+        "paragraph": 3,
+        "sheet": 0
+      },
+      "3": {
+        "basis": "named",
+        "material": "Silver on the cured print",
+        "role": "The printed trial uses a silver coating to create conducting surfaces over the cured polymer.",
+        "limit": "The drawing omits film thickness and electrical continuity data. The cutaway exaggerates the edge of the film.",
+        "source": "Section 1 · plating before Fig. 2",
+        "paragraph": 5,
+        "sheet": 0
+      },
+      "4": {
+        "basis": "option",
+        "material": "Possible silver-coated polymer",
+        "role": "Three horizontal rods sit between the wall faces. The paper gives an expected diameter of about 1 µm.",
+        "limit": "The finish represents the printed trial route. The paper examines whether the pillars themselves disturb the distribution being probed.",
+        "source": "Fig. 1 · mid-plane pillars",
+        "paragraph": 7,
+        "sheet": 0
+      },
+      "5": {
+        "basis": "unknown",
+        "material": "Pickup connection unspecified",
+        "role": "The upright spine connects the three rods in a set. It remains isolated from the grounded walls.",
+        "limit": "The drawing gives the topology. Joining process, contact resistance and parasitic coupling remain open.",
+        "source": "Fig. 1 · pillar channel",
+        "paragraph": 9,
+        "sheet": 0
+      },
+      "6": {
+        "basis": "unknown",
+        "material": "Carrier insulation unspecified",
+        "role": "A modeled platform supports three representative cavities and separates the ground contacts from a backing layer.",
+        "limit": "The authors describe wafer trials but leave the final support package open. Its pads and dimensions are illustrative.",
+        "source": "Fig. 1 · modeled carrier",
+        "paragraph": 11,
+        "sheet": 0
+      },
+      "7": {
+        "basis": "unknown",
+        "material": "Ground conductor unspecified",
+        "role": "The front rail connects the six wall electrodes to one instrument reference.",
+        "limit": "The paper shows individual ground symbols. Trace resistance, capacitance and the actual current return path remain unresolved.",
+        "source": "Fig. 1 · ground symbols",
+        "paragraph": 13,
+        "sheet": 0
+      },
+      "8": {
+        "basis": "unknown",
+        "material": "Signal bus conductor unspecified",
+        "role": "A common line links each pillar channel to the high-impedance input. The upper bar represents this line.",
+        "limit": "Its shape and thickness are illustrative. Additional cells change both the signal path and the input capacitance.",
+        "source": "Fig. 1 · array connections",
+        "paragraph": 15,
+        "sheet": 0
+      },
+      "9": {
+        "basis": "unknown",
+        "material": "Cable conductors unspecified",
+        "role": "The signal lead and modeled return carry the measurement to the scope. Highlights identify their routes.",
+        "limit": "The drawing gives no cable length, dielectric, shielding or switching arrangement. Any of these could affect a transient.",
+        "source": "Fig. 1 · scope connection",
+        "paragraph": 17,
+        "sheet": 0
+      },
+      "10": {
+        "basis": "unknown",
+        "material": "Scope enclosure unspecified",
+        "role": "A high-impedance oscilloscope would display a transient on connection. The sweep illustrates the proposed response.",
+        "limit": "The paper gives a prediction for the illustrated gap. Establishing a signal requires controls for contact potentials, pickup and charging.",
+        "source": "Section 1 and Fig. 1 · oscilloscope",
+        "paragraph": 19,
+        "sheet": 0
+      }
+    }
+  },
+  "davis": {
+    "overview": "Davis and Puthoff propose using an optical resonator to generate squeezed light. A mirror system would then attempt to steer brief intervals of differing field energy density into separate paths. Their drawing shows a proposal.",
+    "reading": "Read Figure 3 from left to right. The crystal and coatings follow the text on p. 1368. The mirror blades follow the radial sketch. The bench and drive are illustrative. Colored markers replay the authors’ hypothesis without simulating a quantum state.",
+    "gaps": [
+      "Optical spectra, nonlinear coupling, end-surface reflectivity and measured squeezing.",
+      "A credible timing model showing how steering could resolve intervals on a femtosecond scale.",
+      "Independent measurements of the local field and the energy balance of the full apparatus."
+    ],
+    "parts": {
+      "1": {
+        "basis": "unknown",
+        "material": "Laser gain medium unspecified",
+        "role": "The source would supply short pump pulses to the resonator. One illustrated head represents the array described in the text.",
+        "limit": "The drawing gives no gain medium, tuned spectrum or demonstrated coupling to this crystal.",
+        "source": "p. 1368 and Fig. 3 · laser",
+        "paragraph": 1,
+        "sheet": 0
+      },
+      "2": {
+        "basis": "unknown",
+        "material": "Output collar material unspecified",
+        "role": "A modeled port locates the common optical axis between the laser and the resonator.",
+        "limit": "The drawing combines source and resonator into one symbol. The separate housing and collar illustrate their relationship.",
+        "source": "Fig. 3 · modeled source output",
+        "paragraph": 3,
+        "sheet": 0
+      },
+      "3": {
+        "basis": "named",
+        "material": "Lithium niobate crystal",
+        "role": "The cylindrical resonator uses nonlinear optical response to couple the pump to a lower-frequency field.",
+        "limit": "The proposed setup gives no demonstrated squeezing level. Cut surfaces and violet tint serve only to identify the crystal.",
+        "source": "p. 1368 · nonlinear resonator",
+        "paragraph": 5,
+        "sheet": 0
+      },
+      "4": {
+        "basis": "named",
+        "material": "Silvered crystal end",
+        "role": "The rounded coating represents a reflective cavity boundary at the pump end of the cylinder.",
+        "limit": "The source omits the optical transmission needed to admit the pump. The thickness and sag are illustrative.",
+        "source": "p. 1368 · rounded input end",
+        "paragraph": 7,
+        "sheet": 0
+      },
+      "5": {
+        "basis": "named",
+        "material": "Silvered crystal end",
+        "role": "The far end would return light into the resonator while allowing the desired output to reach the mirrors.",
+        "limit": "A reflective end still requires a defined way to extract light. The paper supplies no measured output spectrum or transmission.",
+        "source": "p. 1368 · output end",
+        "paragraph": 9,
+        "sheet": 0
+      },
+      "6": {
+        "basis": "unknown",
+        "material": "Optical fixture alloy unspecified",
+        "role": "Two retaining bands and a saddle illustrate a mount for the crystal.",
+        "limit": "Contact stress and temperature can alter optical behavior. Neither the supports nor their loads are specified.",
+        "source": "Fig. 3 · modeled cavity support",
+        "paragraph": 11,
+        "sheet": 0
+      },
+      "7": {
+        "basis": "unknown",
+        "material": "Mirror coating unspecified",
+        "role": "Rotating reflective faces would attempt to steer successive parts of the field toward different paths.",
+        "limit": "The sketch exaggerates the angular split. The paper gives no experimental verification of energy sorting.",
+        "source": "pp. 1368–69 and Fig. 3 · mirrors",
+        "paragraph": 13,
+        "sheet": 0
+      },
+      "8": {
+        "basis": "unknown",
+        "material": "Spindle material unspecified",
+        "role": "The spindle sets an axis for the mirror assembly in a mechanical interpretation of Figure 3.",
+        "limit": "The bearing, mass distribution and attainable speed are unknown. The graphic cannot establish mechanical feasibility.",
+        "source": "Fig. 3 · modeled spindle",
+        "paragraph": 15,
+        "sheet": 0
+      },
+      "9": {
+        "basis": "unknown",
+        "material": "Post material unspecified",
+        "role": "The visible posts set the optical height. A support behind the redirector carries the illustrated drive case.",
+        "limit": "Alignment, thermal drift, vibration and synchronization limits remain open. The posts and drive are modeling choices.",
+        "source": "Fig. 3 · modeled supports",
+        "paragraph": 17,
+        "sheet": 0
+      },
+      "10": {
+        "basis": "unknown",
+        "material": "Bench surface unspecified",
+        "role": "The table provides one alignment reference for the illustrated source, crystal and rotating assembly.",
+        "limit": "Figure 3 omits a table. The visual mounting grid and feet carry no dimensional or isolation specification.",
+        "source": "Fig. 3 · modeled optical table",
+        "paragraph": 19,
+        "sheet": 0
+      }
+    }
+  },
+  "rueda": {
+    "overview": "Rueda and Haisch propose weighing a cold, closed microwave resonator and comparing it with its separated walls. They predict a mass excess for the assembled cavity. Their paper presents an idealized test without a reported measurement.",
+    "reading": "The paper describes a rectangular cavity and a precision balance. The model adds a removable lid, six faces, a pan and a status display. The luminous mesh illustrates a mode. It is invisible in a real cavity.",
+    "gaps": [
+      "Internal dimensions, surface losses and a material model for the conducting walls at low temperature.",
+      "A weighing protocol controlling temperature, adsorbed gas, handling, static charge and all added fasteners.",
+      "A quantitative prediction with a defensible frequency cutoff, an uncertainty budget and independent controls for conventional energy changes."
+    ],
+    "parts": {
+      "1": {
+        "basis": "named",
+        "material": "Conducting metal, grade unspecified",
+        "role": "Completes the conducting enclosure in the first weighing.",
+        "limit": "The paper gives no joint geometry. Screw heads and the metallic finish are illustrative.",
+        "source": "Rueda & Haisch · p. 9",
+        "paragraph": 1,
+        "sheet": 0
+      },
+      "2": {
+        "basis": "named",
+        "material": "Conducting metal, grade unspecified",
+        "role": "Sets one boundary of the resonant volume opposite the front conductor.",
+        "limit": "Surface resistivity and the finish at low temperature remain unspecified.",
+        "source": "Mode discussion · pp. 8–9",
+        "paragraph": 3,
+        "sheet": 0
+      },
+      "3": {
+        "basis": "named",
+        "material": "Conducting metal, grade unspecified",
+        "role": "Two end faces bound the longest dimension of this idealized rectangular cavity.",
+        "limit": "No dimensions or tolerances appear in the test proposal.",
+        "source": "Rueda & Haisch · p. 9",
+        "paragraph": 5,
+        "sheet": 0
+      },
+      "4": {
+        "basis": "named",
+        "material": "Conducting metal, grade unspecified",
+        "role": "Closes the front of the resonator. Its displayed opening exposes the mode pattern.",
+        "limit": "The full closed cavity is the object in the first weighing. A permanent viewing slot would change its modes.",
+        "source": "Rueda & Haisch · p. 9",
+        "paragraph": 7,
+        "sheet": 0
+      },
+      "5": {
+        "basis": "named",
+        "material": "Conducting metal, grade unspecified",
+        "role": "Completes the lower boundary and rests on the instrument.",
+        "limit": "A real comparison would need to control contact stress, thermal gradients and surface films.",
+        "source": "Rueda & Haisch · p. 9",
+        "paragraph": 9,
+        "sheet": 0
+      },
+      "6": {
+        "basis": "effect",
+        "material": "Electromagnetic cavity mode",
+        "role": "The conducting boundaries restrict possible field patterns. Color encodes the phase of one example.",
+        "limit": "The picture omits most modes. A classical oscillating mesh cannot show the quantum vacuum directly.",
+        "source": "Eqs. 15–21 · pp. 8–9",
+        "paragraph": 11,
+        "sheet": 0
+      },
+      "7": {
+        "basis": "unknown",
+        "material": "Weighing platform",
+        "role": "Supports the complete cavity and then each wall in a matched sequence.",
+        "limit": "The instrument must account for handling and contamination between weighings.",
+        "source": "Rueda & Haisch · p. 9",
+        "paragraph": 13,
+        "sheet": 0
+      },
+      "8": {
+        "basis": "unknown",
+        "material": "Load transfer member",
+        "role": "Carries force to the weighing mechanism inside the case.",
+        "limit": "The transfer stiffness, temperature dependence and sensing principle need definition.",
+        "source": "Rueda & Haisch · p. 9",
+        "paragraph": 15,
+        "sheet": 0
+      },
+      "9": {
+        "basis": "unknown",
+        "material": "Comparator housing",
+        "role": "Separates the measuring element from the support bed.",
+        "limit": "The rendering omits the cryogenic environment and the balance internals. The housing is illustrative.",
+        "source": "Rueda & Haisch · p. 9",
+        "paragraph": 17,
+        "sheet": 0
+      },
+      "10": {
+        "basis": "unknown",
+        "material": "Readout electronics carrier",
+        "role": "Reports which step the animation is illustrating.",
+        "limit": "This display gives no mass reading. A measurement would require calibration and a separate uncertainty analysis.",
+        "source": "Test limits · pp. 9–10",
+        "paragraph": 19,
+        "sheet": 0
+      }
+    }
   }
 };

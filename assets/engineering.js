@@ -30,6 +30,12 @@
   }
   function sourceLinks() {
     const {filing,post,image} = info;
+    if (filing?.study) {
+      const d=window.PAIS[filing.gp];
+      return '<button data-act="read" data-doc="'+filing.gp+'" data-tab="drawings">Diagrams '+open+'</button>'+
+        '<button data-act="read" data-doc="'+filing.gp+'" data-tab="description">Notes '+open+'</button>'+
+        '<a target="_blank" rel="noopener" href="'+esc(d.figs[0])+'">Source '+open+'</a>';
+    }
     if (filing) {
       return '<button data-act="read" data-doc="' + filing.gp + '" data-tab="drawings">Drawings ' + open + '</button>' +
         '<button data-act="read" data-doc="' + filing.gp + '" data-tab="claims">Claims ' + open + '</button>' +
@@ -57,7 +63,7 @@
   function citation(r) {
     if (info.filing) {
       return '<button class="ref-cite" data-paragraph="' + r.paragraph + '" title="Open the corresponding passage in the description">' +
-        '<span>Read passage · ' + esc(r.source) + '</span>' + open + '</button>';
+        '<span>' + (info.filing.study ? 'Source notes' : 'Read passage') + ' · ' + esc(r.source) + '</span>' + open + '</button>';
     }
     if (!info.post) return '<button class="ref-cite" data-illustration>' + esc(r.source) + open + '</button>';
     // Display the relevant area of the intact original. No additional images to download.
@@ -140,12 +146,12 @@
     const choices = ['A','B'];
     const cols = ['Concept','Source','Ref','Entry','Material or medium','Evidence','Proposed role','Unresolved details','Source location','Source link','Reference link','Scope',
       ...choices.flatMap(k => ['Suggestion ' + k, 'Rationale ' + k, 'Limitation ' + k, 'Property source ' + k]), 'Component details'];
-    const doc = info.filing ? info.library + '/pdf/' + info.filing.gp + '.pdf' : info.post ? sourceImage(info) : '?exhibit=reactor&viz=bp';
+    const doc = info.filing?.study ? window.PAIS[info.filing.gp].src : info.filing ? info.library + '/pdf/' + info.filing.gp + '.pdf' : info.post ? sourceImage(info) : '?exhibit=reactor&viz=bp';
     const href = new URL(doc, location.href).href;
     const data = rows.map(p => {
       const r = p.record;
       const link = new URL('?exhibit=' + info.name + '&details=' + encodeURIComponent(p.n), location.href);
-      return [info.title,info.id,p.n,p.name,r.material,basis[r.basis],r.role,r.limit,r.source,href,link.href,
+      return [info.title,info.id,p.n,p.name,r.material,basis[r.basis],r.role,r.limit,r.source,info.filing?.study ? window.PAIS[info.filing.gp].figs[r.sheet] : href,link.href,
         'Concept reference only. No fabrication scale or verified performance. Material suggestions are unverified for this design.',
         ...choices.flatMap((_,i) => {
           const idea = p.ideas[i];
@@ -172,7 +178,7 @@
     const explicit = rows.findIndex(p => p.n === number || p.extras.some(part => part.n === number));
     const first = rows.findIndex(p => p.record.basis !== 'effect');
     const selected = explicit < 0 ? Math.max(0, first) : explicit;
-    const type = info.filing ? (info.filing.gp.endsWith('A1') ? 'Application · ' : 'Patent · ') : '';
+    const type = info.filing?.study ? 'Study · ' : info.filing ? (info.filing.gp.endsWith('A1') ? 'Application · ' : 'Patent · ') : '';
     dialog.innerHTML = '<header class="ref-top"><div><div class="ref-kicker">Engineering reference <span>' + type + esc(info.id) + '</span></div>' +
       '<h2 id="ref-title">' + esc(info.title) + '</h2></div>' +
       '<a class="guide-pdf" href="engineering/' + info.key + '.pdf" download aria-label="Download illustrated engineering guide PDF" title="Download illustrated engineering guide">' +

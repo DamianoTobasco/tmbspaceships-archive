@@ -1,5 +1,5 @@
-Advanced Physics • Four US grants and one international application
-Text and images from Google Patents. WO2007082324A1 has a German original PDF. Its drawings are the corresponding full PDF pages and its searchable text uses the Google Patents translation. Consult the PDF for equations and original typesetting.
+Advanced Physics • Six US grants, one international application and four research studies
+Patent text and images from Google Patents. Research reading notes and diagrams by TMB Archive, with links to the original publications. WO2007082324A1 has a German original PDF. Its drawings are the corresponding full PDF pages and its searchable text uses the Google Patents translation. Consult the PDF for equations and original typesetting.
 
 SHA256    size (bytes)    file   source
 251c5bb5d7a014d9543053a2b3ad416487638dabc7c9a0c447af830cfb8756ff     81225  fig/US6960975B1-0.png  https://patentimages.storage.googleapis.com/07/6e/9b/98ecc34686de4b/US06960975-20051101-D00000.png
@@ -65,3 +65,45 @@ b20a27b05ee13360d198671cf19bdd90b07f0c6db1eeb79620a36b679f893317     85816  fig/
 3da5021c6e22f6b80af266573729289b4b98b5ca176928e0a6452ba54e8eb34d     24180  fig/US9947420B2-14.png  https://patentimages.storage.googleapis.com/2b/c9/f8/99c88163240fa1/US09947420-20180417-D00014.png
 152a82dbf5f2673e83161b620345e2572562a56f0f05abad6b92037e090c1e4c   2743517  pdf/US9947420B2.pdf  https://patentimages.storage.googleapis.com/87/d2/22/5ffad5c3d81d1e/US9947420.pdf
 ef56ebeabff72929284dc0457ac0c38ea6b5980add07877bf143ad0cf326bfb9     69868  text/US9947420B2.txt  https://patents.google.com/patent/US9947420B2/en
+6a505d671c326218eefe496b8b6d26dfd58f40296a638f2182a6ce397fbe2947     18738  fig/US6891911B2-0.png  https://patentimages.storage.googleapis.com/1b/a0/c9/d19ccf4e715dea/US06891911-20050510-D00000.png
+a6cdf7478b01e5775c3bb81cb89802b73688e308ca49eaa1e2dc878b7a0bcd19     22765  fig/US6891911B2-1.png  https://patentimages.storage.googleapis.com/78/4c/e1/3bb11620a5af89/US06891911-20050510-D00001.png
+4c3896e340e0d97fcef1281f29d268bad9349a941708da267920369c24ccaafe     23917  fig/US6891911B2-2.png  https://patentimages.storage.googleapis.com/aa/97/70/b31cfac2396b92/US06891911-20050510-D00002.png
+530825743f12e9cc18395fe84a9373860a1a53217c1ab9214b46701baad8c5e8     51646  fig/US6891911B2-3.png  https://patentimages.storage.googleapis.com/87/f8/13/7b657033f21144/US06891911-20050510-D00003.png
+8451feab575e41407530688331bb3e4d0d58c3248dea0cfac8240aed31bd4aa9     28839  fig/US6891911B2-4.png  https://patentimages.storage.googleapis.com/72/9c/39/dcbbfe7107e6a9/US06891911-20050510-D00004.png
+958ce71fcad6d2f67d2952a557b621b7a60a85009cc30e9423f649ee0b475b38     21254  fig/US6891911B2-5.png  https://patentimages.storage.googleapis.com/3c/00/6f/5b7236f86969df/US06891911-20050510-D00005.png
+cda4f181b75d825410e69be12cda19405527cb69584ad55d17ddb5b8d638ac4f     34917  fig/US6891911B2-6.png  https://patentimages.storage.googleapis.com/12/b2/23/e2f09dc101ff79/US06891911-20050510-D00006.png
+e783b3226aa32bb634e7094d65a84ec22b8b4e92f1720a12a559f6ca30444197     29454  fig/US6891911B2-7.png  https://patentimages.storage.googleapis.com/d8/33/a3/bd2d4564b1cc93/US06891911-20050510-D00007.png
+6fb37a5c8df9f6fec1e85a5cd1016200ceb56c4974db6b51746d1bf2af81fd8a     37909  fig/US6891911B2-8.png  https://patentimages.storage.googleapis.com/ba/de/bf/268224b2302a4f/US06891911-20050510-D00008.png
+88658dbd265d0122893f1c16d805d35dc27550261aec6e8f1f04cd6d045bef25     18759  fig/US6891911B2-9.png  https://patentimages.storage.googleapis.com/7e/56/21/ecc5f7ca820017/US06891911-20050510-D00009.png
+2e11aaa45ce1ee2f73f68784f04df68f782ac166b041ae69b72ed2e1da3c68b4     26389  fig/US6891911B2-10.png  https://patentimages.storage.googleapis.com/29/a4/82/149ada7a01807b/US06891911-20050510-D00010.png
+fbc08e1ea29982d0ea550cd837dff8c1ff02fcc57c92afabd2007c2922fd7611     21805  fig/US6891911B2-11.png  https://patentimages.storage.googleapis.com/b4/b9/d8/558a6a254c4859/US06891911-20050510-D00011.png
+0eafe0a446d78b4d737b809f7ff4b1c0c347d59e4b9f53a69c15ad0897db4ad8     22715  fig/US6891911B2-12.png  https://patentimages.storage.googleapis.com/ea/24/8c/d754dc2694ee37/US06891911-20050510-D00012.png
+85fca826d93548fbc7cfa405e49673a41645b52b42cc0a86be243d00b2759fd4     22443  fig/US6891911B2-13.png  https://patentimages.storage.googleapis.com/3c/b0/e9/997a9699366b7f/US06891911-20050510-D00013.png
+f835863337cbb41e6c3fa3ff6a73dd53d16765604b690ed0deb27590b1185dcf     33461  fig/US6891911B2-14.png  https://patentimages.storage.googleapis.com/99/24/1a/b31c85bd0f0e7b/US06891911-20050510-D00014.png
+73057726a1a426373ef0db7589b8e287cd6fca0aea450d296a080d2c68a25142     22316  fig/US6891911B2-15.png  https://patentimages.storage.googleapis.com/26/47/28/2916adb4266f95/US06891911-20050510-D00015.png
+3fdfba53054e51974f0033055f97535c848d2040bb81a5ca43a2c9d40055dae7     19346  fig/US6891911B2-16.png  https://patentimages.storage.googleapis.com/1b/70/0d/47cf324f755022/US06891911-20050510-D00016.png
+8cf091458862b1e6e0c8ab947f84133714d03922306c0d39d836abe0efca6f11   3176301  pdf/US6891911B2.pdf  https://patentimages.storage.googleapis.com/1e/d1/15/05cedc91f47c37/US6891911.pdf
+ecc8fab630b49e3a6af18bb9242ed9d1e5a7ab01e2a99e3a2b4e9014ac7bbe4d    126400  text/US6891911B2.txt  https://patents.google.com/patent/US6891911B2/en
+fa49ebfeadda28ad8d282c989ed4dfd26bb5b30a23832ec398e790d006fa2e72     55807  fig/US9082516B2-0.png  https://patentimages.storage.googleapis.com/bf/ea/87/d764cdf677e5de/US09082516-20150714-D00000.png
+f1675a8cc46fc0252b017965823a6ef00eab027f020fe197e0f2464d61ca9413    232646  fig/US9082516B2-1.png  https://patentimages.storage.googleapis.com/9c/5c/87/fad00ca7aa67ce/US09082516-20150714-D00001.png
+85f50591dae676a5eb01b192fe8edf7df2954094ed90a2b62d6c465c5db8fb93    262902  fig/US9082516B2-2.png  https://patentimages.storage.googleapis.com/ac/d2/53/73146eef28fd48/US09082516-20150714-D00002.png
+01ab28fc0e4a6ef76d5c9ae4d7051ef85f3b3e255800fe84963a89800ed72dcc     32208  fig/US9082516B2-3.png  https://patentimages.storage.googleapis.com/44/72/4a/24cb286e60dd46/US09082516-20150714-D00003.png
+ab09c171d4b59fa88631e482b08f8f47617187107fff3a8a0974a0025ed54f8c     41410  fig/US9082516B2-4.png  https://patentimages.storage.googleapis.com/d2/51/45/baa40303a305b6/US09082516-20150714-D00004.png
+fb448c8c6505fe2f7f654e93f8be895c84957fa1843ff1302fd33d5b98396cc6    188320  fig/US9082516B2-5.png  https://patentimages.storage.googleapis.com/9d/bb/44/c60734b3df291c/US09082516-20150714-D00005.png
+c61fdd002049ffcb5104b68a2f131a7519b20ee77f24f8c643627469f064221a    239139  fig/US9082516B2-6.png  https://patentimages.storage.googleapis.com/05/96/fd/07d0e257788d22/US09082516-20150714-D00006.png
+ced7b541531f526eeed65f86beaa8c8947ef4c365b8fb6b4098067a695a5ba89     63149  fig/US9082516B2-7.png  https://patentimages.storage.googleapis.com/e5/11/22/d44697c7fbb98c/US09082516-20150714-D00007.png
+ad7944173a9c758054e1ad76262dba150ce5c8ab67d322194b5bfb41224bcb04    217549  fig/US9082516B2-8.png  https://patentimages.storage.googleapis.com/0f/5b/3d/0422dc8e37cfbc/US09082516-20150714-D00008.png
+2436178e5c0064ed0da2fe8ec47180b1a74b5854532e9059b3a1ff1a0a6820c2    216560  fig/US9082516B2-9.png  https://patentimages.storage.googleapis.com/b1/63/57/9f634d1fca1459/US09082516-20150714-D00009.png
+27e46a63938934084d1f12711c7b26a87f7b6d146193b0b51483e2e67a700f59     57388  fig/US9082516B2-10.png  https://patentimages.storage.googleapis.com/cc/ac/23/6bffef55a465c4/US09082516-20150714-D00010.png
+72602009aec555834b53ab97b12c3b40c5cc3abfe8d53b53aef010ac7e946419    370361  fig/US9082516B2-11.png  https://patentimages.storage.googleapis.com/f1/08/36/79d5b35f8560e3/US09082516-20150714-D00011.png
+268c9c3dfd9c01c376d7f271db7f0e2cd64fed0b86d3c271d308e08a4587d83f     81514  fig/US9082516B2-12.png  https://patentimages.storage.googleapis.com/3d/9c/17/0875795f295876/US09082516-20150714-D00012.png
+e69268edfe824e26e0506803f2a989e470db37442073a9c36c6f0fbfdb916ad0    104799  fig/US9082516B2-13.png  https://patentimages.storage.googleapis.com/17/b7/c4/4de139b6be7009/US09082516-20150714-D00013.png
+d0324c08f858b22b225227607d4e149039afd736d831ef9fe877b6630ea5aa78   4117921  pdf/US9082516B2.pdf  https://patentimages.storage.googleapis.com/9c/22/5f/8e312cd939872c/US9082516.pdf
+b7bb4aa19191564cdb1015546b45f91928fbd1f2331c465650ff2b90265ae1c6     94672  text/US9082516B2.txt  https://patents.google.com/patent/US9082516B2/en
+15872fe3321897be9422f4edb985fed180cbc1d4d6c640c17c3dbd1c6fb9ec24    179585  fig/DFD2019-0.png  https://ntrs.nasa.gov/api/citations/20190031807/downloads/20190031807.pdf#page=9
+32909e141fb66e6c6673de494979c1f0fa2227fc0466a243b01c38878680eb40    153257  fig/DFD2019-1.png  https://ntrs.nasa.gov/api/citations/20190031807/downloads/20190031807.pdf#page=93
+e8cdbf6b30fcfab224328777e5505b4b6dcdf8b77176b58f4fe4e902bff6b116    152824  fig/DFD2019-2.png  https://ntrs.nasa.gov/api/citations/20190031807/downloads/20190031807.pdf#page=12
+68b055bebf983a6aadcb8eb79b394077b4bc97c55e7133d78117966895e9e342    147944  fig/DFD2019-3.png  https://ntrs.nasa.gov/api/citations/20190031807/downloads/20190031807.pdf#page=41
+5d0cbe3b408ba3aca0e12b69a108bc68f7163d462cee967ccb784397d517222a    178630  fig/EPJC2021-0.png  https://link.springer.com/content/pdf/10.1140/epjc/s10052-021-09484-z.pdf#page=2
+44b320ccb2c2a13d922363ba40afbe1f096d0201b964cf9072160d771f4b6468    232067  fig/STAIF2006-0.png  https://www.earthtech.org/publications/davis_STAIF_conference_1.pdf#page=8
+a6077911d139f8c7570fdc60351c3a11492147475ee3c39d85fee7beec506e0c    151396  fig/RH2005-0.png  https://arxiv.org/pdf/gr-qc/0504061#page=9

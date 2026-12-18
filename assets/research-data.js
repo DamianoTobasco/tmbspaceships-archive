@@ -305,5 +305,124 @@ window.ResearchData = {
     ],
     "conjecture": "McGuire proposes combining two suspended coils with a central ring, outer coils and end mirrors. Particles would circulate between the wells with limited leakage at the ends.",
     "evidence": "Measure losses at the two ends, the internal shields and their supports. Compare recoverable power against all heating, magnet, cooling and fuel-system inputs for the same operating interval."
+  },
+  "cohen": {
+    "question": "Can a flowing plasma turn fusion energy into useful thrust?",
+    "established": [
+      {
+        "text": "In a field-reversed configuration a circulating plasma current reverses the axial magnetic field in the core. A closed set of field lines can then form inside a wider region of open lines.",
+        "source": "Princeton Plasma Physics Laboratory · PFRC concept",
+        "url": "https://www.pppl.gov/Princeton-Field-Reversed-Configuration"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Princeton reported electron heating in PFRC-2. With seed plasma present, a hydrogen puff raised downstream pressure by about 40% in 5 ms. Without plasma the rise was about 6% over hundreds of milliseconds. The team measured transport. Thrust remains unverified.",
+        "source": "NIAC Phase II report · pp. 13–14 and 54–55",
+        "url": "https://ntrs.nasa.gov/api/citations/20190031807/downloads/20190031807.pdf#page=55"
+      }
+    ],
+    "conjecture": "A sustained deuterium and helium-3 core would transfer energy to the passing plasma. Its exhaust would propel the spacecraft, while recovered wall heat would help power the engine.",
+    "evidence": "Measure net thrust, exhaust composition, heat and electrical power during the same sustained run. The 2019 mission study estimates performance. It does not report a flight engine test."
+  },
+  "rostoker": {
+    "question": "Can a circulating plasma reverse the central field and stay confined?",
+    "established": [
+      {
+        "text": "Magnetic fields bend charged-particle paths. Plasma confinement depends on energy losses and stability as well as the shape of the magnetic field.",
+        "source": "US Department of Energy · Plasma confinement",
+        "url": "https://www.energy.gov/science/doe-explainsplasma-confinement"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Figure 30 reports probe signals during a brief betatron experiment. The authors describe field reversal with background plasma and a central coil. The tangential beam system shown here is a separate proposed configuration.",
+        "source": "Rostoker et al. · Experimental account",
+        "url": "https://patents.google.com/patent/US6891911B2/en"
+      },
+      {
+        "text": "Researchers sustained a field-reversed plasma in C-2W using neutral beams and active controls. C-2W has different hardware and a different formation sequence.",
+        "source": "TAE Team · Nuclear Fusion",
+        "url": "https://doi.org/10.1088/1741-4326/ad4536"
+      }
+    ],
+    "conjecture": "The inventors propose combining tangential injection with betatron acceleration. The ring current would shape a magnetic configuration intended to retain energetic ions.",
+    "evidence": "Compare magnetic probe signals inside and outside the current layer. Track losses, density and lifetime with the beam present. A power claim also needs a complete accounting of energy in and out."
+  },
+  "slough": {
+    "question": "Could a collapsing liner also supply useful exhaust?",
+    "established": [
+      {
+        "text": "Magnetic fields change the trajectories of charged particles. Guiding an expanding plasma also requires control of losses at the edges of the field.",
+        "source": "US Department of Energy · Plasma confinement",
+        "url": "https://www.energy.gov/science/doe-explainsplasma-confinement"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "A NASA project report describes a University of Washington test facility and measurements of liner motion, convergence and magnetic compression. The team studied spacecraft integration separately.",
+        "source": "NASA · Fusion Driven Rocket report",
+        "url": "https://ntrs.nasa.gov/citations/20190001178"
+      }
+    ],
+    "conjecture": "Slough proposes compressing a moving plasma target inside converging metal hoops. The resulting hot metal would provide the exhaust. The magnetic circuit could recover some energy during expansion.",
+    "evidence": "Measure compression, fusion yield, energy deposited in the liner and directed impulse in one experiment. Repeated pulses would also need reliable liner replacement and a full electrical and thermal balance."
+  },
+  "vera": {
+    "question": "Would the pillars produce a repeatable voltage pulse on connection?",
+    "established": [
+      {
+        "text": "Casimir forces depend on the surfaces and their geometry. Patterning a metal surface can alter the measured attraction.",
+        "source": "Intravaia et al. · Structured metal surfaces",
+        "url": "https://www.nature.com/articles/ncomms3515"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Zou and colleagues measured a Casimir force gradient between structures on a silicon chip. Their readout measured mechanical motion. A voltage transient on a pillar array is a different observable.",
+        "source": "Zou et al. · Silicon chip experiment",
+        "url": "https://www.nature.com/articles/ncomms2842"
+      }
+    ],
+    "conjecture": "The authors predict a brief electrical response from the central pillars. A separate numerical comparison with a warp metric does not establish a gravitational field.",
+    "evidence": "Compare matched structures with and without pillars. Monitor contact potentials, instrument loading, temperature and switch transients. Seek independent replication with calibrated electrical controls."
+  },
+  "davis": {
+    "question": "Can a mirror sort alternating intervals in a squeezed optical field?",
+    "established": [
+      {
+        "text": "Squeezing reduces fluctuations in one component of an optical field at the expense of increased uncertainty in the conjugate component. LIGO uses this tradeoff to improve detection.",
+        "source": "LIGO · Quantum squeezing",
+        "url": "https://www.ligo.caltech.edu/news/ligo20231023"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Chen and colleagues demonstrated quadrature squeezing in thin-film lithium niobate. Their experiment used a different geometry and measured field fluctuations.",
+        "source": "Chen et al. · Lithium niobate optics",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35290350/"
+      }
+    ],
+    "conjecture": "The paper proposes sorting intervals of field energy above and below a vacuum reference. Establishing optical squeezing alone cannot demonstrate spatial separation of those intervals.",
+    "evidence": "A test would require time-resolved field measurements in each path, an independently calibrated reference and a complete accounting of input, losses and output. The mirror timing must also be demonstrated."
+  },
+  "rueda": {
+    "question": "Would a cold resonator weigh more with its walls assembled?",
+    "established": [
+      {
+        "text": "Vacuum weighing removes the ordinary air buoyancy correction. Changes in surface films and adsorbed water can still alter the mass being compared.",
+        "source": "NIST · Vacuum mass metrology",
+        "url": "https://www.nist.gov/publications/vacuum-technology-considerations-mass-metrology"
+      }
+    ],
+    "experimental": [
+      {
+        "text": "Reagor and colleagues measured microwave photon lifetimes in aluminum cavities at millikelvin temperatures. Their measurement concerns energy storage and loss. It does not test a change in weight on disassembly.",
+        "source": "Reagor et al. · Microwave cavity measurements",
+        "url": "https://arxiv.org/abs/1302.4408"
+      }
+    ],
+    "conjecture": "Rueda and Haisch predict an extra contribution from vacuum modes in an assembled resonator. Its interpretation depends on the full energy accounting for the walls, fields and their interactions.",
+    "evidence": "Compare reversible assembly cycles with matched control pieces. Record thermal changes, gas adsorption, surface charge and joint energy. Establish the sensitivity independently before interpreting any residual mass difference."
   }
 };

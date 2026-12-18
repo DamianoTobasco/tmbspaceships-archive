@@ -242,6 +242,14 @@ window.MaterialIdeas = {
     "cfrClamp": {
       "label": "F4E · First wall prototype",
       "url": "https://fusionforenergy.europa.eu/news/f4e-signs-contracts-for-the-blanket-first-wall-full-scale-prototype/"
+    },
+    "dvLaser": {
+      "label": "Meng et al. · Short-pulse lasers",
+      "url": "https://opg.optica.org/josab/abstract.cfm?uri=josab-35-5-967"
+    },
+    "dvMirror": {
+      "label": "Edmund Optics · Mirror coatings",
+      "url": "https://www.edmundoptics.com.au/knowledge-center/application-notes/optics/metallic-mirror-coatings/"
     }
   },
   "parts": {
@@ -1364,6 +1372,438 @@ window.MaterialIdeas = {
           "reason": "An option for a conductive support at the hot attachment, by analogy with the layered wall prototype for ITER.",
           "limit": "Its performance as a loaded support would need separate mechanical and fatigue tests.",
           "source": "cfrClamp"
+        }
+      ]
+    },
+    "cohen": {
+      "3": [
+        {
+          "name": "High-purity alumina",
+          "reason": "For an electrically isolated port, a ceramic spacer would separate the feed hardware from the vessel.",
+          "limit": "A brittle joint must tolerate expansion and remain vacuum tight. The injector method is unknown.",
+          "source": "pumpAlumina"
+        },
+        {
+          "name": "Aluminum nitride",
+          "reason": "An insulating spacer could move local heat toward the cooled support more readily than many ceramics.",
+          "limit": "Check seal compatibility and thermal cycling. This suggestion concerns the mount alone.",
+          "source": "mcAlN"
+        }
+      ],
+      "4": [
+        {
+          "name": "Oxygen-free copper",
+          "reason": "Its high conductivity makes it a candidate for low-loss external antenna loops.",
+          "limit": "Evaluate heating at the actual drive frequency and coupling near the metal structures.",
+          "source": "vacOFE"
+        },
+        {
+          "name": "Aluminum conductor",
+          "reason": "For a lightweight mock-up, aluminum offers lower mass for a given conductor volume.",
+          "limit": "Its higher resistivity and surface oxide complicate connections. RF behavior needs separate testing.",
+          "source": "avBus"
+        }
+      ],
+      "12": [
+        {
+          "name": "316L stainless steel",
+          "reason": "Thin stainless lines could limit heat flow from supports into a cold distribution circuit.",
+          "limit": "The tube grade, welds, contraction and pressure margin require cryogenic qualification.",
+          "source": "mcSteel"
+        },
+        {
+          "name": "Oxygen-free copper",
+          "reason": "At a short thermal link near a cold head, high conductivity could reduce temperature drop.",
+          "limit": "The same conductivity increases heat leakage along a warm-to-cold run. Verify low-temperature properties.",
+          "source": "vacOFE"
+        }
+      ],
+      "14": [
+        {
+          "name": "Copper busbar",
+          "reason": "A compact conductor could carry power between the supply and coil terminals with low resistance.",
+          "limit": "Mass and heat leakage through the leads become important at a cryogenic boundary.",
+          "source": "avBus"
+        },
+        {
+          "name": "Aluminum busbar",
+          "reason": "Lower density could reduce the mass of long distribution runs on the warm side.",
+          "limit": "Equivalent resistance requires more section area. Contact resistance and oxide films need attention.",
+          "source": "avBus"
+        }
+      ]
+    },
+    "rostoker": {
+      "320": [
+        {
+          "name": "Oxygen-free copper",
+          "reason": "A highly conductive material to compare for the changing-flux winding.",
+          "limit": "Mechanical restraint and insulation change the available winding space.",
+          "source": "vacOFE"
+        },
+        {
+          "name": "Aluminum winding wire",
+          "reason": "Consider in a mass comparison for the long center coil.",
+          "limit": "Larger conductor area and oxide-sensitive terminations complicate the comparison.",
+          "source": "vacWire"
+        }
+      ],
+      "325": [
+        {
+          "name": "Copper magnet wire",
+          "reason": "A conventional winding candidate for a resistive background-field coil.",
+          "limit": "Steady losses and the cooling route through closely spaced turns need study.",
+          "source": "avCu"
+        },
+        {
+          "name": "Niobium–titanium",
+          "reason": "Other fusion magnets use this conductor for sustained fields.",
+          "limit": "Cryogenic insulation and refrigeration would change the exterior assembly substantially.",
+          "source": "cfrMagnets"
+        }
+      ],
+      "330": [
+        {
+          "name": "Oxygen-free copper",
+          "reason": "Consider for compact end windings with high conductivity.",
+          "limit": "Concentrated losses and cyclic forces at the end packs require assessment.",
+          "source": "vacOFE"
+        },
+        {
+          "name": "Niobium–titanium",
+          "reason": "A superconducting comparison for steady end fields.",
+          "limit": "Protection against loss of superconductivity and local heating adds hardware.",
+          "source": "cfrMagnets"
+        }
+      ],
+      "340": [
+        {
+          "name": "316L stainless steel",
+          "reason": "Consider a welded metal tube as a reference for a vacuum port.",
+          "limit": "Assess magnetic response after fabrication and exposure to escaping particles.",
+          "source": "mcSteel"
+        },
+        {
+          "name": "Aluminum vacuum alloy",
+          "reason": "Lightweight chamber construction offers a comparison for the side inlets.",
+          "limit": "The seal, joining process and local thermal load constrain alloy selection.",
+          "source": "vacAluminum"
+        }
+      ],
+      "345": [
+        {
+          "name": "Alumina ceramic",
+          "reason": "A candidate for the insulating body of a plasma source feedthrough.",
+          "limit": "Ceramic-to-metal seals and thermal stress need separate evaluation.",
+          "source": "pumpAlumina"
+        },
+        {
+          "name": "Aluminum nitride",
+          "reason": "A thermally conductive ceramic for an insulated emitter housing.",
+          "limit": "Vacuum compatibility and exposure to plasma depend on the finished assembly.",
+          "source": "mcAlN"
+        }
+      ]
+    },
+    "slough": {
+      "1604": [
+        {
+          "name": "Fused silica",
+          "reason": "A nonconducting chamber could let an external pulsed field couple to the liner. Figure 17 includes silica.",
+          "limit": "Brittle fracture and shock loading remain unresolved for a thruster.",
+          "source": "pumpGlass"
+        },
+        {
+          "name": "High-purity alumina",
+          "reason": "An insulating ceramic to study where electrical isolation and heat resistance matter.",
+          "limit": "Joints to metal ends and thermal cycling would need independent assessment.",
+          "source": "pumpAlumina"
+        }
+      ],
+      "1606": [
+        {
+          "name": "Copper winding wire",
+          "reason": "Compare resistive losses in a conventional magnet winding for the inlet.",
+          "limit": "Heating, insulation life and force restraint depend on the pulse history.",
+          "source": "avCu"
+        },
+        {
+          "name": "Aluminum winding wire",
+          "reason": "A lighter conductor merits comparison for the source assembly.",
+          "limit": "Greater cross section and reliable terminal joints are important tradeoffs.",
+          "source": "vacWire"
+        }
+      ],
+      "1614": [
+        {
+          "name": "Oxygen-free copper",
+          "reason": "Consider a highly conducting ring where the throat leaves little winding space.",
+          "limit": "The coil needs heat rejection, electrical isolation and fatigue analysis.",
+          "source": "vacOFE"
+        },
+        {
+          "name": "Aluminum winding wire",
+          "reason": "A mass comparison for the small auxiliary coil and its leads.",
+          "limit": "Larger conductor area competes with the limited clearance around the throat.",
+          "source": "vacWire"
+        }
+      ],
+      "1618": [
+        {
+          "name": "Copper magnet wire",
+          "reason": "A conventional starting point for comparing a flared stack of magnetic windings.",
+          "limit": "The mass and temperature of the supports can dominate a large nozzle.",
+          "source": "avCu"
+        },
+        {
+          "name": "Aluminum winding wire",
+          "reason": "Consider lower-density turns for the large circumference near the exit.",
+          "limit": "Joint reliability and conductor area need assessment under repeated loads.",
+          "source": "vacWire"
+        }
+      ]
+    },
+    "vera": {
+      "5": [
+        {
+          "name": "Copper metallization",
+          "reason": "Low resistance could help the spine act as a common node.",
+          "limit": "A copper interface to silver needs diffusion and adhesion testing.",
+          "source": "vacOFE"
+        },
+        {
+          "name": "Gold contact finish",
+          "reason": "An oxidation-resistant contact could improve repeatability when connecting the array.",
+          "limit": "A dissimilar metal can introduce surface-potential offsets.",
+          "source": "avContact"
+        }
+      ],
+      "6": [
+        {
+          "name": "Fused silica",
+          "reason": "A dielectric wafer can support patterned conductors with electrical isolation.",
+          "limit": "Assess charging and leakage under the actual surface conditions.",
+          "source": "pumpGlass"
+        },
+        {
+          "name": "Aluminum nitride ceramic",
+          "reason": "An insulating package with high thermal conductivity could reduce local gradients.",
+          "limit": "Verify flatness and thermal stress at the chip bond.",
+          "source": "mcAlN"
+        }
+      ],
+      "7": [
+        {
+          "name": "Oxygen-free copper",
+          "reason": "A low-resistance return could reduce potential differences between wall contacts.",
+          "limit": "The lead geometry still determines inductive pickup.",
+          "source": "vacOFE"
+        },
+        {
+          "name": "Aluminum strip",
+          "reason": "A lightweight return is an alternative on a package carrier.",
+          "limit": "Surface oxide complicates reliable contact to other metals.",
+          "source": "mcAl"
+        }
+      ],
+      "8": [
+        {
+          "name": "Copper conductor",
+          "reason": "A short common line could keep series resistance low across the array.",
+          "limit": "Interfacial charging and coupling to the wall connections still require controls.",
+          "source": "vacOFE"
+        },
+        {
+          "name": "Gold-finished strip",
+          "reason": "A stable contact finish could help comparisons across repeated connections.",
+          "limit": "The finish may alter work-function differences near the pickup.",
+          "source": "avContact"
+        }
+      ],
+      "9": [
+        {
+          "name": "Copper wire",
+          "reason": "A practical candidate for a short low-resistance signal connection.",
+          "limit": "Cable capacitance may dominate the input loading.",
+          "source": "avCu"
+        },
+        {
+          "name": "Copper-clad conductor",
+          "reason": "Consider for a flexible connection in a geometry trial.",
+          "limit": "Contact resistance and thermoelectric offsets require separate checks.",
+          "source": "avClad"
+        }
+      ],
+      "10": [
+        {
+          "name": "Aluminum housing",
+          "reason": "A conductive enclosure can shield the input electronics from external pickup.",
+          "limit": "Seams and connectors interrupt shielding continuity.",
+          "source": "avCase"
+        },
+        {
+          "name": "Insulating plastic case",
+          "reason": "An isolated outer shell can separate the instrument from the fixture.",
+          "limit": "A separate shielding strategy would be required for low-level measurements.",
+          "source": "avCase"
+        }
+      ]
+    },
+    "davis": {
+      "1": [
+        {
+          "name": "Titanium-doped sapphire",
+          "reason": "A gain medium already used in short-pulse optical experiments.",
+          "limit": "Its spectrum and pulse shape would have to match the resonator.",
+          "source": "dvLaser"
+        },
+        {
+          "name": "Ytterbium-doped KGW",
+          "reason": "Another demonstrated femtosecond source material, suitable for a comparison of pump technologies.",
+          "limit": "The wavelength and coupling conditions differ from those of sapphire systems.",
+          "source": "dvLaser"
+        }
+      ],
+      "2": [
+        {
+          "name": "6061 aluminum",
+          "reason": "A machinable collar could provide a lightweight interface for a mechanical mock-up.",
+          "limit": "A bare metal surface near an optical path can produce unwanted reflections.",
+          "source": "mc6061"
+        },
+        {
+          "name": "316L stainless steel",
+          "reason": "An alternative where robust machined threads matter for repeatable positioning.",
+          "limit": "Its greater mass changes alignment loads and heat transfer.",
+          "source": "mcSteel"
+        }
+      ],
+      "6": [
+        {
+          "name": "6061 aluminum alloy",
+          "reason": "Lightweight retaining rings could support an alignment demonstrator.",
+          "limit": "Differential expansion across the crystal could introduce stress.",
+          "source": "mc6061"
+        },
+        {
+          "name": "Alumina ceramic",
+          "reason": "An insulating seat could separate the crystal mechanically from a metal base.",
+          "limit": "The seat needs a compliant interface to avoid damaging the crystal.",
+          "source": "pumpAlumina"
+        }
+      ],
+      "7": [
+        {
+          "name": "Protected silver",
+          "reason": "A candidate for a stationary reflector comparison at visible or near-infrared wavelengths.",
+          "limit": "Reflectance, phase and coating durability depend on wavelength and angle.",
+          "source": "dvMirror"
+        },
+        {
+          "name": "Enhanced aluminum",
+          "reason": "Another coating option for a visible alignment mock-up.",
+          "limit": "Spectral bandwidth and coating losses require measurement.",
+          "source": "dvMirror"
+        }
+      ],
+      "8": [
+        {
+          "name": "17-4 PH stainless steel",
+          "reason": "A possible shaft material for a slow mechanical demonstrator.",
+          "limit": "Strength varies with heat treatment. No operating speed follows from this choice.",
+          "source": "vacSS"
+        },
+        {
+          "name": "Ti-6Al-4V alloy",
+          "reason": "Lower mass than steel could reduce inertia in a demonstrator.",
+          "limit": "Check stiffness and contact wear. The pulse timing problem remains.",
+          "source": "mcTi"
+        }
+      ],
+      "9": [
+        {
+          "name": "316L stainless steel",
+          "reason": "A rigid post could locate the simulated source and crystal above the table.",
+          "limit": "Mass and thermal drift affect adjustment and repeatability.",
+          "source": "mcSteel"
+        },
+        {
+          "name": "6061 aluminum",
+          "reason": "Lightweight supports could ease alignment changes when comparing layouts.",
+          "limit": "Thermal expansion and vibration response require separate checks.",
+          "source": "mc6061"
+        }
+      ],
+      "10": [
+        {
+          "name": "Aluminum top plate",
+          "reason": "A light machined mounting surface could serve a visible-light demonstrator.",
+          "limit": "Flatness can vary with clamping and ambient temperature.",
+          "source": "mc6061"
+        },
+        {
+          "name": "Stainless steel top skin",
+          "reason": "A durable surface for repeated relocation of bolted fixtures.",
+          "limit": "The skin alone does not establish the dynamic stiffness of the whole table.",
+          "source": "mcSteel"
+        }
+      ]
+    },
+    "rueda": {
+      "7": [
+        {
+          "name": "316L stainless steel",
+          "source": "mcSteel",
+          "reason": "A rigid pan with a cleanable corrosion-resistant surface.",
+          "limit": "Specify surface finish, residual magnetism and allowable added mass."
+        },
+        {
+          "name": "6061 aluminum alloy",
+          "source": "mc6061",
+          "reason": "Reduces dead load for a given platform volume.",
+          "limit": "Check dimensional changes with temperature and surface oxide stability."
+        }
+      ],
+      "8": [
+        {
+          "name": "Ti-6Al-4V",
+          "source": "mcTi",
+          "reason": "A high strength-to-weight ratio can reduce the transfer member’s mass.",
+          "limit": "Measure compliance and thermal drift for the final geometry."
+        },
+        {
+          "name": "17-4 PH stainless steel",
+          "source": "vacSS",
+          "reason": "A high-strength grade for a compact load member.",
+          "limit": "Evaluate magnetic coupling to the weighing system."
+        }
+      ],
+      "9": [
+        {
+          "name": "6061 aluminum alloy",
+          "source": "mc6061",
+          "reason": "A machinable shell for the instrument electronics.",
+          "limit": "Thermal expansion may move the sensor relative to its reference."
+        },
+        {
+          "name": "316L stainless steel",
+          "source": "mcSteel",
+          "reason": "Offers a robust, corrosion-resistant protective enclosure.",
+          "limit": "Check isolation from the weighing pan and its thermal environment."
+        }
+      ],
+      "10": [
+        {
+          "name": "Aluminum nitride ceramic",
+          "source": "mcAlN",
+          "reason": "An insulating carrier that can conduct heat away from local electronics.",
+          "limit": "Characterize attachment stress under thermal cycling."
+        },
+        {
+          "name": "RO4003C laminate",
+          "source": "mcGlass",
+          "reason": "A rigid circuit substrate for the external readout.",
+          "limit": "Check compatibility before placing any board near a cold vacuum environment."
         }
       ]
     }

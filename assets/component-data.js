@@ -3759,5 +3759,1933 @@ window.ComponentData = {
         ]
       }
     ]
+  },
+  "cohen": {
+    "short": {
+      "1": "Propellant feed",
+      "2": "Gas box",
+      "3": "Fuel injector",
+      "4": "RF antennas",
+      "5": "Axial coils",
+      "6": "Shielding",
+      "7": "Plasma core",
+      "8": "Open flow",
+      "9": "Magnetic nozzle",
+      "10": "Coolant channel",
+      "11": "Brayton unit",
+      "12": "Cryogenic unit",
+      "13": "RF amplifier",
+      "14": "Coil bus"
+    },
+    "extras": [
+      {
+        "n": "1a",
+        "parent": "1",
+        "name": "Feed line coupling",
+        "short": "Feed coupling",
+        "at": [
+          1.285,
+          0.04,
+          0.441
+        ],
+        "basis": "model",
+        "text": "The silver union marks a possible connection between the feed pipe and the gas box. The study shows the route and leaves the joint design open.",
+        "source": "Fig. 1 · feed line",
+        "sheet": 0
+      },
+      {
+        "n": "2a",
+        "parent": "2",
+        "name": "Gas box coil",
+        "short": "Gas box coil",
+        "at": [
+          0.87,
+          0.514,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The ring beside the gas box represents the inlet field coil. Figure 60 places it on the left, opposite the orientation in Figure 1.",
+        "source": "Fig. 60 · box coil",
+        "sheet": 1
+      },
+      {
+        "n": "3a",
+        "parent": "3",
+        "name": "Fuel beam path",
+        "short": "Fuel beam",
+        "at": [
+          -0.78,
+          0.239,
+          0
+        ],
+        "basis": "effect",
+        "text": "Amber pulses indicate fuel entering through the upper port. The sketch establishes the feed location. Its pulse rate, angle and beam profile are illustrative.",
+        "source": "Fig. 1 · fuel beam",
+        "sheet": 0,
+        "cut": true
+      },
+      {
+        "n": "4a",
+        "parent": "4",
+        "name": "Antenna midplane",
+        "short": "Center gap",
+        "at": [
+          -0.521,
+          0.809,
+          0.02
+        ],
+        "basis": "model",
+        "text": "The two rectangular lobes approach each other at the midplane. The gap separates them visually. Electrical connections between the loops are omitted.",
+        "source": "Fig. 61 · antenna geometry",
+        "sheet": 0
+      },
+      {
+        "n": "4b",
+        "parent": "4",
+        "name": "Upstream antenna lobe",
+        "short": "Antenna lobe",
+        "at": [
+          0.171,
+          0.809,
+          0.18
+        ],
+        "basis": "drawing",
+        "text": "External loops drive a rotating magnetic field. The field points in opposite directions at corresponding positions across the midplane.",
+        "source": "Fig. 61 · odd parity",
+        "sheet": 0
+      },
+      {
+        "n": "5a",
+        "parent": "5",
+        "name": "Winding cryostat",
+        "short": "Cryostat",
+        "at": [
+          -1.23,
+          0.746,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The insulated enclosure separates each cold winding from the hotter chamber. The enlarged outer frame locates the cryostat around the winding pack.",
+        "source": "Fig. 27 · magnet envelope",
+        "sheet": 3,
+        "cut": true
+      },
+      {
+        "n": "5b",
+        "parent": "5",
+        "name": "Copper thermal shield",
+        "short": "Copper shield",
+        "at": [
+          -0.93,
+          0.735,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The narrow copper outline represents the thermal shield inside the magnet cryostat. The larger, pale neutron shield lies closer to the plasma.",
+        "source": "Fig. 27 · copper shield",
+        "sheet": 3,
+        "cut": true
+      },
+      {
+        "n": "6a",
+        "parent": "6",
+        "name": "First wall",
+        "short": "First wall",
+        "at": [
+          -1.073,
+          0.421,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The thin inner face separates the open plasma stream from the shield and cooling system. The report leaves the first-wall material open.",
+        "source": "Fig. 27 · first wall",
+        "sheet": 3,
+        "cut": true
+      },
+      {
+        "n": "6b",
+        "parent": "6",
+        "name": "X-ray absorber",
+        "short": "Absorber",
+        "at": [
+          -0.332,
+          0.44,
+          0
+        ],
+        "basis": "drawing",
+        "text": "Tungsten appears in the study as an X-ray absorber. Its layer occupies an exaggerated fraction of the model wall so the boundary remains visible.",
+        "source": "Fig. 27 · pp. 40–41",
+        "sheet": 3,
+        "cut": true
+      },
+      {
+        "n": "6c",
+        "parent": "6",
+        "name": "Neutron moderator",
+        "short": "Moderator",
+        "at": [
+          0.119,
+          0.535,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The light-colored layer represents the lithium hydride moderator. Slowing neutrons and capturing them are separate functions in the proposed shield.",
+        "source": "Fig. 27 · shield",
+        "sheet": 3,
+        "cut": true
+      },
+      {
+        "n": "7a",
+        "parent": "7",
+        "name": "Magnetic separatrix",
+        "short": "Separatrix",
+        "at": [
+          -0.48,
+          0.306,
+          0
+        ],
+        "basis": "effect",
+        "text": "The luminous edge marks the surface separating closed magnetic paths in the core from open paths to the nozzle. It has no solid wall.",
+        "source": "Fig. 60 · separatrix",
+        "sheet": 1,
+        "cut": true
+      },
+      {
+        "n": "7b",
+        "parent": "7",
+        "name": "Reversed axial field",
+        "short": "Field reversal",
+        "at": [
+          -0.644,
+          0.125,
+          0
+        ],
+        "basis": "effect",
+        "text": "A current circling the engine axis would reverse the central field relative to the applied field. The colored arcs indicate the resulting closed contours.",
+        "source": "Fig. 62 · field reversal",
+        "sheet": 1,
+        "cut": true
+      },
+      {
+        "n": "8a",
+        "parent": "8",
+        "name": "Open plasma path",
+        "short": "Bypass stream",
+        "at": [
+          -0.825,
+          0.318,
+          0
+        ],
+        "basis": "effect",
+        "text": "The narrow blue-green band passes between the core and first wall. Moving streaks trace the proposed path of the cooler propellant plasma.",
+        "source": "Fig. 60 · open field",
+        "sheet": 1,
+        "cut": true
+      },
+      {
+        "n": "9a",
+        "parent": "9",
+        "name": "Outlet constriction",
+        "short": "Throat",
+        "at": [
+          -2.049,
+          0.164,
+          0
+        ],
+        "basis": "model",
+        "text": "The small opening marks the outlet in the cutaway. Its flared metal surround illustrates the housing. The magnetic field would guide the free plasma.",
+        "source": "Fig. 1 · nozzle end",
+        "sheet": 0,
+        "cut": true
+      },
+      {
+        "n": "9b",
+        "parent": "9",
+        "name": "Expanding exhaust",
+        "short": "Exhaust plume",
+        "at": [
+          -2.815,
+          0.026,
+          0
+        ],
+        "basis": "effect",
+        "text": "The stream widens beyond the end coils. Its color and angle are illustrative. Efficient separation of the exhaust from the field requires experimental evidence.",
+        "source": "Fig. 60 · exhaust",
+        "sheet": 1
+      },
+      {
+        "n": "10a",
+        "parent": "10",
+        "name": "Coolant transfer line",
+        "short": "Coolant line",
+        "at": [
+          1.588,
+          -0.493,
+          0.206
+        ],
+        "basis": "drawing",
+        "text": "This external pipe represents the gas connection from the shielding to the thermal converter. It is separate from both the propellant feed and cold magnet lines.",
+        "source": "Fig. 1 · gas coolant",
+        "sheet": 0
+      },
+      {
+        "n": "11a",
+        "parent": "11",
+        "name": "Converter housing",
+        "short": "Converter shell",
+        "at": [
+          1.973,
+          0.305,
+          0.205
+        ],
+        "basis": "model",
+        "text": "The dark ribbed shell identifies the heat engine package. The study gives a system diagram but leaves the turbine, compressor and recuperator layout open.",
+        "source": "Fig. 1 · Brayton unit",
+        "sheet": 0
+      },
+      {
+        "n": "12a",
+        "parent": "12",
+        "name": "Cooling headers",
+        "short": "Cold headers",
+        "at": [
+          0.868,
+          -0.903,
+          -0.13
+        ],
+        "basis": "drawing",
+        "text": "Long headers follow the coil stack. They represent the proposed cold distribution lines. Other options in the report use multiple cryocoolers.",
+        "source": "Fig. 1 · cryogenic lines",
+        "sheet": 0
+      },
+      {
+        "n": "12b",
+        "parent": "12",
+        "name": "Branch to a magnet",
+        "short": "Cold branch",
+        "at": [
+          -1.83,
+          0.763,
+          -0.13
+        ],
+        "basis": "model",
+        "text": "A short drop from the upper header reaches a magnet station. Joint geometry, heat intercepts and return plumbing are omitted.",
+        "source": "Fig. 1 · line routing",
+        "sheet": 0
+      },
+      {
+        "n": "14a",
+        "parent": "14",
+        "name": "Coil power supply",
+        "short": "Coil supply",
+        "at": [
+          1.42,
+          0.308,
+          0.198
+        ],
+        "basis": "drawing",
+        "text": "The silver cylinder beside the gas box locates the magnet supply. The supply feeds the upper bus independently of the RF amplifier at the far end.",
+        "source": "Fig. 1 · coil supply",
+        "sheet": 0
+      }
+    ],
+    "groups": [
+      {
+        "name": "Inlet and heating",
+        "ids": [
+          "1a",
+          "2a",
+          "3a",
+          "4a",
+          "4b"
+        ]
+      },
+      {
+        "name": "Wall and windings",
+        "ids": [
+          "5a",
+          "5b",
+          "6a",
+          "6b",
+          "6c"
+        ]
+      },
+      {
+        "name": "Plasma and nozzle",
+        "ids": [
+          "7a",
+          "7b",
+          "8a",
+          "9a",
+          "9b"
+        ]
+      },
+      {
+        "name": "Power and cooling",
+        "ids": [
+          "10a",
+          "11a",
+          "12a",
+          "12b",
+          "14a"
+        ]
+      }
+    ]
+  },
+  "rostoker": {
+    "short": {
+      "80": "Open field",
+      "82": "Closed field",
+      "84": "Separatrix",
+      "305": "Chamber wall",
+      "310": "Chamber volume",
+      "315": "Main axis",
+      "320": "Betatron coil",
+      "325": "Outer coil",
+      "330": "Mirror coils",
+      "335": "Circulating beam",
+      "340": "Beam ports",
+      "345": "Plasma sources",
+      "350": "Incoming beam"
+    },
+    "extras": [
+      {
+        "n": "305a",
+        "parent": "305",
+        "name": "Left end flange",
+        "short": "End flange",
+        "at": [
+          -2.16,
+          1.04,
+          0
+        ],
+        "basis": "model",
+        "text": "The raised rim represents a removable joint between the cylindrical body and the inferred end closure.",
+        "source": "Reconstructed vessel joint"
+      },
+      {
+        "n": "305b",
+        "parent": "305",
+        "name": "Fastener circle",
+        "short": "Flange bolts",
+        "at": [
+          2.221,
+          -1.05,
+          0
+        ],
+        "basis": "model",
+        "text": "A circular bolt pattern helps distinguish the end plate from the vessel. The source gives no count or preload.",
+        "source": "Reconstructed joint"
+      },
+      {
+        "n": "305c",
+        "parent": "305",
+        "name": "End closure",
+        "short": "End plate",
+        "at": [
+          -2.171,
+          0.469,
+          -0.241
+        ],
+        "basis": "model",
+        "text": "An annular plate closes the illustrated chamber around the coil bore. The patent leaves this interface open.",
+        "source": "Inferred vacuum boundary",
+        "cut": true
+      },
+      {
+        "n": "320a",
+        "parent": "320",
+        "name": "Flux winding pack",
+        "short": "Coil turns",
+        "at": [
+          -0.82,
+          0.196,
+          0
+        ],
+        "basis": "drawing",
+        "text": "Repeated bands represent the long winding. The patent describes separate windings connected in parallel.",
+        "source": "Fig. 25 · 320",
+        "cut": true
+      },
+      {
+        "n": "320b",
+        "parent": "320",
+        "name": "Central winding support",
+        "short": "Coil former",
+        "at": [
+          0.452,
+          0.137,
+          0
+        ],
+        "basis": "model",
+        "text": "A hollow former carries the winding in the model. Its material and the electrical interfaces require separate definition.",
+        "source": "Inferred coil support",
+        "cut": "full"
+      },
+      {
+        "n": "325a",
+        "parent": "325",
+        "name": "Groups of windings",
+        "short": "Coil groups",
+        "at": [
+          -0.813,
+          1.291,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The outer winding sections appear in two groups of three and two isolated sections between them.",
+        "source": "Fig. 25 · 325"
+      },
+      {
+        "n": "325b",
+        "parent": "325",
+        "name": "Radial standoff",
+        "short": "Standoff",
+        "at": [
+          0.232,
+          1.085,
+          0
+        ],
+        "basis": "model",
+        "text": "The sleeve bridges the gap between an outer winding and the wall. Its radial profile is illustrative.",
+        "source": "Inferred coil restraint"
+      },
+      {
+        "n": "330a",
+        "parent": "330",
+        "name": "Left mirror pack",
+        "short": "Left mirror",
+        "at": [
+          -1.676,
+          -1.307,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The pair of windings marks the left end of the region intended to hold the plasma.",
+        "source": "Fig. 25 · 330"
+      },
+      {
+        "n": "330b",
+        "parent": "330",
+        "name": "Right mirror pack",
+        "short": "Right mirror",
+        "at": [
+          1.827,
+          1.299,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The second pair mirrors the left pack. The windings increase field strength near the right end.",
+        "source": "Fig. 25 · 330"
+      },
+      {
+        "n": "340a",
+        "parent": "340",
+        "name": "Tangential port mouth",
+        "short": "Port mouth",
+        "at": [
+          1.34,
+          0.66,
+          -0.43
+        ],
+        "basis": "drawing",
+        "text": "The inlet runs across the main field and approaches the ring along a tangent, as the end view illustrates.",
+        "source": "Fig. 28 · 350",
+        "cut": true,
+        "sheet": 15
+      },
+      {
+        "n": "340b",
+        "parent": "340",
+        "name": "Beam tube collar",
+        "short": "Port collar",
+        "at": [
+          -1.34,
+          0.799,
+          -1.356
+        ],
+        "basis": "model",
+        "text": "Two collars represent the transition to external beam equipment. Rotate the model to inspect the back of the chamber.",
+        "source": "Inferred inlet connection"
+      },
+      {
+        "n": "345a",
+        "parent": "345",
+        "name": "Axial source outlet",
+        "short": "Source outlet",
+        "at": [
+          1.683,
+          -0.679,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The tubes at the right face the center. They introduce the lower-energy background plasma.",
+        "source": "Fig. 25 · 345",
+        "cut": true
+      },
+      {
+        "n": "345b",
+        "parent": "345",
+        "name": "Insulating end sleeve",
+        "short": "End sleeve",
+        "at": [
+          2.31,
+          0.479,
+          -0.479
+        ],
+        "basis": "model",
+        "text": "A pale sleeve identifies a possible electrical break at the source feedthrough. The seal geometry is illustrative.",
+        "source": "Inferred electrical break"
+      },
+      {
+        "n": "335a",
+        "parent": "335",
+        "name": "Current layer",
+        "short": "Plasma ring",
+        "at": [
+          0.26,
+          -0.653,
+          -0.055
+        ],
+        "basis": "effect",
+        "text": "The luminous layer represents circulating charged particles. The highlights indicate motion around the centerline.",
+        "source": "Fig. 25 · 335",
+        "cut": true
+      },
+      {
+        "n": "350a",
+        "parent": "350",
+        "name": "Beam capture region",
+        "short": "Beam capture",
+        "at": [
+          0,
+          0.662,
+          0
+        ],
+        "basis": "effect",
+        "text": "The proposed transfer occurs where the injected beam meets the seed plasma. The bright spot locates the interaction.",
+        "source": "Fig. 27 · 350",
+        "cut": true
+      },
+      {
+        "n": "82a",
+        "parent": "82",
+        "name": "Return branch",
+        "short": "Field return",
+        "at": [
+          0.57,
+          0.446,
+          0
+        ],
+        "basis": "effect",
+        "text": "A closed magnetic contour changes axial direction across the ring current. The tracer follows the field geometry.",
+        "source": "Fig. 8 · 82",
+        "cut": true
+      },
+      {
+        "n": "80a",
+        "parent": "80",
+        "name": "End-loss path",
+        "short": "Open end",
+        "at": [
+          -1.813,
+          0.78,
+          0
+        ],
+        "basis": "effect",
+        "text": "The guide bends inward near the mirror coil. An open line can carry plasma out through this region.",
+        "source": "Fig. 8 · 80, 90",
+        "cut": true
+      }
+    ],
+    "groups": [
+      {
+        "name": "Vessel and bore",
+        "ids": [
+          "305a",
+          "305b",
+          "305c",
+          "320a",
+          "320b"
+        ]
+      },
+      {
+        "name": "Field windings",
+        "ids": [
+          "325a",
+          "325b",
+          "330a",
+          "330b"
+        ]
+      },
+      {
+        "name": "Plasma feed",
+        "ids": [
+          "340a",
+          "340b",
+          "345a",
+          "345b"
+        ]
+      },
+      {
+        "name": "Field and beam",
+        "ids": [
+          "335a",
+          "350a",
+          "82a",
+          "80a"
+        ]
+      }
+    ]
+  },
+  "slough": {
+    "short": {
+      "206": "Foil liners",
+      "708": "Liner drivers",
+      "1602": "Target plasma",
+      "1604": "Pulse chamber",
+      "1606": "Plasma driver",
+      "1608": "Throat",
+      "1610": "Shell segments",
+      "1612": "Blanket",
+      "1614": "Throat coil",
+      "1616": "Metal plasma",
+      "1618": "Nozzle coils",
+      "1620": "Nozzle exit"
+    },
+    "extras": [
+      {
+        "n": "1606a",
+        "parent": "1606",
+        "name": "Target formation chamber",
+        "short": "Formation tube",
+        "at": [
+          -1.759,
+          0.601,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The source chamber lies upstream of the larger liner chamber. Its internal plasma formation hardware is outside the schematic.",
+        "source": "Fig. 16a · inlet"
+      },
+      {
+        "n": "1606b",
+        "parent": "1606",
+        "name": "Upstream closure",
+        "short": "End plate",
+        "at": [
+          -2.18,
+          0.286,
+          0
+        ],
+        "basis": "model",
+        "text": "The model closes the upstream end with a plate. The drawing indicates the boundary without showing a joint.",
+        "source": "Inferred end fitting"
+      },
+      {
+        "n": "1606c",
+        "parent": "1606",
+        "name": "Inlet coil collar",
+        "short": "Coil collar",
+        "at": [
+          -1.31,
+          -0.672,
+          0
+        ],
+        "basis": "model",
+        "text": "A collar represents a possible restraint at the end of the launch winding. The interface is illustrative.",
+        "source": "Inferred coil restraint"
+      },
+      {
+        "n": "1604a",
+        "parent": "1604",
+        "name": "Transfer passage",
+        "short": "Transfer neck",
+        "at": [
+          -1.137,
+          -0.327,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The short passage links the two chamber volumes. The target travels through its center.",
+        "source": "Fig. 16a · inlet step",
+        "cut": true
+      },
+      {
+        "n": "1604b",
+        "parent": "1604",
+        "name": "Chamber shoulder",
+        "short": "Shoulder",
+        "at": [
+          -0.98,
+          0.778,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The inlet opens abruptly into a wider chamber. The large shoulder provides clearance for the liner rings.",
+        "source": "Fig. 16a · 1604"
+      },
+      {
+        "n": "1604c",
+        "parent": "1604",
+        "name": "Converging wall",
+        "short": "Taper",
+        "at": [
+          0.205,
+          0.525,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The sloped wall narrows toward the throat. The metal hoops travel across the space inside it.",
+        "source": "Fig. 16b · 1604"
+      },
+      {
+        "n": "708a",
+        "parent": "708",
+        "name": "Inlet-side coil",
+        "short": "First driver",
+        "at": [
+          -0.78,
+          1.251,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The upstream pack sits at a steeper angle than the downstream pack. The different angles reflect the drawing.",
+        "source": "Fig. 16a · 708"
+      },
+      {
+        "n": "708b",
+        "parent": "708",
+        "name": "Nozzle-side coil",
+        "short": "Third driver",
+        "at": [
+          -0.264,
+          -1.251,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The last pack lies close to the start of the taper. The drawing depicts three liner drivers.",
+        "source": "Fig. 16a · 708",
+        "cut": "full"
+      },
+      {
+        "n": "708c",
+        "parent": "708",
+        "name": "Driver coil seat",
+        "short": "Driver seat",
+        "at": [
+          -0.486,
+          1.16,
+          0
+        ],
+        "basis": "model",
+        "text": "A short saddle represents the support between an inclined driver and the chamber. Its profile is inferred.",
+        "source": "Inferred attachment"
+      },
+      {
+        "n": "206a",
+        "parent": "206",
+        "name": "Upstream metal hoop",
+        "short": "First hoop",
+        "at": [
+          -0.759,
+          1.003,
+          0
+        ],
+        "basis": "drawing",
+        "text": "This hoop starts nearest the formation chamber. The marker follows its center in the longitudinal section until collapse.",
+        "source": "Fig. 16a · 206",
+        "cut": true
+      },
+      {
+        "n": "206b",
+        "parent": "206",
+        "name": "Downstream metal hoop",
+        "short": "Third hoop",
+        "at": [
+          -0.283,
+          1.003,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The forward hoop travels the shortest axial distance. The thickened foil helps show the motion.",
+        "source": "Fig. 16a · 206",
+        "cut": true
+      },
+      {
+        "n": "1614a",
+        "parent": "1614",
+        "name": "Throat winding pack",
+        "short": "Winding pack",
+        "at": [
+          0.437,
+          -0.319,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The two small sections above and below the axis belong to a coil surrounding the throat.",
+        "source": "Fig. 16c · 1614",
+        "cut": true
+      },
+      {
+        "n": "1618a",
+        "parent": "1618",
+        "name": "Initial nozzle winding",
+        "short": "Coil entrance",
+        "at": [
+          0.615,
+          0.464,
+          0
+        ],
+        "basis": "drawing",
+        "text": "The winding begins just beyond the throat. Its radius increases toward the exit.",
+        "source": "Fig. 16d · 1618"
+      },
+      {
+        "n": "1618b",
+        "parent": "1618",
+        "name": "Coil restraint band",
+        "short": "Coil band",
+        "at": [
+          1.412,
+          0.801,
+          0
+        ],
+        "basis": "model",
+        "text": "Circumferential bands divide the winding surface. Their shape and spacing are illustrative.",
+        "source": "Inferred winding restraint"
+      },
+      {
+        "n": "1620a",
+        "parent": "1620",
+        "name": "Exit rim",
+        "short": "Exit rim",
+        "at": [
+          1.866,
+          0.993,
+          0
+        ],
+        "basis": "model",
+        "text": "This rim marks the physical end of the winding support. Magnetic field lines can continue beyond the rim.",
+        "source": "Inferred support edge"
+      },
+      {
+        "n": "1602a",
+        "parent": "1602",
+        "name": "Launch path",
+        "short": "Target path",
+        "at": [
+          -0.872,
+          0,
+          0
+        ],
+        "basis": "effect",
+        "text": "The faint blue trail identifies the route toward the throat. It represents transport of a plasma target.",
+        "source": "Fig. 16a–b · 1602",
+        "cut": true
+      },
+      {
+        "n": "1612a",
+        "parent": "1612",
+        "name": "Compression region",
+        "short": "Compression",
+        "at": [
+          0.435,
+          -0.101,
+          0
+        ],
+        "basis": "effect",
+        "text": "The brief flash marks the point where the proposal requires enough compression to heat the target and blanket.",
+        "source": "Fig. 16c · 1612",
+        "cut": true
+      },
+      {
+        "n": "1616a",
+        "parent": "1616",
+        "name": "Diverging plume",
+        "short": "Plume",
+        "at": [
+          1.98,
+          0.218,
+          0
+        ],
+        "basis": "effect",
+        "text": "A fading blue plume marks the proposed downstream flow. The display does not calculate specific impulse.",
+        "source": "Fig. 16d · 1616"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Target transport",
+        "ids": [
+          "1606a",
+          "1606b",
+          "1606c",
+          "1604a",
+          "1602a"
+        ]
+      },
+      {
+        "name": "Liner drive",
+        "ids": [
+          "1604b",
+          "1604c",
+          "708a",
+          "708b",
+          "708c"
+        ]
+      },
+      {
+        "name": "Compression",
+        "ids": [
+          "206a",
+          "206b",
+          "1614a",
+          "1612a"
+        ]
+      },
+      {
+        "name": "Exhaust",
+        "ids": [
+          "1618a",
+          "1618b",
+          "1620a",
+          "1616a"
+        ]
+      }
+    ]
+  },
+  "vera": {
+    "short": {
+      "1": "Left wall",
+      "2": "Right wall",
+      "3": "Silver film",
+      "4": "Pillars",
+      "5": "Pickup spine",
+      "6": "Carrier",
+      "7": "Ground rail",
+      "8": "Pickup bus",
+      "9": "Test leads",
+      "10": "Oscilloscope"
+    },
+    "extras": [
+      {
+        "n": "1a",
+        "parent": "1",
+        "name": "Inner plate face",
+        "short": "Inner face",
+        "at": [
+          -1.471,
+          0.306,
+          0.29
+        ],
+        "basis": "drawing",
+        "text": "The inner surface faces the pickup across one half of the plate gap. Blue identifies the ground reference.",
+        "source": "Fig. 1 · facing plates"
+      },
+      {
+        "n": "2a",
+        "parent": "2",
+        "name": "Grounded plate foot",
+        "short": "Plate foot",
+        "at": [
+          -0.64,
+          -0.731,
+          0.713
+        ],
+        "basis": "model",
+        "text": "A contact at each base represents the separate ground symbols drawn under the plates.",
+        "source": "Fig. 1 · ground symbols"
+      },
+      {
+        "n": "3a",
+        "parent": "3",
+        "name": "Exposed polymer core",
+        "short": "Polymer core",
+        "at": [
+          0.754,
+          0.249,
+          -0.397
+        ],
+        "basis": "model",
+        "text": "The amber section through a wall shows polymer under an enlarged metal skin. The image depicts the printed trial route.",
+        "source": "Section 1 · printing trial",
+        "cut": true
+      },
+      {
+        "n": "4a",
+        "parent": "4",
+        "name": "Upper free end",
+        "short": "Free end",
+        "at": [
+          -2.47,
+          0.497,
+          0.681
+        ],
+        "basis": "drawing",
+        "text": "Each cylinder stops short of a front support. A single rear spine collects the three levels.",
+        "source": "Fig. 1 · pillar tips"
+      },
+      {
+        "n": "4b",
+        "parent": "4",
+        "name": "Lower pickup rod",
+        "short": "Lower rod",
+        "at": [
+          0.31,
+          -0.497,
+          0.152
+        ],
+        "basis": "drawing",
+        "text": "The bottom pillar shares the same center plane as the two above it. Its vertical position is illustrative.",
+        "source": "Fig. 1 · lower row"
+      },
+      {
+        "n": "5a",
+        "parent": "5",
+        "name": "Pickup junction",
+        "short": "Junction",
+        "at": [
+          -1.08,
+          0.919,
+          -0.607
+        ],
+        "basis": "model",
+        "text": "This raised pad lets the three contiguous pillars meet the upper line without touching a grounded plate.",
+        "source": "Fig. 1 · pillar channel"
+      },
+      {
+        "n": "6a",
+        "parent": "6",
+        "name": "Insulating platform",
+        "short": "Insulator",
+        "at": [
+          -2.022,
+          -0.829,
+          1.002
+        ],
+        "basis": "model",
+        "text": "The blue layer separates the illustrated contact pattern from a mechanical base.",
+        "source": "Fig. 1 · inferred support"
+      },
+      {
+        "n": "6b",
+        "parent": "6",
+        "name": "Edge metallization",
+        "short": "Edge pads",
+        "at": [
+          -0.659,
+          -0.954,
+          1.039
+        ],
+        "basis": "model",
+        "text": "An array of pads indicates the edge of a possible carrier. Their count and electrical routing are illustrative.",
+        "source": "Fig. 1 · modeled carrier"
+      },
+      {
+        "n": "7a",
+        "parent": "7",
+        "name": "Wall landing strip",
+        "short": "Landing strip",
+        "at": [
+          -0.129,
+          -0.766,
+          0.771
+        ],
+        "basis": "model",
+        "text": "A strip under the plate joins its foot to the front return path. The film and strip are drawn at different magnifications.",
+        "source": "Fig. 1 · wall grounds"
+      },
+      {
+        "n": "7b",
+        "parent": "7",
+        "name": "Return terminal",
+        "short": "Return pad",
+        "at": [
+          0.965,
+          -0.72,
+          0
+        ],
+        "basis": "model",
+        "text": "A pad collects the six wall returns into one cable to the instrument reference.",
+        "source": "Fig. 1 · wall grounds"
+      },
+      {
+        "n": "8a",
+        "parent": "8",
+        "name": "Bus termination",
+        "short": "Bus end",
+        "at": [
+          0.368,
+          0.968,
+          -0.552
+        ],
+        "basis": "model",
+        "text": "A ferrule represents the interface between the upper bus and the much larger instrument lead.",
+        "source": "Fig. 1 · signal connection"
+      },
+      {
+        "n": "9a",
+        "parent": "9",
+        "name": "Signal cable",
+        "short": "Signal cable",
+        "at": [
+          0.813,
+          0.971,
+          -0.607
+        ],
+        "basis": "drawing",
+        "text": "The red line in the original schematic connects all pillar channels to one input. The illustrated cable shape is arbitrary.",
+        "source": "Fig. 1 · shared input"
+      },
+      {
+        "n": "9b",
+        "parent": "9",
+        "name": "Instrument return",
+        "short": "Return cable",
+        "at": [
+          1.143,
+          -0.708,
+          0
+        ],
+        "basis": "model",
+        "text": "The lower cable makes the scope reference explicit. The paper leaves shielding and return routing open.",
+        "source": "Fig. 1 · reference node"
+      },
+      {
+        "n": "10a",
+        "parent": "10",
+        "name": "Input coupling",
+        "short": "Input jack",
+        "at": [
+          1.397,
+          0.414,
+          0
+        ],
+        "basis": "model",
+        "text": "The side connector stands for the connection event. Cable capacitance and contact charge could affect a short pulse.",
+        "source": "Fig. 1 · scope input"
+      },
+      {
+        "n": "10b",
+        "parent": "10",
+        "name": "Display graticule",
+        "short": "Graticule",
+        "at": [
+          2.314,
+          0.356,
+          0.6
+        ],
+        "basis": "model",
+        "text": "The grid locates the baseline and pulse. Neither axis carries a calibrated scale.",
+        "source": "Fig. 1 · scope face"
+      },
+      {
+        "n": "10c",
+        "parent": "10",
+        "name": "Predicted voltage pulse",
+        "short": "Transient",
+        "at": [
+          2.043,
+          0.329,
+          0.6
+        ],
+        "basis": "effect",
+        "text": "The curve rises and returns to baseline. Repeated sweeps replay the predicted event each time a connection is made.",
+        "source": "Fig. 1 · predicted transient"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Cavity walls",
+        "primary": "1",
+        "ids": [
+          "1",
+          "1a",
+          "2",
+          "2a",
+          "3",
+          "3a"
+        ]
+      },
+      {
+        "name": "Pickups",
+        "primary": "4",
+        "ids": [
+          "4",
+          "4a",
+          "4b",
+          "5",
+          "5a"
+        ]
+      },
+      {
+        "name": "Carrier & ground",
+        "primary": "6",
+        "ids": [
+          "6",
+          "6a",
+          "6b",
+          "7",
+          "7a",
+          "7b"
+        ]
+      },
+      {
+        "name": "Signal path",
+        "primary": "8",
+        "ids": [
+          "8",
+          "8a",
+          "9",
+          "9a",
+          "9b"
+        ]
+      },
+      {
+        "name": "Instrument",
+        "primary": "10",
+        "ids": [
+          "10",
+          "10a",
+          "10b",
+          "10c"
+        ]
+      }
+    ]
+  },
+  "davis": {
+    "short": {
+      "1": "Laser",
+      "2": "Beam port",
+      "3": "LiNbO₃ crystal",
+      "4": "Input coating",
+      "5": "Output coating",
+      "6": "Cradle",
+      "7": "Mirror array",
+      "8": "Spindle",
+      "9": "Optical posts",
+      "10": "Bench"
+    },
+    "extras": [
+      {
+        "n": "1a",
+        "parent": "1",
+        "name": "Laser housing fins",
+        "short": "Cooling fins",
+        "at": [
+          -3.125,
+          0.73,
+          0.058
+        ],
+        "basis": "model",
+        "text": "The finned case stands in for the laser package. The paper leaves its size and cooling method open.",
+        "source": "Fig. 3 · modeled laser case"
+      },
+      {
+        "n": "2a",
+        "parent": "2",
+        "name": "Output collar",
+        "short": "Collar",
+        "at": [
+          -2.265,
+          0.307,
+          0.193
+        ],
+        "basis": "model",
+        "text": "The collar surrounds the modeled beam exit. Its bore and shape have no prescribed dimensions.",
+        "source": "Fig. 3 · source symbol"
+      },
+      {
+        "n": "2b",
+        "parent": "2",
+        "name": "Pump beam",
+        "short": "Pump light",
+        "at": [
+          -2.05,
+          0.313,
+          0
+        ],
+        "basis": "effect",
+        "text": "The blue line identifies the arriving field. The color and speed are illustrative.",
+        "source": "p. 1368 · incident beam"
+      },
+      {
+        "n": "3a",
+        "parent": "3",
+        "name": "Crystal axis",
+        "short": "Optical axis",
+        "at": [
+          -1.242,
+          0.313,
+          0.005
+        ],
+        "basis": "drawing",
+        "text": "The proposed beam passes along the length of the cylindrical crystal. The section opens the center for inspection.",
+        "source": "p. 1368 · cylindrical resonator",
+        "cut": true
+      },
+      {
+        "n": "4a",
+        "parent": "4",
+        "name": "Input face curvature",
+        "short": "Curved face",
+        "at": [
+          -1.848,
+          0.013,
+          0.208
+        ],
+        "basis": "drawing",
+        "text": "The left face is rounded. Its curvature here illustrates the description without assigning an optical radius.",
+        "source": "p. 1368 · silvered ends"
+      },
+      {
+        "n": "5a",
+        "parent": "5",
+        "name": "Output face curvature",
+        "short": "Curved output",
+        "at": [
+          -0.631,
+          0.105,
+          0.276
+        ],
+        "basis": "drawing",
+        "text": "The right end also has a curved reflective face. Its coating would need to permit an output field.",
+        "source": "p. 1368 · silvered ends"
+      },
+      {
+        "n": "5b",
+        "parent": "5",
+        "name": "Alternating pulse symbols",
+        "short": "Field symbols",
+        "at": [
+          -0.201,
+          0.313,
+          0.058
+        ],
+        "basis": "effect",
+        "text": "The paper alternates positive and negative symbols. These colors encode a proposed pattern of field energy relative to vacuum.",
+        "source": "Fig. 3 · incoming sequence"
+      },
+      {
+        "n": "6a",
+        "parent": "6",
+        "name": "Optical retaining band",
+        "short": "Retainer",
+        "at": [
+          -1.705,
+          0.104,
+          0.37
+        ],
+        "basis": "model",
+        "text": "A retaining ring cradles each end of the crystal. Only the resonator itself is specified.",
+        "source": "Fig. 3 · modeled fixture"
+      },
+      {
+        "n": "6b",
+        "parent": "6",
+        "name": "Cradle base",
+        "short": "Saddle",
+        "at": [
+          -1.438,
+          -0.314,
+          0.28
+        ],
+        "basis": "model",
+        "text": "The saddle joins the two supports to one optical post. Fasteners and seating faces illustrate the mechanical connection.",
+        "source": "Fig. 3 · modeled fixture"
+      },
+      {
+        "n": "7a",
+        "parent": "7",
+        "name": "Reflecting face",
+        "short": "Mirror face",
+        "at": [
+          0.879,
+          0.703,
+          0.082
+        ],
+        "basis": "model",
+        "text": "The bright strip marks a redirecting surface on one vane. Rotation is schematic and has no calibration.",
+        "source": "Fig. 3 · mirror strips"
+      },
+      {
+        "n": "7b",
+        "parent": "7",
+        "name": "Vane tip",
+        "short": "Vane tip",
+        "at": [
+          1.36125,
+          -0.16925,
+          0.082
+        ],
+        "basis": "model",
+        "text": "A tip marker makes rotation visible. The drawing gives a radial pattern but no fabrication details or verified speed.",
+        "source": "Fig. 3 · redirector"
+      },
+      {
+        "n": "7c",
+        "parent": "7",
+        "name": "Positive branch",
+        "short": "Positive path",
+        "at": [
+          2.184,
+          1.084,
+          0.088
+        ],
+        "basis": "effect",
+        "text": "The red branch follows the positive signs in the sketch. Its direction encodes the sorting hypothesis.",
+        "source": "Fig. 3 · upper path"
+      },
+      {
+        "n": "7d",
+        "parent": "7",
+        "name": "Negative branch",
+        "short": "Negative path",
+        "at": [
+          2.146,
+          -0.435,
+          0.088
+        ],
+        "basis": "effect",
+        "text": "The gold branch follows the negative signs in the sketch. The paper proposes concentrating these intervals with additional optics.",
+        "source": "Fig. 3 · lower path"
+      },
+      {
+        "n": "8a",
+        "parent": "8",
+        "name": "Rotation hub",
+        "short": "Hub",
+        "at": [
+          0.879,
+          0.4,
+          0.136
+        ],
+        "basis": "model",
+        "text": "The central boss joins the vanes to the spindle. Its bearings and fasteners are illustrative.",
+        "source": "Fig. 3 · center of rotation"
+      },
+      {
+        "n": "9a",
+        "parent": "9",
+        "name": "Laser supports",
+        "short": "Laser posts",
+        "at": [
+          -3.284,
+          -0.497,
+          0.121
+        ],
+        "basis": "model",
+        "text": "Two posts place the source at the same optical height as the crystal. The paper supplies no mounting drawing.",
+        "source": "Fig. 3 · modeled supports"
+      },
+      {
+        "n": "9b",
+        "parent": "9",
+        "name": "Rear drive case",
+        "short": "Drive case",
+        "at": [
+          1.16,
+          0.315,
+          -0.467
+        ],
+        "basis": "model",
+        "text": "The case behind the mirror represents a drive system. The authors also discuss an optical alternative involving sodium gas.",
+        "source": "pp. 1368–69 · rotation"
+      },
+      {
+        "n": "10a",
+        "parent": "10",
+        "name": "Mounting grid",
+        "short": "Hole grid",
+        "at": [
+          1.51,
+          -1.165,
+          0.47
+        ],
+        "basis": "model",
+        "text": "The grid represents attachment positions on a typical optical table. Hole spacing and threads are unspecified.",
+        "source": "Fig. 3 · modeled work surface"
+      },
+      {
+        "n": "10b",
+        "parent": "10",
+        "name": "Bench feet",
+        "short": "Feet",
+        "at": [
+          -3.233,
+          -1.469,
+          0.681
+        ],
+        "basis": "model",
+        "text": "Feet separate the table from its surroundings. No vibration-isolation performance is implied.",
+        "source": "Fig. 3 · modeled supports"
+      },
+      {
+        "n": "10c",
+        "parent": "10",
+        "name": "Proposed focal region",
+        "short": "Target region",
+        "at": [
+          2.905,
+          -0.882,
+          0.088
+        ],
+        "basis": "effect",
+        "text": "The gold glow labels the authors’ hypothetical destination. The additional steering optics needed to reach it are unspecified.",
+        "source": "Fig. 3 · proposed destination"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Pulsed source",
+        "primary": "1",
+        "ids": [
+          "1",
+          "1a",
+          "2",
+          "2a",
+          "2b"
+        ]
+      },
+      {
+        "name": "Optical cavity",
+        "primary": "3",
+        "ids": [
+          "3",
+          "3a",
+          "4",
+          "4a",
+          "5",
+          "5a"
+        ]
+      },
+      {
+        "name": "Crystal fixture",
+        "primary": "6",
+        "ids": [
+          "6",
+          "6a",
+          "6b",
+          "9",
+          "9a"
+        ]
+      },
+      {
+        "name": "Mirror system",
+        "primary": "7",
+        "ids": [
+          "7",
+          "7a",
+          "7b",
+          "8",
+          "8a",
+          "9b"
+        ]
+      },
+      {
+        "name": "Pulse hypothesis",
+        "primary": "5",
+        "ids": [
+          "5",
+          "5b",
+          "7c",
+          "7d",
+          "10c"
+        ]
+      },
+      {
+        "name": "Bench",
+        "primary": "10",
+        "ids": [
+          "10",
+          "10a",
+          "10b"
+        ]
+      }
+    ]
+  },
+  "rueda": {
+    "short": {
+      "1": "Lid",
+      "2": "Rear wall",
+      "3": "End walls",
+      "4": "Front wall",
+      "5": "Floor",
+      "6": "Field mode",
+      "7": "Pan",
+      "8": "Stem",
+      "9": "Balance",
+      "10": "Indicator"
+    },
+    "extras": [
+      {
+        "n": "1a",
+        "name": "Removable fastener",
+        "short": "Fastener",
+        "at": [
+          1.168,
+          1.055,
+          0.564
+        ],
+        "text": "Recessed screws show a possible closure. Every loose fastener would have to remain in the mass inventory.",
+        "parent": "1",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "1b",
+        "name": "Lid seating line",
+        "short": "Seat",
+        "at": [
+          0.568,
+          1.043,
+          0.577
+        ],
+        "text": "An engraved perimeter calls attention to the seating surface. Electrical contact across a seam would require separate characterization.",
+        "parent": "1",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "2a",
+        "name": "Rear reflecting face",
+        "short": "Rear face",
+        "at": [
+          -0.68,
+          0.313,
+          -0.594
+        ],
+        "text": "The rear wall opposes the front face and provides an electromagnetic boundary.",
+        "parent": "2",
+        "basis": "drawing",
+        "source": "Mode discussion · pp. 8–9",
+        "cut": true
+      },
+      {
+        "n": "3a",
+        "name": "Left end conductor",
+        "short": "Left end",
+        "at": [
+          -1.09,
+          0.56,
+          0.03
+        ],
+        "text": "The two end faces together set a cavity dimension in the proposed rectangular geometry.",
+        "parent": "3",
+        "basis": "drawing",
+        "source": "Rueda & Haisch · p. 9",
+        "cut": true
+      },
+      {
+        "n": "3b",
+        "name": "End-wall seam",
+        "short": "Side seam",
+        "at": [
+          1.224,
+          0.26,
+          0.445
+        ],
+        "text": "The fine line represents a machined witness mark. It has no assigned electromagnetic function.",
+        "parent": "3",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "4a",
+        "name": "Front fastening point",
+        "short": "Front screw",
+        "at": [
+          1.156,
+          0.766,
+          0.742
+        ],
+        "text": "A visible end fastener indicates how the panel might be held during the first weighing.",
+        "parent": "4",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "4b",
+        "name": "Section through wall",
+        "short": "Section edge",
+        "at": [
+          0.986,
+          0.281,
+          0.66
+        ],
+        "text": "A slice exposes the inside of the enclosure. The physical test requires all six walls.",
+        "parent": "4",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9",
+        "cut": true
+      },
+      {
+        "n": "5a",
+        "name": "Pan contact face",
+        "short": "Base joint",
+        "at": [
+          0.851,
+          -0.376,
+          0.688
+        ],
+        "text": "The load is carried on the underside of the bottom conductor. A real contact could deform the box.",
+        "parent": "5",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "6a",
+        "name": "Central field lobe",
+        "short": "Mode lobe",
+        "at": [
+          0.03,
+          0.334,
+          -0.03
+        ],
+        "text": "The illustrative pattern peaks close to the middle. The actual field depends on the mode indices and polarization.",
+        "parent": "6",
+        "basis": "effect",
+        "source": "Eqs. 15–21 · pp. 8–9",
+        "cut": true
+      },
+      {
+        "n": "6b",
+        "name": "Mode boundary",
+        "short": "Mode edge",
+        "at": [
+          0.93,
+          0.327,
+          -0.18
+        ],
+        "text": "The drawn envelope falls away near the side wall. The mesh illustrates spatial variation without assigning an amplitude.",
+        "parent": "6",
+        "basis": "effect",
+        "source": "Eqs. 15–21 · pp. 8–9",
+        "cut": true
+      },
+      {
+        "n": "7a",
+        "name": "Pan perimeter",
+        "short": "Pan rim",
+        "at": [
+          0.625,
+          -0.413,
+          1.302
+        ],
+        "text": "The turned metal rim locates the load platform relative to the balance body.",
+        "parent": "7",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "7b",
+        "name": "Lower pan ring",
+        "short": "Pan ring",
+        "at": [
+          -0.488,
+          -0.471,
+          1.33
+        ],
+        "text": "The dark ring separates the weighing surface visually from the stem. No cooling power is implied.",
+        "parent": "7",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "8a",
+        "name": "Lower stem collar",
+        "short": "Stem flange",
+        "at": [
+          0.28,
+          -0.621,
+          0.419
+        ],
+        "text": "The collar shows the interface between the exposed load path and an unspecified measuring mechanism.",
+        "parent": "8",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "9a",
+        "name": "Support and leveling feet",
+        "short": "Leveling feet",
+        "at": [
+          1.19,
+          -1.257,
+          0.929
+        ],
+        "text": "The feet depict an isolated bench support. They illustrate a need to limit motion during weighing.",
+        "parent": "9",
+        "basis": "model",
+        "source": "Rueda & Haisch · p. 9"
+      },
+      {
+        "n": "10a",
+        "name": "Four-stage indicator",
+        "short": "State lamps",
+        "at": [
+          -0.629,
+          -0.884,
+          1.08
+        ],
+        "text": "Each block marks a step in the proposal. None is a numerical measurement.",
+        "parent": "10",
+        "basis": "model",
+        "source": "Test limits · pp. 9–10"
+      },
+      {
+        "n": "10b",
+        "name": "Observation cursor",
+        "short": "Time marker",
+        "at": [
+          0.125,
+          -0.882,
+          1.08
+        ],
+        "text": "This moving tick marks elapsed viewing time. Its position is independent of the cavity mass.",
+        "parent": "10",
+        "basis": "model",
+        "source": "Test limits · pp. 9–10"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Conducting walls",
+        "ids": [
+          "1a",
+          "1b",
+          "2a",
+          "3a",
+          "3b"
+        ]
+      },
+      {
+        "name": "Cavity section",
+        "ids": [
+          "4a",
+          "4b",
+          "5a",
+          "6a",
+          "6b"
+        ]
+      },
+      {
+        "name": "Load path",
+        "ids": [
+          "7a",
+          "7b",
+          "8a",
+          "9a"
+        ]
+      },
+      {
+        "name": "Readout",
+        "ids": [
+          "10a",
+          "10b"
+        ]
+      }
+    ]
   }
 };

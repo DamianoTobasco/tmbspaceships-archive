@@ -23,7 +23,8 @@
       '<div class="sheet-caption"><span></span><output></output></div>';
     const get=s=>panel.querySelector(s);
     const paper=get('.paper'),img=get('img'), picker=get('select');
-    const title=filing ? 'Patent drawing' : post ? 'Original drawing' : 'Archive illustration';
+    const study=filing?.study ? window.PAIS[filing.gp] : null;
+    const title=study ? 'Archive diagram' : filing ? 'Patent drawing' : post ? 'Original drawing' : 'Archive illustration';
     get('strong').textContent=title;
     let zoom=1,x=0,y=0,grab,focus,loaded=false;
     function paint() {
@@ -61,12 +62,14 @@
       loaded=false;
       img.alt=title+' for '+info.title+(filing ? ', '+picker.options[i].text : '');
       img.src=files[i];
-      get('a').href=files[i];
+      get('a').href=study ? study.figs[i] : files[i];
+      if (study) get('a').title=get('a').ariaLabel='Open original source page';
       fit();
     }
     img.onload=()=>{loaded=true;paint();};
     if (filing) {
-      files.forEach((_,i)=>picker.append(new Option(i?'Sheet '+i:'Front page',i)));
+      if (study) picker.ariaLabel='Study diagram';
+      files.forEach((_,i)=>picker.append(new Option(study?study.plates[i]:i?'Sheet '+i:'Front page',i)));
       picker.addEventListener('change',()=>showSheet(picker.selectedIndex));
     }
     function showSheet(i) {

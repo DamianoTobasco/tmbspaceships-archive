@@ -267,5 +267,128 @@ window.FinderData = {
       "810": "Inner blanket sections",
       "820": "Outer blanket"
     }
+  },
+  "cohen": {
+    "title": "Direct Fusion Drive",
+    "source": "NIAC · 2019",
+    "filing": "DFD2019",
+    "collection": "advanced",
+    "inventors": "Stephanie Thomas, Michael Paluszek, Samuel Cohen Samuel Cohen · Princeton field-reversed configuration",
+    "parts": {
+      "1": "Propellant feed",
+      "2": "Gas box",
+      "3": "Fuel injector",
+      "4": "RF antennas",
+      "5": "Axial field coils",
+      "6": "Wall & shielding",
+      "7": "Closed plasma core",
+      "8": "Scrape-off layer",
+      "9": "Magnetic nozzle",
+      "10": "Shield coolant",
+      "11": "Brayton converter",
+      "12": "Cryogenic unit",
+      "13": "RF amplifier",
+      "14": "Coil power bus"
+    }
+  },
+  "rostoker": {
+    "title": "Field-reversed confinement",
+    "source": "US 6,891,911 B2",
+    "filing": "US6891911B2",
+    "collection": "advanced",
+    "inventors": "Norman Rostoker, Michl Binderbauer, Eusebio Garate, Vitaly Bystritskii Rostoker, Binderbauer, Garate & Bystritskii · Plasma confinement",
+    "parts": {
+      "80": "Open field lines",
+      "82": "Closed field lines",
+      "84": "Separatrix",
+      "305": "Chamber wall",
+      "310": "Confining chamber",
+      "315": "Chamber axis",
+      "320": "Betatron flux coil",
+      "325": "Outer field coil",
+      "330": "Mirror coils",
+      "335": "Circulating plasma beam",
+      "340": "Beam injection ports",
+      "345": "Background plasma sources",
+      "350": "Incoming ion beam"
+    }
+  },
+  "slough": {
+    "title": "Pulsed fusion thruster",
+    "source": "US 9,082,516 B2",
+    "filing": "US9082516B2",
+    "collection": "advanced",
+    "inventors": "John Thomas Slough John Slough · Magnetically compressed plasma",
+    "parts": {
+      "206": "Foil liners",
+      "708": "Liner driver coils",
+      "1602": "Target plasma",
+      "1604": "Thruster chamber",
+      "1606": "Plasma driver coils",
+      "1608": "Thruster throat",
+      "1610": "Converging segments",
+      "1612": "Compressed blanket",
+      "1614": "Throat driver coils",
+      "1616": "Expanding metal plasma",
+      "1618": "Divergent field coils",
+      "1620": "Magnetic nozzle"
+    }
+  },
+  "vera": {
+    "title": "Casimir pillar array",
+    "source": "EPJ C · 81, 677",
+    "filing": "EPJC2021",
+    "collection": "advanced",
+    "inventors": "Harold White, Jerry Vera, Arum Han, Alexander R. Bruccoleri, Jonathan MacArthur White, Vera, Han, Bruccoleri & MacArthur · Cavity study",
+    "parts": {
+      "1": "Left cavity wall",
+      "2": "Right cavity wall",
+      "3": "Silver surface",
+      "4": "Mid-plane pillars",
+      "5": "Pickup spine",
+      "6": "Array carrier",
+      "7": "Wall ground rail",
+      "8": "Common pickup line",
+      "9": "Oscilloscope leads",
+      "10": "High-impedance scope"
+    }
+  },
+  "davis": {
+    "title": "Squeezed-light experiment",
+    "source": "STAIF · 2006",
+    "filing": "STAIF2006",
+    "collection": "advanced",
+    "inventors": "Eric W. Davis, Harold E. Puthoff Eric Davis & Hal Puthoff · Proposed optical experiment",
+    "parts": {
+      "1": "Pulsed laser head",
+      "2": "Beam port",
+      "3": "Lithium niobate crystal",
+      "4": "Input end coating",
+      "5": "Output end coating",
+      "6": "Resonator cradle",
+      "7": "Rotating mirror array",
+      "8": "Mirror spindle",
+      "9": "Optical posts and drive",
+      "10": "Optical table"
+    }
+  },
+  "rueda": {
+    "title": "Vacuum inertia test",
+    "source": "RH · 2005",
+    "filing": "RH2005",
+    "collection": "advanced",
+    "inventors": "Alfonso Rueda, Bernard Haisch Alfonso Rueda & Bernhard Haisch · Resonator weighing proposal",
+    "parts": {
+      "1": "Top conductor",
+      "2": "Rear conductor",
+      "3": "Pair of end walls",
+      "4": "Front conductor",
+      "5": "Floor conductor",
+      "6": "Resonant field pattern",
+      "7": "Weighing pan",
+      "8": "Force transfer stem",
+      "9": "Comparator body",
+      "10": "Measurement indicator"
+    }
   }
 };

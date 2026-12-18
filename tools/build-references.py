@@ -39,6 +39,12 @@ NAVY, INK, BLUE, GRAY, RULE = '#0a1a2a', '#10263a', '#006783', '#455b70', '#c9d5
 ICE, WARM, ORANGE, WHITE = '#94e6ff', '#ffb376', '#93410d', '#ffffff'
 REG, BOLD, MONO = 'Plex', 'PlexSemibold', 'JetBrains'
 SUBTITLES = {
+    'cohen':'Samuel Cohen, Stephanie Thomas and Michael Paluszek  /  Princeton DFD',
+    'rostoker':'Rostoker, Binderbauer, Garate and Bystritskii  /  Confinement chamber',
+    'slough':'John Thomas Slough  /  Magnetic liner compression and propulsion',
+    'vera':'White, Vera, Han, Bruccoleri and MacArthur  /  Patterned Casimir cavities',
+    'davis':'Eric Davis and Hal Puthoff  /  Proposed optical separation experiment',
+    'rueda':'Alfonso Rueda and Bernhard Haisch  /  Proposed cavity mass comparison',
     'volfson':'Boris Volfson  /  Rotating field generators inside a shielded hull',
     'haisch':'Bernhard Haisch and Garret Moddel  /  Casimir channel array',
     'tajmar':'Martin Tajmar and Clovis de Matos  /  Dual rotation in a cryostat',
@@ -125,6 +131,11 @@ class Reference:
         self.source_type=('Published application' if self.pat.endswith('A1') else 'Issued patent') if self.pat else (
             'Archive illustration' if not self.orig else 'Original poster' if self.key=='tmb-craft' else 'Original sketch')
         self.source_label='Open filing' if self.pat else 'Open illustration' if not self.orig else 'Open full drawing'
+        self.study=self.orig.get('study',False)
+        if self.study:
+            self.source=self.orig['sourcePage']
+            self.source_type='Study · Archive diagram'
+            self.source_label='Source page'
         self.pics={}
         self.plans=[('Assembly map',self.cover,None),('Source and limits',self.source_page,None),
                     ('Exploded view',self.exploded,None)]
@@ -212,7 +223,7 @@ class Reference:
                 base=Image.new('RGB',image.size,NAVY)
                 base.paste(image,(0,0),image.getchannel('A'))
                 image=base
-            if file.parent.name=='fig':
+            if file.parent.name=='fig' and not self.study:
                 # Keep fine black line art intact when zooming in.
                 im=ImageReader(image.convert('L'))
             else:
@@ -315,6 +326,7 @@ class Reference:
         self.rect(M,646,540,129,'#eff5f7')
         self.text(M+16,671,'How to read this reference',13.7,BOLD)
         kind='the filing’s reference marks' if self.pat else 'numbers assigned by the archive'
+        if self.study:kind='archive IDs for the apparatus and explanatory features'
         if self.key=='white':kind='patent numbers and archive IDs for the test circuit'
         if self.key=='haisch':kind='the illustrated loop and array references'
         body=f'The {len(self.main)} main entries use {kind}. The archive adds {len(self.extra)} lettered labels for details. These labels distinguish what the source shows from the model’s interpretations and visual effects.'
@@ -325,12 +337,13 @@ class Reference:
         title=self.orig.get('title') or (self.d['id']+'  /  '+self.title if self.orig else 'Fusion Drive  /  Archive illustration')
         self.header('Source and limits',title)
         origin=self.source_type.upper()
-        if self.pat:origin+='   /   '+self.orig.get('inventor','Salvatore Cezar Pais').upper()
+        if self.key=='vera':origin+='   /   WHITE, VERA, HAN, BRUCCOLERI AND MACARTHUR'
+        elif self.pat:origin+='   /   '+self.orig.get('inventor','Salvatore Cezar Pais').upper()
         elif self.orig:origin+='   /   @TMBSPACESHIPS'
         self.text(M,131,origin,9,MONO,BLUE,406)
         self.action(W-M-121,131,self.source_label,self.source,10)
         if self.pat:
-            indices=[self.orig['sheet']] if self.orig.get('sheet') else range(1,self.orig['figs'])
+            indices=[self.orig['sheet']] if self.orig.get('sheet') is not None else range(1,self.orig['figs'])
             files=[ROOT/self.library/'fig'/(self.pat+'-'+str(i)+'.png') for i in indices]
         elif self.orig:files=[ROOT/'media'/self.orig['image']]
         else:files=[self.cache/'reactor.png']
@@ -348,7 +361,7 @@ class Reference:
         self.text(M,583,'Reading the drawing',15,BOLD)
         yy=self.para(M,606,self.d['note']['reading'],239,11,14.5)
         if self.pat:
-            self.action(M,yy+9,'View publication record','https://patents.google.com/patent/'+self.pat+'/en')
+            self.action(M,yy+9,'View publication record',self.orig.get('src') or 'https://patents.google.com/patent/'+self.pat+'/en')
         elif self.orig:
             self.action(M,yy+9,'View original post','https://x.com/TMBSPACESHIPS/status/'+self.orig['post'])
         self.action(M,774,'Compare drawing and model',self.href(viz='compare'))
@@ -492,6 +505,9 @@ class Reference:
         if self.key=='tmb-mod': required.discard('7')
         if self.key=='white': required.discard('108')  # space between the walls
         if self.key=='mcguire': required.discard('310')  # plasma, outside hardware register
+        # Plasma and ejected material can have material entries but no separable hardware.
+        media={'cohen':{'7','8'},'rostoker':{'335','350'},'slough':{'1610','1612','1616'}}
+        required.difference_update(media.get(self.key,set()))
         assert required<=set(mapped),(self.key,'unmapped hardware',required-set(mapped))
         assert len(set(mapped))==len(mapped),(self.key,'duplicate hardware')
         self.text(M,418,'Assembly groups',15,BOLD)

@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advanced Physics · TMB Archive</title>
-<meta name="description" content="Examine five proposed machines for propulsion, gravity and energy. Compare interactive 3D cutaways with the drawings and read the evidence behind each design.">
+<meta name="description" content="Explore eleven designs for propulsion, gravity and energy. Compare interactive 3D cutaways with source diagrams and read the evidence behind each design.">
 <link rel="canonical" href="https://damianotobasco.github.io/tmbspaceships-archive/advanced.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TMBSPACESHIPS Archive">
 <meta property="og:title" content="Advanced Physics · TMB Archive">
-<meta property="og:description" content="Examine five proposed machines for propulsion, gravity and energy. Compare interactive 3D cutaways with the drawings and read the evidence behind each design.">
+<meta property="og:description" content="Explore eleven designs for propulsion, gravity and energy. Compare interactive 3D cutaways with source diagrams and read the evidence behind each design.">
 <meta property="og:url" content="https://damianotobasco.github.io/tmbspaceships-archive/advanced.html">
 <meta property="og:image" content="https://damianotobasco.github.io/tmbspaceships-archive/og-advanced.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cutaway of Boris Volfson’s proposed vacuum-pressure spacecraft">
+<meta property="og:image:alt" content="Cutaway of the proposed Princeton Direct Fusion Drive">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Advanced Physics · TMB Archive">
-<meta name="twitter:description" content="Examine five proposed machines for propulsion, gravity and energy. Compare interactive 3D cutaways with the drawings and read the evidence behind each design.">
+<meta name="twitter:description" content="Explore eleven designs for propulsion, gravity and energy. Compare interactive 3D cutaways with source diagrams and read the evidence behind each design.">
 <meta name="twitter:image" content="https://damianotobasco.github.io/tmbspaceships-archive/og-advanced.png">
 
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="icon" href="assets/orbit.svg?v=a7d2156ff5">
 <link rel="stylesheet" href="assets/style.css?v=40988e4ca9">
-<link rel="stylesheet" href="assets/studio.css?v=d9be886bb9">
+<link rel="stylesheet" href="assets/studio.css?v=1594852763">
 <link rel="stylesheet" href="assets/engineering.css?v=72d2eb8b9d">
 <link rel="stylesheet" href="assets/components.css?v=5d3c975352">
 <link rel="stylesheet" href="assets/finder.css?v=170a5f3ba3">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="assets/inspection.css?v=055065d6a6">
 </head>
 <body class="pais advanced">
-<a class="skip" href="#overview">Skip to the patents</a>
+<a class="skip" href="#overview">Skip to the library</a>
 <button class="totop fx" id="toTop" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
 <div class="mast">
@@ -57,7 +57,7 @@
     </nav>
     <button class="jump-search" type="button" aria-label="Search the archive" title="Search the archive (/)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-      <span>Search patents</span><kbd>/</kbd>
+      <span>Search library</span><kbd>/</kbd>
     </button>
   </div>
 </div>
@@ -95,7 +95,9 @@
   </div>
   <div class="stage" id="stage" aria-hidden="true"></div>
   <div class="model-nav">
+    <button type="button" class="rail-step" data-direction="-1" aria-label="Previous design" aria-controls="exhibits"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     <div class="model-strip" role="tablist" aria-label="Select a design" id="exhibits"></div>
+    <button type="button" class="rail-step" data-direction="1" aria-label="Next design" aria-controls="exhibits"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
 </header>
 
@@ -111,7 +113,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
       <span class="sr">Search</span>
     </label>
-    <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search names or patent text…">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search names or text…">
     <span class="console-stat" id="stat" aria-live="polite"></span>
     <kbd class="kbd-slash" aria-hidden="true">/</kbd>
   </div>
@@ -121,15 +123,15 @@
 <main class="deck pais-deck" id="results">
   <aside class="side" id="side" aria-label="Sections">
     <div class="side-group">
-      <h3>Filings <small>4 US · 1 PCT</small></h3>
+      <h3>Designs <small>11 models</small></h3>
       <ol class="pside" id="sideDocs"></ol>
     </div>
     <div class="side-group">
       <h3>On this page</h3>
       <ul class="pside-links">
         <li><a href="#overview">Overview &amp; timeline</a></li>
-        <li><a href="#drawings">Original drawings</a></li>
-        <li><a href="#library">Patent backup library</a></li>
+        <li><a href="#drawings">Drawing gallery</a></li>
+        <li><a href="#library">Source library</a></li>
         <li><a href="#researchers">Related research</a></li>
       </ul>
     </div>
@@ -145,7 +147,7 @@
 <footer class="foot">
   <div class="foot-in">
     <p>Patent records and original drawings via <b>Google Patents</b>. The international application includes a machine translation from German. Consult its original PDF for the authoritative text. Part of the <a href="index.html">@TMBSPACESHIPS archive</a>.</p>
-    <p class="foot-k">Keys: <kbd>/</kbd> search · <kbd>Esc</kbd> clear / close · <kbd>←</kbd>/<kbd>→</kbd> previous / next patent while reading</p>
+    <p class="foot-k">Keys: <kbd>/</kbd> search · <kbd>Esc</kbd> clear / close · <kbd>←</kbd>/<kbd>→</kbd> previous / next document while reading</p>
   </div>
 </footer>
 
@@ -153,8 +155,8 @@
   <div class="insp-head">
     <div class="insp-id" id="rdTitle"></div>
     <div class="insp-nav">
-      <button class="icon-btn" type="button" data-act="rd-prev" aria-label="Previous patent (←)">←</button>
-      <button class="icon-btn" type="button" data-act="rd-next" aria-label="Next patent (→)">→</button>
+      <button class="icon-btn" type="button" data-act="rd-prev" aria-label="Previous document (←)">←</button>
+      <button class="icon-btn" type="button" data-act="rd-next" aria-label="Next document (→)">→</button>
       <button class="icon-btn" type="button" data-act="rd-close" aria-label="Close (Esc)">✕</button>
     </div>
   </div>
@@ -179,27 +181,33 @@
 <dialog id="engineering" aria-labelledby="ref-title"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/advanced.js?v=fc2829f3ec"></script>
+<script src="data/advanced.js?v=775ad20ad5"></script>
 <script src="assets/reactor.js?v=02efa35eaf"></script>
 <script src="assets/patents.js?v=08a1fa2368"></script>
-<script src="assets/advanced.js?v=9e4339075c"></script>
-<script src="assets/engineering-data.js?v=cbaef0065a"></script>
-<script src="assets/material-ideas.js?v=21ffc07477"></script>
-<script src="assets/component-data.js?v=5e112dcdf9"></script>
+<script src="assets/advanced.js?v=aa10e573cd"></script>
+<script src="assets/engineering-data.js?v=0b49952738"></script>
+<script src="assets/material-ideas.js?v=5d83744534"></script>
+<script src="assets/component-data.js?v=26bb95fa5f"></script>
 <script src="assets/component-guide.js?v=974d9fb923"></script>
-<script src="assets/pais3d.js?v=bd32a73618"></script>
+<script src="assets/pais3d.js?v=1d270826c6"></script>
+<script src="assets/p3d-cohen.js?v=de0154153d"></script>
+<script src="assets/p3d-rostoker.js?v=d6c4591d5b"></script>
+<script src="assets/p3d-slough.js?v=f8d2fbc921"></script>
+<script src="assets/p3d-vera.js?v=04ee695e2f"></script>
+<script src="assets/p3d-davis.js?v=c612481e04"></script>
+<script src="assets/p3d-rueda.js?v=12546b36fe"></script>
 <script src="assets/p3d-volfson.js?v=0333369f10"></script>
 <script src="assets/p3d-haisch.js?v=6830351977"></script>
 <script src="assets/p3d-tajmar.js?v=7c3e9b6f98"></script>
 <script src="assets/p3d-white.js?v=923c98e56d"></script>
 <script src="assets/p3d-mcguire.js?v=62dc35860f"></script>
-<script src="assets/pais.js?v=b166e483df"></script>
-<script src="assets/finder-data.js?v=19291d7ed3"></script>
+<script src="assets/pais.js?v=44c91f06d3"></script>
+<script src="assets/finder-data.js?v=cf3e4b9c78"></script>
 <script src="assets/finder.js?v=6d4124061e"></script>
-<script src="assets/research-data.js?v=4c6fd11f1a"></script>
+<script src="assets/research-data.js?v=bdff237d87"></script>
 <script src="assets/research.js?v=e05d355fbb"></script>
-<script src="assets/inspection.js?v=3b877fe276"></script>
-<script src="assets/hero3d.js?v=27f1b448c2"></script>
-<script src="assets/engineering.js?v=1d557b9f15"></script>
+<script src="assets/inspection.js?v=2077ba9586"></script>
+<script src="assets/hero3d.js?v=c7850cbeea"></script>
+<script src="assets/engineering.js?v=e01b6790e1"></script>
 </body>
 </html>

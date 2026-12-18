@@ -1,4 +1,4 @@
-/* Shared Pais and Advanced Physics pages with five exhibits each, full-text search, drawings,
+/* Shared Pais and Advanced Physics pages, full-text search, drawings,
  * the backup library and a reader for each document's abstract, description, claims, drawings and
  * legal record.
  *
@@ -39,9 +39,10 @@
   function figHref(id, i) { return library + '/fig/' + id + '-' + i + '.png'; }
   function postHref(p) { return MODE === 'web' ? HOME + '#shot-' + p.n : HOME + '#post=' + p.id; }
   function plain(h) { return String(h).replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); }
-  function figName(id, i) { var n = D[id].figs.length - 1; return i === 0 ? 'Front-page drawing' : 'Sheet ' + i + ' of ' + n; }
+  function figName(id, i) { if (D[id].study) return D[id].plates[i]; var n = D[id].figs.length - 1; return i === 0 ? 'Front-page drawing' : 'Sheet ' + i + ' of ' + n; }
   // the dates a reader wants, taken from the patent office record
   function keyDates(id) {
+    if (D[id].study) return [['Year', D[id].issued]];
     var d = D[id], ev = d.events || [], lg = d.legal || [];
     var pub = ev.filter(function (e) { return e.type === 'publication'; })[0];
     var grant = ev.filter(function (e) { return e.type === 'granted'; })[0];
@@ -56,7 +57,7 @@
   }
   var PUBS = window.PAIS_PUBS || {}, RETRIEVED = window.PAIS_RETRIEVED || '';
   var TOTAL = { figs: 0, pages: 0, words: 0, bytes: 0, pdfs: 0 };
-  DOCS.forEach(function (id) { var d = D[id]; TOTAL.figs += d.figs.length; TOTAL.pages += d.pdfPages || 0; TOTAL.words += d.words || 0; TOTAL.bytes += d.pdfBytes || 0; TOTAL.pdfs++; });
+  DOCS.forEach(function (id) { var d = D[id]; TOTAL.figs += d.figs.length; TOTAL.pages += d.pdfPages || 0; TOTAL.words += d.words || 0; TOTAL.bytes += d.pdfBytes || 0; if (!d.study) TOTAL.pdfs++; });
   Object.keys(PUBS).forEach(function (k) { TOTAL.bytes += PUBS[k].pdfBytes || 0; TOTAL.pdfs++; });
 
   /* ════════════ hero: one blueprint sheet per patent, plotted in on change ════════════ */
@@ -167,7 +168,7 @@
   function initHero() {
     if (!hero) return;
     $('#exhibits').innerHTML = P.map(function (r, i) {
-      return '<button type="button" role="tab" aria-selected="false" data-pick="' + i + '" aria-label="' + esc(r.viz.hand) + '" title="' + esc(r.viz.hand) + '"><span>0' + (i + 1) + '</span>' +
+      return '<button type="button" role="tab" aria-selected="false" data-pick="' + i + '" aria-label="' + esc(r.viz.hand) + '" title="' + esc(r.viz.hand) + '"><span>' + String(i + 1).padStart(2, '0') + '</span>' +
         '<b>' + esc(r.viz.hand) + '</b></button>';
     }).join('');
     $('#exhibits').addEventListener('click', function (e) {
@@ -204,7 +205,7 @@
   /* ════════════ readouts + hints ════════════ */
   function initReadouts() {
     var granted = P.filter(function (r) { return r.status === 'lapsed' || r.status === 'granted'; }).length;
-    var items = [['Filings', P.length], ['Granted', granted], ['Drawings', TOTAL.figs], ['PDF pages', TOTAL.pages], ['Words', TOTAL.words]];
+    var items = advanced ? [['Designs', P.length], ['Patents', granted], ['Studies', P.filter(r=>r.study).length], ['Drawings', TOTAL.figs], ['Words', TOTAL.words]] : [['Filings', P.length], ['Granted', granted], ['Drawings', TOTAL.figs], ['PDF pages', TOTAL.pages], ['Words', TOTAL.words]];
     var el = $('#readouts');
     el.innerHTML = items.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + fint(r[1]) + '</dd></div>'; }).join('');
     if (!live) return;
@@ -219,7 +220,7 @@
       requestAnimationFrame(step);
     });
   }
-  var HINTS = advanced ? ['Casimir', 'superconductor', 'plasma confinement', 'Harold White', 'solenoids'] : ['vacuum polarization', 'Pelletron', 'xenon', 'gravitational wave', 'Lawson', 'London penetration depth', 'Schwinger'];
+  var HINTS = advanced ? ['Cohen', 'Field-reversed', 'Squeezed light', 'Casimir', 'Inertia', 'Slough'] : ['vacuum polarization', 'Pelletron', 'xenon', 'gravitational wave', 'Lawson', 'London penetration depth', 'Schwinger'];
   function initHints() {
     var el = $('#hints');
     if (!el) return;
@@ -237,8 +238,8 @@
   function buildIndex() {
     DOCS.forEach(function (id) {
       var d = D[id], head = '';
-      if (advanced) IDX.push({id:id, tab:'record', a:'', label:'Inventors and filing', html:esc([d.title,d.inventor,d.assignee,id,REC[id].summary].join(' · '))});
-      IDX.push({ id: id, tab: 'abstract', a: 'abs', label: 'Abstract', html: d.abstract });
+      if (advanced) IDX.push({id:id, tab:'record', a:'', label:d.study?'Authors and study':'Inventors and filing', html:esc([d.title,d.inventor,d.assignee,id,REC[id].summary].join(' · '))});
+      IDX.push({ id: id, tab: 'abstract', a: 'abs', label: d.study?'Study overview':'Abstract', html: d.abstract });
       d.description.forEach(function (b, k) {
         if (b.t === 'h') { head = plain(b.html); return; }
         IDX.push({ id: id, tab: 'description', a: 'p' + k, label: (b.n ? '¶ ' + pad4(b.n) : 'Description') + (head ? ' · ' + head.toLowerCase() : ''), html: b.html });
@@ -297,7 +298,7 @@
     stat.innerHTML = '<b>' + SQ.hits.length + '</b> passage' + (SQ.hits.length === 1 ? '' : 's') + '<span class="of"> · ' + ndocs + ' of ' + DOCS.length + ' documents</span><span class="ms"> · ' + Math.max(1, Math.round(ms)) + ' ms</span>';
     var list = SQ.doc ? SQ.hits.filter(function (h) { return h.id === SQ.doc; }) : SQ.hits, CAP = 150;
     box.innerHTML = '<section class="panel hits-panel">' +
-      '<div class="panel-head"><h2><span class="ph-k">Full-text hits</span><span class="ph-sub">“' + esc(SQ.q) + '” in ' + (advanced ? 'filing details, abstract, description and claims' : 'the abstract, description and claims') + '</span></h2>' +
+      '<div class="panel-head"><h2><span class="ph-k">Full-text hits</span><span class="ph-sub">“' + esc(SQ.q) + '” in ' + (advanced ? 'publications, reading notes and patent text' : 'the abstract, description and claims') + '</span></h2>' +
       '<button class="tool-btn" type="button" data-act="clear">Clear search</button></div>' +
       (SQ.hits.length ? '<div class="chips hit-docs">' + DOCS.filter(function (id) { return by[id]; }).map(function (id) {
         var m = meta(id);
@@ -324,23 +325,31 @@
         '<img src="' + figHref(id, i) + '" alt="" loading="lazy" decoding="async"></button>';
     }).join('');
   }
+  function studyLinks(id) {
+    const d=D[id];
+    return '<a class="tool-btn" target="_blank" rel="noopener" href="'+esc(d.src)+'">Publication ↗</a>'+
+      '<a class="tool-btn" target="_blank" rel="noopener" href="'+esc(d.figs[0])+'">Source page ↗</a>';
+  }
   function cardHTML(r, i) {
     var d = D[r.gp];
     return '<article class="pp-card" id="pais-' + r.key + '" style="--i:' + i + '">' +
-      '<div class="pp-viz" data-key="' + r.key + '" data-mode="bp"><canvas data-viz="' + i + '" role="img" aria-label="Animated cross-section of the ' + esc(r.title.toLowerCase()) + ', drawn from the patent text"></canvas></div>' +
+      '<div class="pp-viz" data-key="' + r.key + '" data-mode="bp"><canvas data-viz="' + i + '" role="img" aria-label="Animated cross-section of the ' + esc(r.title.toLowerCase()) + ', based on the source"></canvas></div>' +
       '<div class="pp-body">' +
-        '<header class="pp-head"><span class="pp-n">0' + (i + 1) + '</span>' +
+        '<header class="pp-head"><span class="pp-n">' + String(i + 1).padStart(2, '0') + '</span>' +
           '<div><h3>' + esc(r.title) + '</h3>' +
           '<p class="pp-no"><span class="pp-num">' + esc(r.no) + '</span><span class="pp-status ' + r.status + '">' + esc(r.statusText) + '</span></p></div>' +
         '</header>' +
         '<div class="pp-acts">' +
           (advanced ? '<button type="button" data-present="' + i + '" class="tool-btn pp-go">Inspect model ↗</button>' : '') +
           '<button class="tool-btn" type="button" data-engineering="' + r.key + '" aria-haspopup="dialog">Engineering details</button>' +
+          (d.study ?
+            '<button class="tool-btn pp-go" type="button" data-act="read" data-doc="'+r.gp+'" data-tab="description">Reading notes</button>'+
+            '<button class="tool-btn" type="button" data-act="read" data-doc="'+r.gp+'" data-tab="drawings">Diagrams</button>'+studyLinks(r.gp) :
           '<button class="tool-btn pp-go" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="description">Read the full ' + (r.gp.endsWith('A1') ? 'application' : 'patent') + ' <span>' + fint(d.words) + ' words</span></button>' +
           '<button class="tool-btn" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="claims">Claims · ' + d.claims.length + '</button>' +
           '<button class="tool-btn" type="button" data-act="read" data-doc="' + r.gp + '" data-tab="drawings">Drawings · ' + d.figs.length + '</button>' +
           '<a class="tool-btn" href="' + pdfHref(r.gp) + '" target="_blank" rel="noopener">PDF · ' + d.pdfPages + ' pp</a>' +
-          '<a class="tool-btn" href="' + GP + r.gp + '/en" target="_blank" rel="noopener">Google Patents ↗</a>' +
+          '<a class="tool-btn" href="' + GP + r.gp + '/en" target="_blank" rel="noopener">Google Patents ↗</a>') +
         '</div>' +
         '<div class="pp-cols">' +
           '<div class="pp-text"><p>' + esc(r.plain) + '</p>' +
@@ -350,7 +359,7 @@
           '<div class="pp-side">' +
             '<dl class="pp-dates">' + keyDates(r.gp).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' +
             '<dl class="pp-nums">' + r.nums.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
-            '<p class="pp-figk">Original drawings</p><div class="pp-figs">' + figThumbs(r.gp, 'pp-fig') + '</div>' +
+            '<p class="pp-figk">' + (d.study?'Archive diagrams':'Original drawings') + '</p><div class="pp-figs">' + figThumbs(r.gp, 'pp-fig') + '</div>' +
             '<p class="pp-by">' + esc(d.inventor) + ' · ' + esc(advanced ? d.assignee : 'US Navy') + '</p>' +
           '</div>' +
         '</div>' +
@@ -358,7 +367,7 @@
   }
   function drawingsHTML() {
     return '<section class="panel pp-section" id="drawings">' +
-      '<div class="panel-head"><h2><span class="ph-k">Original patent drawings</span><span class="ph-sub">' + TOTAL.figs + ' sheets as filed · tap to enlarge</span></h2></div>' +
+      '<div class="panel-head"><h2><span class="ph-k">'+(advanced?'Drawing gallery':'Original patent drawings')+'</span><span class="ph-sub">' + TOTAL.figs + (advanced?' patent images and archive diagrams':' sheets as filed')+' · tap to enlarge</span></h2></div>' +
       '<div class="dw-grid">' + DOCS.map(function (id) {
         var m = meta(id);
         return D[id].figs.map(function (u, i) {
@@ -370,21 +379,22 @@
   }
   function libraryHTML() {
     return '<section class="panel pp-section" id="library">' +
-      '<div class="panel-head"><h2><span class="ph-k">Patent backup library</span><span class="ph-sub">stored with this site · ' + TOTAL.pdfs + ' PDFs · ' + fbytes(TOTAL.bytes) + '</span></h2></div>' +
-      '<p class="lib-intro">Each record includes the published PDF, original drawings and a text copy. Use the PDF for the original equations and layout. <a href="' + library + '/MANIFEST.txt">Source files and checksums</a></p>' +
+      '<div class="panel-head"><h2><span class="ph-k">'+(advanced?'Source library':'Patent backup library')+'</span><span class="ph-sub">stored with this site · ' + TOTAL.pdfs + ' PDFs · ' + fbytes(TOTAL.bytes) + '</span></h2></div>' +
+      '<p class="lib-intro">'+(advanced?'The four studies include local reading notes and diagrams with links to the original publications. Each patent record includes the published PDF, drawings and searchable text.':'Each record includes the published PDF, original drawings and a text copy.')+' Use the PDF for the original equations and layout. <a href="' + library + '/MANIFEST.txt">Source files and checksums</a></p>' +
       '<ol class="lib">' + DOCS.map(function (id, k) {
         var m = meta(id), d = D[id];
         return '<li class="lib-row">' +
-          '<span class="lib-n">' + (REC[id] ? '0' + (m.i + 1) : '+') + '</span>' +
+          '<span class="lib-n">' + (REC[id] ? String(m.i + 1).padStart(2, '0') : '+') + '</span>' +
           '<div class="lib-main"><b class="lib-no">' + esc(m.no) + '</b><span class="lib-t">' + esc(m.title) + '</span>' +
             '<span class="lib-m"><span class="pp-status ' + m.status + '">' + esc(m.statusText) + '</span>' +
             keyDates(id).map(function (x) { return '<span>' + x[0] + ' ' + x[1] + '</span>'; }).join('') + '</span>' +
             (PUBS[id] ? pubLine(PUBS[id]) : '') + '</div>' +
           '<div class="lib-acts">' +
             '<button class="tool-btn pp-go" type="button" data-act="read" data-doc="' + id + '">Read</button>' +
+            (d.study ? studyLinks(id) :
             '<a class="tool-btn" href="' + pdfHref(id) + '" target="_blank" rel="noopener" title="Open the PDF">PDF · ' + d.pdfPages + ' pp · ' + fbytes(d.pdfBytes) + '</a>' +
             '<a class="tool-btn" href="' + pdfHref(id) + '" download="' + id + '.pdf" title="Download the PDF" aria-label="Download ' + esc(m.no) + ' PDF">↓</a>' +
-            '<a class="tool-btn" href="' + txtHref(id) + '" target="_blank" rel="noopener" title="Plain-text copy">Text</a>' +
+            '<a class="tool-btn" href="' + txtHref(id) + '" target="_blank" rel="noopener" title="Plain-text copy">Text</a>') +
           '</div></li>';
       }).join('') + '</ol></section>';
   }
@@ -418,7 +428,7 @@
         '<p>Between 2015 and 2018 Salvatore Cezar Pais, an aerospace engineer at the Naval Air Warfare Center Aircraft Division in Patuxent River, Maryland, filed five patent applications through the US Navy: a craft that reduces its own inertial mass, the field generator behind it, a gravitational-wave generator, a room-temperature superconductor and a compact fusion reactor. Three were granted; two were abandoned. All three granted patents have since lapsed for unpaid fees.</p>' +
         '<p class="pp-small">Each animated drawing is a cross-section built from the parts and numbers the patent itself describes (reference numerals in the labels). They illustrate the claims; nothing here has been demonstrated. The original drawings, the PDFs and the complete text of every filing are stored on this page: open any patent to read it.</p>' +
         '<nav class="pp-jump" aria-label="Jump to a patent">' + P.map(function (r, i) {
-          return '<a href="#pais-' + r.key + '" data-jump="pais-' + r.key + '"><b>0' + (i + 1) + '</b>' + esc(r.viz.hand) + '</a>';
+          return '<a href="#pais-' + r.key + '" data-jump="pais-' + r.key + '"><b>' + String(i + 1).padStart(2, '0') + '</b>' + esc(r.viz.hand) + '</a>';
         }).join('') + '</nav>' +
       '</div>' +
       '<ol class="pp-tl" aria-label="Timeline">' + tl + '</ol>' +
@@ -428,10 +438,10 @@
     $('#sideDocs').innerHTML = DOCS.map(function (id) {
       var m = meta(id);
       return '<li><a href="' + (REC[id] ? '#pais-' + m.key : '#read-' + id) + '" ' + (REC[id] ? 'data-jump="pais-' + m.key + '"' : 'data-act="read" data-doc="' + id + '"') + '>' +
-        '<b>' + (REC[id] ? '0' + (m.i + 1) : '+') + '</b><span>' + esc(REC[id] ? m.viz.hand : 'High Temperature Superconductor') + '<small>' + esc(m.no) + '</small></span>' +
+        '<b>' + (REC[id] ? String(m.i + 1).padStart(2, '0') : '+') + '</b><span>' + esc(REC[id] ? m.viz.hand : 'High Temperature Superconductor') + '<small>' + esc(m.no) + '</small></span>' +
         '<i class="st ' + m.status + '" title="' + esc(m.statusText) + '"></i></a></li>';
     }).join('');
-    $('#sideNote').innerHTML = 'Backed up here, readable offline: ' + TOTAL.pdfs + ' PDFs (' + fbytes(TOTAL.bytes) + '), ' + TOTAL.figs + ' original drawings, ' + fint(TOTAL.words) + ' words of full text and a plain-text copy of every document. Search covers every abstract, description and claim.';
+    $('#sideNote').innerHTML = advanced ? 'Search the full patent records and the archive’s research notes. Open a study to find its original publication.' : 'Backed up here, readable offline: ' + TOTAL.pdfs + ' PDFs (' + fbytes(TOTAL.bytes) + '), ' + TOTAL.figs + ' original drawings, ' + fint(TOTAL.words) + ' words of full text and a plain-text copy of every document. Search covers every abstract, description and claim.';
   }
   var vizzes = [], vRunning = false, vRaf = 0, vLast = 0, io = null;
   function buildOverview() {
@@ -466,7 +476,7 @@
   }
 
   /* ── 3D working models (pais3d.js): a card with a model gets a 3D / Blueprint switch ── */
-  var P3 = window.Pais3D, models = [];
+  var P3 = window.Pais3D, models = [], recentCards = [];
   function pref3D() { try { return localStorage.getItem('pais-viz'); } catch (e) { return null; } }
   function init3D(el) {
     if (!P3 || !P3.ok) return;
@@ -481,8 +491,7 @@
       var m = { viz: viz, box: box, inst: null, mode: 'bp', on: false, bp: viz.querySelector('canvas[data-viz]') };
       models.push(m);
       m.set = function (mode) {
-        if (mode === '3d' && !m.inst) m.inst = P3.create(box, key);
-        if (mode === '3d' && !m.inst) mode = 'bp';
+        if (mode === '3d' && !P3.scenes[key]) mode = 'bp';
         m.mode = mode;
         viz.setAttribute('data-mode', mode);
         box.hidden = mode !== '3d'; m.bp.hidden = mode === '3d';
@@ -509,8 +518,24 @@
     window.addEventListener('resize', function () { models.forEach(function (m) { if (m.inst && m.mode === '3d') m.inst.resize(); }); });
   }
   function run3D(m) {
-    if (!m.inst) return;
-    if (m.mode === '3d' && m.on && !document.hidden && !$('#overview').hidden) m.inst.start(); else m.inst.stop();
+    const visible = m.mode === '3d' && m.on && !document.hidden && !$('#overview').hidden;
+    if (!visible) { if (m.inst) m.inst.stop(); return; }
+    if (!m.inst) m.inst = P3.create(m.box, m.viz.dataset.key);
+    if (!m.inst) { m.set('bp'); return; }
+    m.inst.start();
+    // Long galleries can exhaust the browser's WebGL context limit. Keep the
+    // current cards and the most recent neighbours ready while browsing.
+    if (advanced && window.IntersectionObserver) {
+      recentCards = recentCards.filter(card => card !== m);
+      recentCards.push(m);
+      while (recentCards.length > 4) {
+        const i = recentCards.findIndex(card => !card.on);
+        if (i < 0) break;
+        const old = recentCards.splice(i,1)[0];
+        if (old.inst) old.inst.destroy();
+        old.inst = null;
+      }
+    }
   }
   function vSize(v) {
     var r = v.cv.getBoundingClientRect();
@@ -554,7 +579,8 @@
   var TABS = [['abstract', 'Abstract'], ['description', 'Description'], ['claims', 'Claims'], ['drawings', 'Drawings'], ['record', 'Record']];
   function rdTabsHTML(id) {
     var d = D[id];
-    return TABS.map(function (t) {
+    var tabs = d.study ? [['abstract','Overview'],['description','Reading notes'],['drawings','Diagrams'],['record','Publication']] : TABS;
+    return tabs.map(function (t) {
       var n = t[0] === 'claims' ? d.claims.length : t[0] === 'drawings' ? d.figs.length : 0;
       return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (RD.tab === t[0]) + '">' + t[1] + (n ? ' <span class="rd-n">' + n + '</span>' : '') + '</button>';
     }).join('');
@@ -577,6 +603,11 @@
   }
   function rdBodyHTML(id, tab) {
     var d = D[id], m = meta(id), h = '';
+    if (d.study && (tab === 'abstract' || tab === 'record' || tab === 'claims')) {
+      return '<p class="rd-k">'+esc(d.assignee)+' · '+esc(d.issued)+'</p><h3>'+esc(d.title)+'</h3>'+
+        '<p class="pp-by">'+esc(d.inventor)+'</p><p class="rd-abs">'+d.abstract+'</p><p class="rd-note">'+esc(m.note)+'</p>'+
+        '<div class="pp-acts rd-acts">'+studyLinks(id)+'</div>';
+    }
     if (tab === 'abstract') {
       h = '<p class="rd-k">Abstract</p><p class="rd-abs">' + d.abstract + '</p>';
       if (REC[id]) h += '<p class="rd-k">In plain words</p><p class="rd-plain">' + esc(m.plain) + '</p>';
@@ -603,7 +634,7 @@
       h = '<div class="rd-figs">' + d.figs.map(function (u, i) {
         return '<figure class="dw"><button type="button" data-act="fig" data-doc="' + id + '" data-i="' + i + '" aria-label="Enlarge ' + esc(figName(id, i)) + '">' +
           '<img src="' + figHref(id, i) + '" alt="' + esc(m.title + ': ' + figName(id, i)) + '" loading="lazy"></button>' +
-          '<figcaption><b>' + esc(figName(id, i)) + '</b><a href="' + figHref(id, i) + '" target="_blank" rel="noopener">PNG ↗</a></figcaption></figure>';
+          '<figcaption><b>' + esc(figName(id, i)) + '</b><a href="' + (d.study ? d.figs[i] : figHref(id,i)) + '" target="_blank" rel="noopener">'+(d.study?'Source':'PNG')+' ↗</a></figcaption></figure>';
       }).join('') + '</div>';
     } else if (tab === 'record') {
       var evs = (d.events || []).map(function (e) {
@@ -619,6 +650,10 @@
         (legal ? '<p class="rd-k">Legal events</p><table class="syntax rd-legal"><tbody>' + legal + '</tbody></table>' : '') +
         (cpc ? '<p class="rd-k">Classifications</p><ul class="rd-cpc">' + cpc + '</ul>' : '') +
         '<p class="pp-src">From the Google Patents record for ' + esc(m.no) + '. Status reflects the indexed record and may change.</p>' + docLinks(id);
+    }
+    if (d.study) {
+      h='<p class="rd-note">Archive notes and diagrams interpret the publication. Component IDs are assigned by this archive. Use the linked source pages to check the original.</p>' +
+        '<div class="pp-acts rd-acts">'+studyLinks(id)+'</div>'+h;
     }
     if (id.startsWith('WO')) h='<p class="rd-note">Description and claims translated from German by Google Patents. See the original <a target="_blank" rel="noopener" href="'+pdfHref(id)+'">published PDF</a> for wording and equations.</p>'+h;
     return h;
@@ -674,7 +709,7 @@
     if (!D[id]) return;
     var was = RD.dlg.open;
     var anim = was ? (RD.id === id ? 'sw-tab' : (DOCS.indexOf(id) > DOCS.indexOf(RD.id) ? 'sw-next' : 'sw-prev')) : '';
-    RD.id = id; RD.tab = tab || 'abstract';
+    RD.id = id; RD.tab = D[id].study && tab === 'claims' ? 'record' : tab || 'abstract';
     if (!was) {
       RD.last = document.activeElement;
       if (RD.dlg.showModal) RD.dlg.showModal(); else RD.dlg.setAttribute('open', '');
@@ -711,7 +746,8 @@
     $('#lbStage').innerHTML = '<img src="' + src + '" alt="' + esc(m.title + ': ' + figName(x.id, x.i)) + '">';
     $('#lbCap').innerHTML = '<span class="shot-no">' + esc(m.no) + ' · ' + esc(figName(x.id, x.i)) + '</span>' + esc(m.title);
     $('#lbCount').textContent = (LB.i + 1) + ' / ' + LB.list.length;
-    $('#lbOpen').href = src;
+    $('#lbOpen').href = D[x.id].study ? D[x.id].figs[x.i] : src;
+    if (advanced) $('#lbOpen').textContent = D[x.id].study ? 'Source ↗' : 'PNG ↗';
   }
   function lbStep(d) { LB.i = (LB.i + d + LB.list.length) % LB.list.length; lbShow(); }
 
@@ -784,7 +820,7 @@
     if (e.key === '/') { e.preventDefault(); $('#q').focus(); $('#q').select(); }
   });
   function readHash() {
-    var h = decodeURIComponent(location.hash.slice(1)), m = /^read-((?:US|WO)\w+?)(?:-(abstract|description|claims|drawings|record))?$/.exec(h);
+    var h = decodeURIComponent(location.hash.slice(1)), m = /^read-([A-Za-z0-9]+)(?:-(abstract|description|claims|drawings|record))?$/.exec(h);
     if (m && D[m[1]]) { openReader(m[1], m[2] || 'abstract'); return; }
     if (h && document.getElementById(h)) requestAnimationFrame(function () { jumpTo(h); });
   }

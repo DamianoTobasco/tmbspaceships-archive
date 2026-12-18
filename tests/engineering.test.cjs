@@ -62,6 +62,14 @@ for (const [key, scene] of Object.entries(scenes)) {
         const p=d.description[item.paragraph];
         if(advancedDocs[patent.gp]){
           assert.ok(d.figs[item.sheet], key+' / '+n+' drawing sheet');
+          if (d.study) {
+            assert.equal(d.claims.length,0);
+            assert.equal(p.t,'p');
+            assert.ok(p.html.trim().length>20,key+' / '+n+' source note');
+            assert.ok(d.description[item.paragraph-1].html.startsWith(n+' · '),key+' / '+n+' source heading');
+            assert.match(d.figs[item.sheet],/^https:\/\/.+#page=\d+$/);
+            continue;
+          }
           for(const suffix of ['text/'+patent.gp+'.txt','pdf/'+patent.gp+'.pdf','fig/'+patent.gp+'-'+item.sheet+'.png'])
             assert.ok(fs.existsSync(path.join(root,'advanced',suffix)));
         }
@@ -94,7 +102,7 @@ for (const [key, scene] of Object.entries(scenes)) {
   });
 }
 
-test('Advanced Physics manifest covers every local source and unaltered sheet', () => {
+test('Advanced Physics manifest covers every local source and diagram', () => {
   const {createHash} = require('node:crypto');
   const archive = path.join(root,'advanced');
   const files = new Set();
@@ -109,8 +117,15 @@ test('Advanced Physics manifest covers every local source and unaltered sheet', 
   require('../assets/component-data.js');
   for (const {gp,key,sheet,turn=[]} of window.PaisViz.list) {
     const doc = advancedDocs[gp];
-    assert.ok(files.delete('pdf/'+gp+'.pdf'));
-    assert.ok(files.delete('text/'+gp+'.txt'));
+    if (doc.study) {
+      assert.equal(doc.figs.length,doc.plates.length);
+      assert.ok(doc.inventor && doc.assignee && doc.title);
+      assert.equal(new URL(doc.src).protocol,'https:');
+      assert.equal(doc.description.length,2*scenes[key].parts.length);
+    } else {
+      assert.ok(files.delete('pdf/'+gp+'.pdf'));
+      assert.ok(files.delete('text/'+gp+'.txt'));
+    }
     doc.figs.forEach((_,i) => assert.ok(files.delete('fig/'+gp+'-'+i+'.png')));
     for (const i of [sheet,...turn]) assert.ok(doc.figs[i],gp+' / '+i);
     for (const item of window.ComponentData[key].extras) {

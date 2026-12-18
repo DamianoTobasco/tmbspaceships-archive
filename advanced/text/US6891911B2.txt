@@ -1,0 +1,643 @@
+Formation of a field reversed configuration for magnetic and electrostatic confinement of plasma
+
+US6891911B2   ·   2005-05-10
+
+Norman Rostoker, Michl Binderbauer, Eusebio Garate, Vitaly Bystritskii
+
+https://patents.google.com/patent/US6891911B2/en
+
+Consult the official PDF for the original typesetting, equations and drawings.
+
+ABSTRACT
+
+A system and method for containing plasma and forming a Field Reversed Configuration (FRC) magnetic topology are described in which plasma ions are contained magnetically in stable, non-adiabatic orbits in the FRC. Further, the electrons are contained electrostatically in a deep energy well, created by tuning an externally applied magnetic field. The simultaneous electrostatic confinement of electrons and magnetic confinement of ions avoids anomalous transport and facilitates classical containment of both electrons and ions. In this configuration, ions and electrons may have adequate density and temperature so that upon collisions they are fused together by nuclear force, thus releasing fusion energy. Moreover, the fusion fuel plasmas that can be used with the present confinement system and method are not limited to neutronic fuels only, but also advantageously include advanced fuels.
+
+DESCRIPTION
+
+CROSS-REFERENCE TO RELATED APPLICATION
+
+[0002] This application is a continuation of U.S. Ser. No. 10/066,424, filed Jan. 31, 2002, now U.S. Pat. No. 6,664,740, which claims the benefit of provisional U.S. application Ser. No. 60/266,074, filed Feb. 1, 2001, and provisional U.S. application Ser. No. 60/297,086, filed on Jun. 8, 2001, which applications are fully incorporated herein by reference.
+
+FIELD OF THE INVENTION
+
+[0003] The invention relates generally to the field of plasma physics, and, in particular, to methods and apparati for confining plasma. Plasma confinement is particularly of interest for the purpose of enabling a nuclear fusion reaction.
+
+BACKGROUND OF THE INVENTION
+
+[0004] Fusion is the process by which two light nuclei combine to form a heavier one. The fusion process releases a tremendous amount of energy in the form of fast moving particles. Because atomic nuclei are positively charged—due to the protons contained therein—there is a repulsive electrostatic, or Coulomb, force between them. For two nuclei to fuse, this repulsive barrier must be overcome, which occurs when two nuclei are brought close enough together where the short-range nuclear forces become strong enough to overcome the Coulomb force and fuse the nuclei. The energy necessary for the nuclei to overcome the Coulomb barrier is provided by their thermal energies, which must be very high. For example, the fusion rate can be appreciable if the temperature is at least of the order of 10 4 eV—corresponding roughly to 100 million degrees Kelvin. The rate of a fusion reaction is a function of the temperature, and it is characterized by a quantity called reactivity. The reactivity of a D-T reaction, for example, has a broad peak between 30 keV and 100 keV.
+
+[0005] Typical fusion reactions include: D+D→He 3 (0.8 MeV)+ n (2.5 MeV), D+T→α(3.6 MeV)+ n (14.1 MeV), D+He 3 →α(3.7 MeV)+ p (14.7 MeV), and p +B 11 →3α(8.7 MeV), where D indicates deuterium, T indicates tritium, α indicates a helium nucleus, n indicates a neutron, p indicates a proton, He indicates helium, and B 11 indicates Boron-11. The numbers in parentheses in each equation indicate the kinetic energy of the fusion products.
+
+[0006] The first two reactions listed above—the D-D and D-T reactions—are neutronic, which means that most of the energy of their fusion products is carried by fast neutrons. The disadvantages of neutronic reactions are that (1) the flux of fast neutrons creates many problems, including structural damage of the reactor walls and high levels of radioactivity for most construction materials; and (2) the energy of fast neutrons is collected by converting their thermal energy to electric energy, which is very inefficient (less than 30%). The advantages of neutronic reactions are that (1) their reactivity peaks at a relatively low temperature; and (2) their losses due to radiation are relatively low because the atomic numbers of deuterium and tritium are 1.
+
+[0007] The reactants in the other two equations—D-He 3 and p-B 11 —are called advanced fuels. Instead of producing fast neutrons, as in the neutronic reactions, their fusion products are charged particles. One advantage of the advanced fuels is that they create much fewer neutrons and therefore suffer less from the disadvantages associated with them. In the case of D-He 3 , some fast neutrons are produced by secondary reactions, but these neutrons account for only about 10 per cent of the energy of the fusion products. The p-B 11 reaction is free of fast neutrons, although it does produce some slow neutrons that result from secondary reactions but create much fewer problems. Another advantage of the advanced fuels is that the energy of their fusion products can be collected with a high efficiency, up to 90 per cent. In a direct energy conversion process, their charged fusion products can be slowed down and their kinetic energy converted directly to electricity.
+
+[0008] The advanced fuels have disadvantages, too. For example, the atomic numbers of the advanced fuels are higher (2 for He 3 and 5 for B 11 ) Therefore, their radiation losses are greater than in the neutronic reactions. Also, it is much more difficult to cause the advanced fuels to fuse. Their peak reactivities occur at much higher temperatures and do not reach as high as the reactivity for D-T. Causing a fusion reaction with the advanced fuels thus requires that they be brought to a higher energy state where their reactivity is significant. Accordingly, the advanced fuels must be contained for a longer time period wherein they can be brought to appropriate fusion conditions.
+
+[0009] The containment time for a plasma is Δt=r 2 /D, where r is a minimum plasma dimension and D is a diffusion coefficient. The classical value of the diffusion coefficient is D c =α i 2 /τ ie , where α i is the ion gyroradius and τ ie is the ion-electron collision time. Diffusion according to the classical diffusion coefficient is called classical transport. The Bohm diffusion coefficient, attributed to short-wavelength instabilities, is D B =({fraction (1/16)})α i 2 Ω i , where Ω i is the ion gyrofrequency. Diffusion according to this relationship is called anomalous transport. For fusion conditions, D B /D c =({fraction (1/16)})Ω i τ ie ≅10 8 , anomalous transport results in a much shorter containment time than does classical transport. This relation determines how large a plasma must be in a fusion reactor, by the requirement that the containment time for a given amount of plasma must be longer than the time for the plasma to have a nuclear fusion reaction. Therefore, classical transport condition is more desirable in a fusion reactor, allowing for smaller initial plasmas.
+
+[0010] In early experiments with toroidal confinement of plasma, a containment time of Δt≅r 2 /D B was observed. Progress in the last 40 years has increased the containment time to Δt≅1000r 2 /D B . One existing fusion reactor concept is the Tokamak. The magnetic field of a Tokamak 68 and a typical particle orbit 66 are illustrated in FIG. 5 . For the past 30 years, fusion efforts have been focussed on the Tokamak reactor using a D-T fuel. These efforts have culminated in the International Thermonuclear Experimental Reactor (ITER), illustrated in FIG. 7 . Recent experiments with Tokamaks suggest that classical transport, Δt≅r 2 /D c , is possible, in which case the minimum plasma dimension can be reduced from meters to centimeters. These experiments involved the injection of energetic beams (50 to 100 keV), to heat the plasma to temperatures of 10 to 30 keV. See W. Heidbrink & G. J. Sadler, 34 Nuclear Fusion 535 (1994). The energetic beam ions in these experiments were observed to slow down and diffuse classically while the thermal plasma continued to diffuse anomalously fast. The reason for this is that the energetic beam ions have a large gyroradius and, as such, are insensitive to fluctuations with wavelengths shorter than the ion gyroradius (λ<α i ). The short-wavelength fluctuations tend to average over a cycle and thus cancel. Electrons, however, have a much smaller gyroradius, so they respond to the fluctuations and transport anomalously.
+
+[0011] Because of anomalous transport, the minimum dimension of the plasma must be at least 2.8 meters. Due to this dimension, the ITER was created 30 meters high and 30 meters in diameter. This is the smallest D-T Tokamak-type reactor that is feasible. For advanced fuels, such as D-He 3 and p-B 11 , the Tokamak-type reactor would have to be much larger because the time for a fuel ion to have a nuclear reaction is much longer. A Tokamak reactor using D-T fuel has the additional problem that most of the energy of the fusion products energy is carried by 14 MeV neutrons, which cause radiation damage and induce reactivity in almost all construction materials due to the neutron flux. In addition, the conversion of their energy into electricity must be by a thermal process, which is not more than 30% efficient.
+
+[0012] Another proposed reactor configuration is a colliding beam reactor. In a colliding beam reactor, a background plasma is bombarded by beams of ions. The beams comprise ions with an energy that is much larger than the thermal plasma. Producing useful fusion reactions in this type of reactor has been infeasible because the background plasma slows down the ion beams. Various proposals have been made to reduce this problem and maximize the number of nuclear reactions.
+
+[0013] For example, U.S. Pat. No. 4,065,351 to Jassby et al. discloses a method of producing counterstreaming colliding beams of deuterons and tritons in a toroidal confinement system. In U.S. Pat. No. 4,057,462 to Jassby et al., electromagnetic energy is injected to counteract the effects of bulk equilibrium plasma drag on one of the ion species. The toroidal confinement system is identified as a Tokamak. In U.S. Pat. No. 4,894,199 to Rostoker, beams of deuterium and tritium are injected and trapped with the same average velocity in a Tokamak, mirror, or field reversed configuration. There is a low density cool background plasma for the sole purpose of trapping the beams. The beams react because they have a high temperature, and slowing down is mainly caused by electrons that accompany the injected ions. The electrons are heated by the ions in which case the slowing down is minimal.
+
+[0014] In none of these devices, however, does an equilibrium electric field play any part. Further, there is no attempt to reduce, or even consider, anomalous transport.
+
+[0015] Other patents consider electrostatic confinement of ions and, in some cases, magnetic confinement of electrons. These include U.S. Pat. No. 3,258,402 to Farnsworth and U.S. Pat. No. 3,386,883 to Farnsworth, which disclose electrostatic confinement of ions and inertial confinement of electrons; U.S. Pat. No. 3,530,036 to Hirsch et al. and U.S. Pat. No. 3,530,497 to Hirsch et al. are similar to Farnsworth; U.S. Pat. No. 4,233,537 to Limpaecher, which discloses electrostatic confinement of ions and magnetic confinement of electrons with multipole cusp reflecting walls; and U.S. Pat. No. 4,826,646 to Bussard, which is similar to Limpaecher and involves point cusps. None of these patents consider electrostatic confinement of electrons and magnetic confinement of ions. Although there have been many research projects on electrostatic confinement of ions, none of them have succeeded in establishing the required electrostatic fields when the ions have the required density for a fusion reactor. Lastly, none of the patents cited above discuss a field reversed configuration magnetic topology.
+
+[0016] The field reversed configuration (FRC) was discovered accidentally around 1960 at the Naval Research Laboratory during theta pinch experiments. A typical FRC topology, wherein the internal magnetic field reverses direction, is illustrated in FIG. 8 and FIG. 10, and particle orbits in a FRC are shown in FIG. 11 and FIG. 14 . Regarding the FRC, many research programs have been supported in the United States and Japan. There is a comprehensive review paper on the theory and experiments of FRC research from 1960-1988. See M. Tuszewski, 28 Nuclear Fusion 2033, (1988). A white paper on FRC development describes the research in 1996 and recommendations for future research. See L. C. Steinhauer et al., 30 Fusion Technology 116 (1996). To this date, in FRC experiments the FRC has been formed with the theta pinch method. A consequence of this formation method is that the ions and electrons each carry half the current, which results in a negligible electrostatic field in the plasma and no electrostatic confinement. The ions and electrons in these FRCs were contained magnetically. In almost all FRC experiments, anomalous transport has been assumed. See, e.g., Tuszewski, beginning of section 1.5.2, at page 2072.
+
+SUMMARY OF THE INVENTION
+
+[0017] To address the problems faced by previous plasma containment systems, a system and apparatus for containing plasma are herein described in which plasma ions are contained magnetically in stable, large orbits and electrons are contained electrostatically in an energy well. A major innovation of the present invention over all previous work with FRCs is the simultaneous electrostatic confinement of electrons and magnetic confinement of ions, which tends to avoid anomalous transport and facilitate classical containment of both electrons and ions. In this configuration, ions may have adequate density and temperature so that upon collisions they are fused together by the nuclear force, thus releasing fusion energy.
+
+[0018] In a preferred embodiment, a plasma confinement system comprises a chamber, a magnetic field generator for applying a magnetic field in a direction substantially along a principle axis, and an annular plasma layer that comprises a circulating beam of ions. Ions of the annular plasma beam layer are substantially contained within the chamber magnetically in orbits and the electrons are substantially contained in an electrostatic energy well. In one aspect of one preferred embodiment a magnetic field generator comprises a current coil. Preferably, the system further comprises mirror coils near the ends of the chamber that increase the magnitude of the applied magnetic field at the ends of the chamber. The system may also comprise a beam injector for injecting a neutralized ion beam into the applied magnetic field, wherein the beam enters an orbit due to the force caused by the applied magnetic field. In another aspect of the preferred embodiments, the system forms a magnetic field having a topology of a field reversed configuration.
+
+[0019] Also disclosed is a method of confining plasma comprising the steps of magnetically confining the ions in orbits within a magnetic field and electrostatically confining the electrons in an energy well. An applied magnetic field may be tuned to produce and control the electrostatic field. In one aspect of the method the field is tuned so that the average electron velocity is approximately zero. In another aspect, the field is tuned so that the average electron velocity is in the same direction as the average ion velocity. In another aspect of the method, the method forms a field reversed configuration magnetic field, in which the plasma is confined.
+
+[0020] In another aspect of the preferred embodiments, an annular plasma layer is contained within a field reversed configuration magnetic field. The plasma layer comprises positively charged ions, wherein substantially all of the ions are non-adiabatic, and electrons contained within an electrostatic energy well. The plasma layer is caused to rotate and form a magnetic self-field of sufficient magnitude to cause field reversal.
+
+[0021] In other aspects of the preferred embodiments, the plasma may comprise at least two different ion species, one or both of which may comprise advanced fuels.
+
+[0022] Having a non-adiabatic plasma of energetic, large-orbit ions tends to prevent the anomalous transport of ions. This can be done in a FRC, because the magnetic field vanishes (i.e., is zero) over a surface within the plasma. Ions having a large orbit tend to be insensitive to short-wavelength fluctuations that cause anomalous transport.
+
+[0023] Magnetic confinement is ineffective for electrons because they have a small gyroradius—due to their small mass—and are therefore sensitive to short-wavelength fluctuations that cause anomalous transport. Therefore, the electrons are effectively confined in a deep potential well by an electrostatic field, which tends to prevent the anomalous transport of energy by electrons. The electrons that escape confinement must travel from the high density region near the null surface to the surface of the plasma. In so doing, most of their energy is spent in ascending the energy well. When electrons reach the plasma surface and leave with fusion product ions, they have little energy left to transport. The strong electrostatic field also tends to make all the ion drift orbits rotate in the diamagnetic direction, so that they are contained. The electrostatic field further provides a cooling mechanism for electrons, which reduces their radiation losses.
+
+[0024] The increased containment ability allows for the use of advanced fuels such as D-He 3 and p-B 11 , as well as neutronic reactants such as D-D and D-T. In the D-He 3 reaction, fast neutrons are produced by secondary reactions, but are an improvement over the D-T reaction. The p-B 11 reaction, and the like, is preferable because it avoids the problems of fast neutrons completely.
+
+[0025] Another advantage of the advanced fuels is the direct energy conversion of energy from the fusion reaction because the fusion products are moving charged particles, which create an electrical current. This is a significant improvement over Tokamaks, for example, where a thermal conversion process is used to convert the kinetic energy of fast neutrons into electricity. The efficiency of a thermal conversion process is lower than 30%, whereas the efficiency of direct energy conversion can be as high as 90%.
+
+[0026] Other aspects and features of the present invention will become apparent from consideration of the following description taken in conjunction with the accompanying drawings.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0027] Preferred embodiments are illustrated by way of example, and not by way of limitation, in the figures of the accompanying drawings, in which like reference numerals refer to like components.
+
+[0028] FIGS. 1A and 1B show, respectively, the Lorentz force acting on a positive and a negative charge.
+
+[0029] FIGS. 2A and 2B show Larmor orbits of charged particles in a constant magnetic field.
+
+[0030] FIG. 3 shows the {right arrow over (E)}×{right arrow over (B)} drift.
+
+[0031] FIG. 4 shows the gradient drift.
+
+[0032] FIG. 5 shows an adiabatic particle orbit in a Tokamak.
+
+[0033] FIG. 6 shows a non-adiabatic particle orbit in a betatron.
+
+[0034] FIG. 7 shows the International Thermonuclear Experimental Reactor (ITER).
+
+[0035] FIG. 8 shows the magnetic field of a FRC.
+
+[0036] FIGS. 9A and 9B show, respectively, the diamagnetic and the counterdiamagnetic direction in a FRC.
+
+[0037] FIG. 10 shows the colliding beam system.
+
+[0038] FIG. 11 shows a betatron orbit.
+
+[0039] FIGS. 12A and 12B show, respectively, the magnetic field and the direction of the gradient drift in a FRC.
+
+[0040] FIGS. 13A and 13B show, respectively, the electric field and the direction of the {fraction (E)}×{fraction (B)} drift in a FRC.
+
+[0041] FIGS. 14A, 14 B and 14 C show ion drift orbits.
+
+[0042] FIGS. 15A and 15B show the Lorentz force at the ends of a FRC.
+
+[0043] FIGS. 16A and 16B show the tuning of the electric field and the electric potential in the colliding beam system.
+
+[0044] FIG. 17 shows a Maxwell distribution.
+
+[0045] FIGS. 18A and 18B show transitions from betatron orbits to drift orbits due to large-angle, ion-ion collisions.
+
+[0046] FIG. 19 show A, B, C and D betatron orbits when small-angle, electron-ion collisions are considered.
+
+[0047] FIGS. 20A, 20 B and 20 C show the reversal of the magnetic field in a FRC.
+
+[0048] FIGS. 21A, 21 B, 21 C and 21 D show the effects due to tuning of the external magnetic field B 0 in a FRC.
+
+[0049] FIGS. 22A, 22 B, 22 C and 22 D show iteration results for a D-T plasma.
+
+[0050] FIGS. 23A, 23 B, 23 C, and 23 D show iteration results for a D-He 3 plasma.
+
+[0051] FIG. 24 shows iteration results for a p-B 11 plasma.
+
+[0052] FIG. 25 shows an exemplary confinement chamber.
+
+[0053] FIG. 26 shows a neutralized ion beam as it is electrically polarized before entering a confining chamber.
+
+[0054] FIG. 27 is a head-on view of a neutralized ion beam as it contacts plasma in a confining chamber.
+
+[0055] FIG. 28 is a side view schematic of a confining chamber according to a preferred embodiment of a start-up procedure.
+
+[0056] FIG. 29 is a side view schematic of a confining chamber according to another preferred embodiment of a start-up procedure.
+
+[0057] FIG. 30 shows traces of B-dot probe indicating the formation of a FRC.
+
+DETAILED DESCRIPTION OF THE PREFERRED EMBODIMENTS
+
+[0058] An ideal fusion reactor solves the problem of anomalous transport for both ions and electrons. The anomalous transport of ions is avoided by magnetic confinement in a field reversed configuration (FRC) in such a way that the majority of the ions have large, non-adiabatic orbits, making them insensitive to short-wavelength fluctuations that cause anomalous transport of adiabatic ions. For electrons, the anomalous transport of energy is avoided by tuning the externally applied magnetic field to develop a strong electric field, which confines them electrostatically in a deep potential well. Moreover, the fusion fuel plasmas that can be used with the present confinement process and apparatus are not limited to neutronic fuels only, but also advantageously include advanced fuels. (For a discussion of advanced fuels, see R. Feldbacher & M. Heindler, Nuclear Instruments and Methods in Physics Research , A271(1988)JJ-64 (North Holland Amsterdam).)
+
+[0059] The solution to the problem of anomalous transport found herein makes use of a specific magnetic field configuration, which is the FRC. In particular, the existence of a region in a FRC where the magnetic field vanishes makes it possible to have a plasma comprising a majority of non-adiabatic ions.
+
+[0007] Background Theory
+
+[0060] Before describing the system and apparatus in detail, it will be helpful to first review a few key concepts necessary to understand the concepts contained herein.
+
+[0061] Lorentz Force and Particle Orbits in a Magnetic Field
+
+[0062] A particle with electric charge q moving with velocity {right arrow over (ν)} in a magnetic field {right arrow over (B)} experiences a force {right arrow over (F)} L given by F → L = q ⁢ v → × B → c . ( 1 ) The force {right arrow over (F)} L is called the Lorentz force. It, as well as all the formulas used in the present discussion, is given in the gaussian system of units. The direction of the Lorentz force depends on the sign of the electric charge q. The force is perpendicular to both velocity and magnetic field. FIG. 1A shows the Lorentz force 30 acting on a positive charge. The velocity of the particle is shown by the vector 32 . The magnetic field is 34 . Similarly, FIG. 1B shows the Lorentz force 30 acting on a negative charge.
+
+[0063] As explained, the Lorentz force is perpendicular to the velocity of a particle; thus, a magnetic field is unable to exert force in the direction of the particle's velocity. It follows from Newton's second law, {right arrow over (F)}=m{right arrow over (a)}, that a magnetic field is unable to accelerate a particle in the direction of its velocity. A magnetic field can only bend the orbit of a particle, but the magnitude of its velocity is not affected by a magnetic field.
+
+[0064] FIG. 2A shows the orbit of a positively charged particle in a constant magnetic field 34 . The Lorentz force 30 in this case is constant in magnitude, and the orbit 36 of the particle forms a circle. This circular orbit 36 is called a Larmor orbit. The radius of the circular orbit 36 is called a gyroradius 38 .
+
+[0065] Usually, the velocity of a particle has a component that is parallel to the magnetic field and a component that is perpendicular to the field. In such a case, the particle undergoes two simultaneous motions: a rotation around the magnetic field line and a translation along it. The combination of these two motions creates a helix that follows the magnetic field line 40 . This is indicated in FIG. 2 B.
+
+[0066] A particle in its Larmor orbit revolves around a magnetic field line. The number of radians traveled per unit time is the particle's gyrofrequency, which is denoted by Ω and given by Ω = qB m ⁢ ⁢ c , ( 2 ) where m is the mass of the particle and c is the speed of light. The gyroradius α L of a charged particle is given by a L = v ⊥ Ω , ( 3 ) where ν ⊥ is the component of the velocity of the particle perpendicular to the magnetic field.
+
+[0067] {right arrow over (E)}×{right arrow over (B)} Drift and Gradient Drift
+
+[0068] Electric fields affect the orbits of charged particles, as shown in FIG. 3 . In FIG. 3, the magnetic field 44 points toward the reader. The orbit of a positively charged ion due to the magnetic field 44 alone would be a circle 36 ; the same is true for an electron 42 . In the presence of an electric field 46 , however, when the ion moves in the direction of the electric field 46 , its velocity increases. As can be appreciated, the ion is accelerated by the force q{right arrow over (E)}. It can further be seen that, according to Eq. 3, the ion's gyroradius will increase as its velocity does.
+
+[0069] As the ion is accelerated by the electric field 46 , the magnetic field 44 bends the ion's orbit. At a certain point the ion reverses direction and begins to move in a direction opposite to the electric field 46 . When this happens, the ion is decelerated, and its gyroradius therefore decreases. The ion's gyroradius thus increases and decreases in alternation, which gives rise to a sideways drift of the ion orbit 48 in the direction 50 as shown in FIG. 3 . This motion is called {right arrow over (E)}×{right arrow over (B)} drift. Similarly, electron orbits 52 drift in the same direction 50 .
+
+[0070] A similar drift can be caused by a gradient of the magnetic field 44 as illustrated in FIG. 4 . In FIG. 4, the magnetic field 44 points towards the reader. The gradient of the magnetic field is in the direction 56 . The increase of the magnetic field's strength is depicted by the denser amount of dots in the figure.
+
+[0071] From Eqs. 2 and 3, it follows that the gyroradius is inversely proportional to the strength of the magnetic field. When an ion moves in the direction of increasing magnetic field its gyroradius will decrease, because the Lorentz force increases, and vice versa. The ion's gyroradius thus decreases and increases in alternation, which gives rise to a sideways drift of the ion orbit 58 in the direction 60 . This motion is called gradient drift. Electron orbits 62 drift in the opposite direction 64 .
+
+[0072] Adiabatic and Non-Adiabatic Particles
+
+[0073] Most plasma comprises adiabatic particles. An adiabatic particle tightly follows the magnetic field lines and has a small gyroradius. FIG. 5 shows a particle orbit 66 of an adiabatic particle that follows tightly a magnetic field line 68 . The magnetic field lines 68 depicted are those of a Tokamak.
+
+[0074] A non-adiabatic particle has a large gyroradius. It does not follow the magnetic field lines and is usually energetic. There exist other plasmas that comprise non-adiabatic particles. FIG. 6 illustrates a non-adiabatic plasma for the case of a betatron. The pole pieces 70 generate a magnetic field 72 . As FIG. 6 illustrates, the particle orbits 74 do not follow the magnetic field lines 72 .
+
+[0075] Radiation in Plasmas
+
+[0076] A moving charged particle radiates electromagnetic waves. The power radiated by the particle is proportional to the square of the charge. The charge of an ion is Ze, where e is the electron charge and Z is the atomic number. Therefore, for each ion there will be Z free electrons that will radiate. The total power radiated by these Z electrons is proportional to the cube of the atomic number (Z 3 ).
+
+[0077] Charged Particles in a FRC
+
+[0078] FIG. 8 shows the magnetic field of a FRC. The system has cylindrical symmetry with respect to its axis 78 . In the FRC, there are two regions of magnetic field lines: open 80 and closed 82 . The surface dividing the two regions is called the separatrix 84 . The FRC forms a cylindrical null surface 86 in which the magnetic field vanishes. In the central part 88 of the FRC the magnetic field does not change appreciably in the axial direction. At the ends 90 , the magnetic field does change appreciably in the axial direction. The magnetic field along the center axis 78 reverses direction in the FRC, which gives rise to the term “Reversed” in Field Reversed Configuration (FRC).
+
+[0079] In FIG. 9A, the magnetic field outside of the null surface 94 is in the direction 96 . The magnetic field inside the null surface is in the direction 98 . If an ion moves in the direction 100 , the Lorentz force 30 acting on it points towards the null surface 94 . This is easily appreciated by applying the right-hand rule. For particles moving in the direction 102 , called diamagnetic, the Lorentz force always points toward the null surface 94 . This phenomenon gives rise to a particle orbit called betatron orbit, to be described below.
+
+[0080] FIG. 9B shows an ion moving in the direction 104 , called counterdiamagnetic. The Lorentz force in this case points away from the null surface 94 . This phenomenon gives rise to a type of orbit called a drift orbit, to be described below. The diamagnetic direction for ions is counterdiamagnetic for electrons, and vice versa.
+
+[0081] FIG. 10 shows a ring or annular layer of plasma 106 rotating in the ions' diamagnetic direction 102 . The ring 106 is located around the null surface 86 . The magnetic field 108 created by the annular plasma layer 106 , in combination with an externally applied magnetic field 110 , forms a magnetic field having the topology of a FRC (The topology is shown in FIG. 8 ).
+
+[0082] The ion beam that forms the plasma layer 106 has a temperature; therefore, the velocities of the ions form a Maxwell distribution in a frame rotating at the average angular velocity of the ion beam. Collisions between ions of different velocities lead to fusion reactions. For this reason, the plasma beam layer 106 is called a colliding beam system.
+
+[0083] FIG. 11 shows the main type of ion orbits in a colliding beam system, called a betatron orbit 112 . A betatron orbit 112 can be expressed as a sine wave centered on the null circle 114 . As explained above, the magnetic field on the null circle 114 vanishes. The plane of the orbit 112 is perpendicular to the axis 78 of the FRC. Ions in this orbit 112 move in their diamagnetic direction 102 from a starting point 116 . An ion in a betatron orbit has two motions: an oscillation in the radial direction (perpendicular to the null circle 114 ), and a translation along the null circle 114 .
+
+[0084] FIG. 12A is a graph of the magnetic field 118 in a FRC. The field 118 is derived using a one-dimensional equilibrium model, to be discussed below in conjunction with the theory of the invention. The horizontal axis of the graph represents the distance in centimeters from the FRC axis 78 . The magnetic field is in kilogauss. As the graph depicts, the magnetic field 118 vanishes at the null circle radius 120 .
+
+[0085] As shown in FIG. 12B, a particle moving near the null circle will see a gradient 126 of the magnetic field pointing away from the null surface 86 . The magnetic field outside the null circle is 122 , while the magnetic field inside the null circle is 124 . The direction of the gradient drift is given by the cross product {right arrow over (B)}×∇B, where ∇B is the gradient of the magnetic field; thus, it can be appreciated by applying the right-hand rule that the direction of the gradient drift is in the counterdiamagnetic direction, whether the ion is outside or inside the null circle 128 .
+
+[0086] FIG. 13A is a graph of the electric field 130 in a FRC. The field 130 is derived using a one-dimensional equilibrium model, to be discussed below in conjunction with the theory of the invention. The horizontal axis of the graph represents the distance in centimeters from the FRC axis 78 . The electric field is in volts/cm. As the graph depicts, the electric field 130 vanishes close to the null circle radius 120 .
+
+[0087] As shown if FIG. 13B, the electric field for ions is deconfining; it points away from the null surface 132 , 134 . The magnetic field, as before, is in the directions 122 , 124 . It can be appreciated by applying the right-hand rule that the direction of the {right arrow over (E)}×{right arrow over (B)} drift is in the diamagnetic direction, whether the ion is outside or inside the null surface 136 .
+
+[0088] FIGS. 14A and 14B show another type of common orbit in a FRC, called a drift orbit 138 . Drift orbits 138 can be outside of the null surface, as shown in FIG. 14A, or inside it, as shown in FIG. 14 B. Drift orbits 138 rotate in the diamagnetic direction if the {right arrow over (E)}×{right arrow over (B)} drift dominates or in the counterdiamagnetic direction if the gradient drift dominates. The drift orbits 138 shown in FIGS. 14A and 14B rotate in the diamagnetic direction 102 from starting point 116 .
+
+[0089] A drift orbit, as shown in FIG. 14C, can be thought of as a small circle rolling over a relatively bigger circle. The small circle 142 spins around its axis in the sense 144 . It also rolls over the big circle 146 in the direction 102 . The point 140 will trace in space a path similar to 138 .
+
+[0090] FIGS. 15A and 15B show the direction of the Lorentz force at the ends of a FRC. In FIG. 15A, an ion is shown moving in the diamagnetic direction 102 with a velocity 148 in a magnetic field 150 . It can be appreciated by applying the right-hand rule that the Lorentz force 152 tends to push the ion back into the region of closed field lines. In this case, therefore, the Lorentz force 152 is confining for the ions. In FIG. 15B, an ion is shown moving in the counterdiamagnetic direction with a velocity 148 in a magnetic field 150 . It can be appreciated by applying the right-hand rule that the Lorentz force 152 tends to push the ion into the region of open field lines. In this case, therefore, the Lorentz force 152 is deconfining for the ions.
+
+[0008] Magnetic and Electrostatic Confinement in a FRC
+
+[0091] A plasma layer 106 (see FIG. 10) can be formed in a FRC by injecting energetic ion beams around the null surface 86 in the diamagnetic direction 102 of ions. (A detailed discussion of different methods of forming the FRC and plasma ring follows below.) In the circulating plasma layer 106 , most of the ions have betatron orbits 112 (see FIG. 11 ), are energetic, and are non-adiabatic; thus, they are insensitive to short-wavelength fluctuations that cause anomalous transport.
+
+[0092] While studying a plasma layer 106 in equilibrium conditions as described above, it was discovered that the conservation of momentum imposes a relation between the angular velocity of ions ω i and the angular velocity of electrons ω e . (The derivation of this relation is given below in conjunction with the theory of the invention.) The relation is ω e = ω i ⁡ [ 1 - ω i Ω 0 ] , where ⁢ ⁢ Ω 0 = ZeB 0 m i ⁢ c . ( 4 ) In Eq. 4, Z is the ion atomic number, m i is the ion mass, e is the electron charge, B 0 is the magnitude of the applied magnetic field, and c is the speed of light. There are three free parameters in this relation: the applied magnetic field B 0 , the electron angular velocity ω e , and the ion angular velocity ω i . If two of them are known, the third can be determined from Eq. 4.
+
+[0093] Because the plasma layer 106 is formed by injecting ion beams into the FRC, the angular velocity of ions ω i is determined by the injection kinetic energy of the beam W i , which is given by W i = 1 2 ⁢ m i ⁢ V i 2 = 1 2 ⁢ m i ⁡ ( ω i ⁢ r 0 ) 2 . Here, V i =ω i r 0 , where V i is the injection velocity of ions, ω i is the cyclotron frequency of ions, and r 0 is the radius of the null surface 86 . The kinetic energy of electrons in the beam has been ignored because the electron mass m e is much smaller than the ion mass m i .
+
+[0094] For a fixed injection velocity of the beam (fixed ω i ), the applied magnetic field B 0 can be tuned so that different values of ω e are obtainable. As will be shown, tuning the external magnetic field B 0 also gives rise to different values of the electrostatic field inside the plasma layer. This feature of the invention is illustrated in FIGS. 16A and 16B. FIG. 16A shows three plots of the electric field (in volts/cm) obtained for the same injection velocity, ω i =1.35×10 7 s −1 , but for three different values of the applied magnetic field B 0 :
+
+[0095] Plot Applied magnetic field (B 0 ) electron angular velocity (ω e ) 154 B 0 = 2.77 kG ω e = 0 156 B 0 = 5.15 kG ω e = 0.625 × 10 7 s −1 158 B 0 = 15.5 kG ω e = 1.11 × 10 7 s −1 The values of ω e in the table above were determined according to Eq. 4. One can appreciate that ω e >0 means that Ω 0 >ω i in Eq. 4, so that electrons rotate in their counterdiamagnetic direction. FIG. 16B shows the electric potential (in volts) for the same set of values of B 0 and ω e . The horizontal axis, in FIGS. 16A and 16B, represents the distance from the FRC axis 78 , shown in the graph in centimeters. The analytic expressions of the electric field and the electric potential are given below in conjunction with the theory of the invention. These expressions depend strongly on ω e .
+
+[0096] The above results can be explained on simple physical grounds. When the ions rotate in the diamagnetic direction, the ions are confined magnetically by the Lorentz force. This was shown in FIG. 9 A. For electrons, rotating in the same direction as the ions, the Lorentz force is in the opposite direction, so that electrons would not be confined. The electrons leave the plasma and, as a result, a surplus of positive charge is created. This sets up an electric field that prevents other electrons from leaving the plasma. The direction and the magnitude of this electric field, in equilibrium, is determined by the conservation of momentum. The relevant mathematical details are given below in conjunction with the theory of the invention.
+
+[0097] The electrostatic field plays an essential role on the transport of both electrons and ions. Accordingly, an important aspect of this invention is that a strong electrostatic field is created inside the plasma layer 106 , the magnitude of this electrostatic field is controlled by the value of the applied magnetic field B 0 which can be easily adjusted.
+
+[0098] As explained, the electrostatic field is confining for electrons if ω e >0. As shown in FIG. 16B, the depth of the well can be increased by tuning the applied magnetic field B 0 . Except for a very narrow region near the null circle, the electrons always have a small gyroradius. Therefore, electrons respond to short-wavelength fluctuations with an anomalously fast diffusion rate. This diffusion, in fact, helps maintain the potential well once the fusion reaction occurs. The fusion product ions, being of much higher energy, leave the plasma. To maintain charge quasi-neutrality, the fusion products must pull electrons out of the plasma with them, mainly taking the electrons from the surface of the plasma layer. The density of electrons at the surface of the plasma is very low, and the electrons that leave the plasma with the fusion products must be replaced; otherwise, the potential well would disappear.
+
+[0099] FIG. 17 shows a Maxwellian distribution 162 of electrons. Only very energetic electrons from the tail 160 of the Maxwell distribution can reach the surface of the plasma and leave with fusion ions. The tail 160 of the distribution 162 is thus continuously created by electron-electron collisions in the region of high density near the null surface. The energetic electrons still have a small gyroradius, so that anomalous diffusion permits them to reach the surface fast enough to accommodate the departing fusion product ions. The energetic electrons lose their energy ascending the potential well and leave with very little energy. Although the electrons can cross the magnetic field rapidly, due to anomalous transport, anomalous energy losses tend to be avoided because little energy is transported.
+
+[0100] Another consequence of the potential well is a strong cooling mechanism for electrons that is similar to evaporative cooling. For example, for water to evaporate, it must be supplied the latent heat of vaporization. This heat is supplied by the remaining liquid water and the surrounding medium, which then thermalize rapidly to a lower temperature faster than the heat transport processes can replace the energy. Similarly, for electrons, the potential well depth is equivalent to water's latent heat of vaporization. The electrons supply the energy required to ascend the potential well by the thermalization process that re-supplies the energy of the Maxwell tail so that the electrons can escape. The thermalization process thus results in a lower electron temperature, as it is much faster than any heating process. Because of the mass difference between electrons and protons, the energy transfer time from protons is about 1800 times less than the electron thermalization time. This cooling mechanism also reduces the radiation loss of electrons. This is particularly important for advanced fuels, where radiation losses are enhanced by fuel ions with atomic number Z>1.
+
+[0101] The electrostatic field also affects ion transport. The majority of particle orbits in the plasma layer 106 are betatron orbits 112 . Large-angle collisions, that is, collisions with scattering angles between 90° and 180°, can change a betatron orbit to a drift orbit. As described above, the direction of rotation of the drift orbit is determined by a competition between the {right arrow over (E)}×{right arrow over (B)} drift and the gradient drift. If the {right arrow over (E)}×{right arrow over (B)} drift dominates, the drift orbit rotates in the diamagnetic direction. If the gradient drift dominates, the drift orbit rotates in the counterdiamagnetic direction. This is shown in FIGS. 18A and 18B. FIG. 18A shows a transition from a betatron orbit to a drift orbit due to a 180° collision, which occurs at the point 172 . The drift orbit continues to rotate in the diamagnetic direction because the {right arrow over (E)}×{right arrow over (B)} drift dominates. FIG. 18B shows another 180° collision, but in this case the electrostatic field is weak and the gradient drift dominates. The drift orbit thus rotates in the counterdiamagnetic direction.
+
+[0102] The direction of rotation of the drift orbit determines whether it is confined or not. A particle moving in a drift orbit will also have a velocity parallel to the FRC axis. The time it takes the particle to go from one end of the FRC to the other, as a result of its parallel motion, is called transit time; thus, the drift orbits reach an end of the FRC in a time of the order of the transit time. As shown in connection with FIG. 15A, the Lorentz force at the ends is confining only for drift orbits rotating in the diamagnetic direction. After a transit time, therefore, ions in drift orbits rotating in the counterdiamagnetic direction are lost.
+
+[0103] This phenomenon accounts for a loss mechanism for ions, which is expected to have existed in all FRC experiments. In fact, in these experiments, the ions carried half of the current and the electrons carried the other half. In these conditions the electric field inside the plasma was negligible, and the gradient drift always dominated the {right arrow over (E)}×{right arrow over (B)} drift. Hence, all the drift orbits produced by large-angle collisions were lost after a transit time. These experiments reported ion diffusion rates that were faster than those predicted by classical diffusion estimates.
+
+[0104] If there is a strong electrostatic field, the {right arrow over (E)}×{right arrow over (B)} drift dominates the gradient drift, and the drift orbits rotate in the diamagnetic direction. This was shown above in connection with FIG. 18 A. When these orbits reach the ends of the FRC, they are reflected back into the region of closed field lines by the Lorentz force; thus, they remain confined in the system.
+
+[0105] The electrostatic fields in the colliding beam system may be strong enough, so that the {right arrow over (E)}×{right arrow over (B)} drift dominates the gradient drift. Thus, the electrostatic field of the system would avoid ion transport by eliminating this ion loss mechanism, which is similar to a loss cone in a mirror device.
+
+[0106] Another aspect of ion diffusion can be appreciated by considering the effect of small-angle, electron-ion collisions on betatron orbits. FIG. 19A shows a betatron orbit 112 ; FIG. 19B shows the same orbit 112 when small-angle electron-ion collisions are considered 174 ; FIG. 19C shows the orbit of FIG. 19B followed for a time that is longer by a factor of ten 176 ; and FIG. 19D shows the orbit of FIG. 19B followed for a time longer by a factor of twenty 178 . It can be seen that the topology of betatron orbits does not change due to small-angle, electron-ion collisions; however, the amplitude of their radial oscillations grows with time. In fact, the orbits shown in FIGS. 19A to 19 D fatten out with time, which indicates classical diffusion.
+
+[0009] Theory of the Invention
+
+[0107] For the purpose of modeling the invention, a one-dimensional equilibrium model for the colliding beam system is used, as shown in FIG. 10 . The results described above were drawn from this model. This model shows how to derive equilibrium expressions for the particle densities, the magnetic field, the electric field, and the electric potential. The equilibrium model presented herein is valid for a plasma fuel with one type of ions (e.g., in a D-D reaction) or multiple types of ions (e.g., D-T, D-He 3 , and p-B 11 ).
+
+[0108] Vlasov-Maxwell Equations
+
+[0109] Equilibrium solutions for the particle density and the electromagnetic fields in a FRC are obtained by solving self-consistently the Vlasov-Maxwell equations: ∂ f j ∂ t + ( v → · ∇ ) ⁢ f j + e j m j ⁡ [ E → + v → c × B → ] · ∇ v ⁢ f j = 0 ( 5 ) ∇ × E → = - 1 c ⁢ ∂ B → ∂ t ( 6 ) ∇ × B → = 4 ⁢ π c ⁢ ∑ j ⁢ ⁢ e j ⁢ ∫ v → ⁢ f j ⁢ d ⁢ v → + 1 c ⁢ ∂ E → ∂ t ( 7 ) ∇ · E → = 4 ⁢ π ⁢ ∑ j ⁢ ⁢ e j ⁢ ∫ f j ⁢ d ⁢ v → ( 8 ) ∇ · B → = 0 , ( 9 ) where j=e, i and i=1, 2, . . . for electrons and each species of ions. In equilibrium, all physical quantities are independent of time (i.e., ∂/∂t=0). To solve the Vlasov-Maxwell equations, the following assumptions and approximations are made:
+
+[0110] (a) All the equilibrium properties are independent of axial position z (i.e., ∂/∂z=0). This corresponds to considering a plasma with an infinite extension in the axial direction; thus, the model is valid only for the central part 88 of a FRC.
+
+[0111] (b) The system has cylindrical symmetry. Hence, all equilibrium properties do not depend on θ (i.e., ∂/∂θ=0).
+
+[0112] (c) The Gauss law, Eq. 8, is replaced with the quasi-neutrality condition: Σ j n j e j =0. By assuming infinite axial extent of the FRC and cylindrical symmetry, all the equilibrium properties will depend only on the radial coordinate r. For this reason, the equilibrium model discussed herein is called one-dimensional. With these assumptions and approximations, the Vlasov-Maxwell equations reduce to: ( v → · ∇ ) ⁢ f j + e j m j ⁢ E → · ∇ v ⁢ f j + e j m j ⁢ c ⁡ [ v → × B → ] · ∇ v ⁢ f j = 0 ( 10 ) ∇ × B → = 4 ⁢ π c ⁢ ∑ j ⁢ ⁢ e j ⁢ ∫ v → ⁢ f j ⁢ d ⁢ v → ( 11 ) ∑ α ⁢ ⁢ n j ⁢ e j = 0. ( 12 )
+
+[0113] Rigid Rotor Distributions
+
+[0114] To solve Eqs. 10 through 12, distribution functions must be chosen that adequately describe the rotating beams of electrons and ions in a FRC. A reasonable choice for this purpose are the so-called rigid rotor distributions, which are Maxwellian distributions in a uniformly rotating frame of reference. Rigid rotor distributions are functions of the constants of motion: f j ⁡ ( r , v → ) = ( m j 2 ⁢ π ⁢ ⁢ T j ) 3 2 ⁢ n j ⁡ ( 0 ) ⁢ exp ⁡ [ - ɛ j - ω j ⁢ P j T j ] , ( 13 ) where m j is particle mass, {right arrow over (ν)} is velocity, T j is temperature, n j (0) is density at r=0, and ω j is a constant. The constants of the motion are ɛ j = m j 2 ⁢ v 2 + e j ⁢ Φ ⁡ ( for ⁢ ⁢ energy ) ⁢ ⁢ and P j = m j ⁡ ( x ⁢ ⁢ v y - y ⁢ ⁢ v x ) + e j c ⁢ Ψ ⁡ ( for ⁢ ⁢ canonical ⁢ ⁢ angular ⁢ ⁢ momentum ) , where Φ is the electrostatic potential and Ψ is the flux function. The electromagnetic fields E r = - ∂ Φ ∂ r ⁢ ( electric ⁢ ⁢ field ) ⁢ ⁢ and B z = 1 r ⁢ ∂ Ψ ∂ r ⁢ ( magnetic ⁢ ⁢ field ) . Substituting the expressions for energy and canonical angular momentum into Eq. 13 yields f j ⁡ ( r , v → ) = ( m j 2 ⁢ π ⁢ ⁢ T j ) 3 2 ⁢ n j ⁡ ( r ) ⁢ exp ⁢ { - m j 2 ⁢ T j ⁢  v → - ω → j × r →  2 } , ⁢ where ⁢ ⁢  v → - ω → j × r →  2 = ( v x + y ⁢ ⁢ ω j ) 2 + ( v y - x ⁢ ⁢ ω j ) 2 + v z 2 ⁢ ⁢ and ( 14 ) n j ⁡ ( r ) = n j ⁡ ( 0 ) ⁢ exp ⁢ { - 1 T j ⁡ [ e j ⁡ ( Φ - ω j c ⁢ Ψ ) - m j 2 ⁢ ω j 2 ⁢ r 2 ] } . ( 15 ) That the mean velocity in Eq. 14 is a uniformly rotating vector gives rise to the name rigid rotor. One of skill in the art can appreciate that the choice of rigid rotor distributions for describing electrons and ions in a FRC is justified because the only solutions that satisfy Vlasov's equation (Eq. 10) are rigid rotor distributions (e.g., Eq. 14). A proof of this assertion follows:
+
+[0115] Proof
+
+[0116] We require that the solution of Vlasov's equation (Eq. 10) be in the form of a drifted Maxwellian: f j ⁡ ( r → , v → ) = ( m j 2 ⁢ π ⁢ ⁢ T j ⁡ ( r ) ) 3 2 ⁢ n j ⁡ ( r ) ⁢ exp ⁡ [ - m a 2 ⁢ T j ⁡ ( r ) ⁢ ( v → - u → j ⁡ ( r ) ) 2 ] , ( 16 ) i.e., a Maxwellian with particle density n j (r), temperature T j (r), and mean velocity u j (r) that are arbitrary functions of position. Substituting Eq. 16 into the Vlasov's equation (Eq. 10) shows that (a) the temperatures T j (r) must be constants; (b) the mean velocities {right arrow over (u)} j (r) must be uniformly rotating vectors; and (c) the particle densities n j (r) must be of the form of Eq. 15. Substituting Eq. 16 into Eq. 10 yields a third-order polynomial equation in {right arrow over (ν)}: v → · ∇ ( ln ⁢ ⁢ n j ) + m j ⁡ ( v → - u → j ) T j · ( v → · ∇ ) ⁢ u → j + m j ⁡ ( v → - u → j ) 2 2 ⁢ T j 2 ⁢ ( v → · ∇ ) ⁢ T j ⁢ ⁢ … + e j T j ⁢ E → · ( v → - u → j ) - e j T j ⁢ c ⁡ [ v → × B → ] · ( v → - u → j ) = 0. Grouping terms of like order in {right arrow over (ν)} yields m j 2 ⁢ ⁢ T j 2 ⁢  v →  2 ⁢ ( v → · ∇ T j ) ⁢ ⁢ … + m j T j ⁢ ( v → · ∇ u → j · v → ) - m j T j 2 ⁢ ( v → · u → j ) ⁢ ( v → · ∇ T j ) ⁢ ⁢ … + v → · ∇ ( ln ⁢ ⁢ n j ) + m j 2 ⁢ ⁢ T j 2 ⁢  u → j  2 ⁢ ( v → · ∇ T j ) - m j T j ⁢ ( v → · ∇ u → j · u → j ) - e j T j ⁢ v → · E → + e j c ⁢ ⁢ T j ⁢ ( v → × B → ) · u → j ⁢ ⁢ … + e j T j ⁢ E → · u → j = 0. For this polynomial equation to hold for all {right arrow over (ν)}, the coefficient of each power of {right arrow over (ν)} must vanish.
+
+[0117] The third-order equation yields T j (r)=constant.
+
+[0118] The second-order equation gives v → · ∇ u → j · v → = ( v x ⁢ v y ⁢ v z ) ⁢ ( ∂ u x ∂ x ∂ u y ∂ x ∂ u z ∂ x ∂ u x ∂ y ∂ u y ∂ y ∂ u z ∂ y ∂ u x ∂ z ∂ u y ∂ z ∂ u z ∂ z ) ⁢ ( v x v y v z ) = v x 2 ⁢ ∂ u x ∂ x + v y 2 ⁢ ∂ u y ∂ y + v z 2 ⁢ ∂ u z ∂ z + v x ⁢ v y ⁡ ( ∂ u y ∂ x + ∂ u x ∂ y ) ⁢ ⁢ … + v x ⁢ v z ⁡ ( ∂ u z ∂ x + ∂ u x ∂ z ) + v y ⁢ v z ⁡ ( ∂ u z ∂ y + ∂ u y ∂ z ) = 0. For this to hold for all {right arrow over (ν)}, we must satisfy ∂ u x ∂ x = ∂ u y ∂ y = ∂ u z ∂ z = 0 ⁢ ⁢ and ( ∂ u y ∂ x + ∂ u x ∂ y ) = ( ∂ u z ∂ x + ∂ u x ∂ z ) = ( ∂ u z ∂ y + ∂ u y ∂ z ) = 0 , which is solved generally by {right arrow over (u)} j ( {right arrow over (r)} )=({right arrow over (ω)} j ×{right arrow over (r)} )+ {right arrow over (u)} 0j (17) In cylindrical coordinates, take {right arrow over (u)} 0j =0 and {right arrow over (ω)} j =ω j {circumflex over (z)}, which corresponds perpendicular to a magnetic field in the {circumflex over (z)} direction. Then, {right arrow over (u)} j ({right arrow over (r)})=ω j r{circumflex over (θ)}.
+
+[0119] The zero order equation indicates that the electric field must be in the radial direction, i.e., {right arrow over (E)}=E r {circumflex over (r)}.
+
+[0120] The first-order equation is now given by v → · ∇ ( ln ⁢ ⁢ n j ) - m j T j ⁢ ( v → · ∇ u → j · u → j ) - e j T j ⁢ v → · E → + e j c ⁢ ⁢ T j ⁢ ( v → × B → ) · u → j = 0. ( 18 ) The second term in Eq. 18 can be rewritten with ∇ u → j · u → j = ( 1 r ⁢ ∂ u r ∂ r ∂ u r ∂ θ ∂ u r ∂ z ⁢ 1 r ⁢ ∂ u θ ∂ r ∂ u θ ∂ θ ∂ u θ ∂ z ⁢ 1 r ⁢ ∂ u z ∂ r ∂ u z ∂ θ ∂ u z ∂ z ) ⁢ ( u r u θ u z ) = ( 0 ω j 0 0 0 0 0 0 0 ) ⁢ ( 0 ω j r 0 ) = ω j 2 ⁢ r ⁢ r ^ . ( 19 ) The fourth term in Eq. 18 can be rewritten with ( v → × B → ) · u → j = v → · ( B → × u → j ) = v → · ( ( ∇ × A → ) × u → j ) = v → · [ ( 1 r ⁢ ∂ ∂ r ⁢ ( r ⁢ ⁢ A θ ) ⁢ z ^ ) × ( - ω j ⁢ r ⁢ ⁢ θ ^ ) ] = v → · ω j ⁢ ∂ ∂ r ⁢ ( r ⁢ ⁢ A θ ) ⁢ r ^ ( 20 ) Using Eqs. 19 and 20, the first-order Eq. 18 becomes ∂ ∂ r ⁢ ( ln ⁢ ⁢ n j ) - m j T j ⁢ ω j 2 ⁢ r - e j T j ⁢ E r + e j ⁢ ω j c ⁢ ⁢ T j ⁢ ∂ ∂ r ⁢ ( r ⁢ ⁢ A θ ⁡ ( r ) ) = 0. The solution of this equation is n j ⁡ ( r ) = n j ⁢ ⁡ ( 0 ) ⁢ exp ⁡ [ m j ⁢ ω j 2 ⁢ r 2 2 ⁢ T j - e j ⁢ Φ ⁡ ( r ) T j - e j ⁢ ω j ⁢ r ⁢ ⁢ A θ ⁡ ( r ) c ⁢ ⁢ T j ] , ( 21 ) where E r =−dΦ/dr and n j (0) is given by n j ⁡ ( 0 ) = n j0 ⁢ ⁢ exp ⁡ [ - m j ⁢ ω j 2 ⁢ r 0 2 2 ⁢ T j + e j ⁢ Φ ⁡ ( r 0 ) T j + e j ⁢ ω j ⁢ r 0 ⁢ A θ ⁡ ( r 0 ) c ⁢ ⁢ T j ] , ( 22 ) Here, n j0 is the peak density at r 0 .
+
+[0121] Solution of Vlasov-Maxwell Equations
+
+[0122] Now that it has been proved that it is appropriate to describe ions and electrons by rigid rotor distributions, the Vlasov's equation (Eq. 10) is replaced by its first-order moments, i.e., - n j ⁢ m j ⁢ r ⁢ ⁢ ω j 2 = n j ⁢ e j ⁡ [ E r + r ⁢ ⁢ ω j c ⁢ B z ] - T j ⁢ ⅆ n j ⅆ r , ( 23 ) which are conservation of momentum equations. The system of equations to obtain equilibrium solutions reduces to: - n j ⁢ m j ⁢ r ⁢ ⁢ ω j 2 = n j ⁢ e j ⁡ [ E r + r ⁢ ⁢ ω j c ⁢ B z ] - T j ⁢ ⅆ n j ⅆ r ⁢ ⁢ j = e , i = 1 , 2 , … ( 24 ) - ∂ ∂ r ⁢ 1 r ⁢ ∂ Ψ ∂ r = - ∂ B z ∂ r = 4 ⁢ π c ⁢ j θ = 4 ⁢ π c ⁢ r ⁢ ∑ j ⁢ ⁢ n j ⁢ e j ⁢ ω j ( 25 ) ∑ j ⁢ ⁢ n j ⁢ e j ≅ 0. ( 26 )
+
+[0123] Solution for Plasma with One Type of Ion
+
+[0124] Consider first the case of one type of ion fully stripped. The electric charges are given by e j =−e,Ze. Solving Eq. 24 for E r with the electron equation yields E r = m e ⁢ ⁢ r ⁢ ⁢ ω e r - r ⁢ ⁢ ω e c ⁢ B z - T e e ⁢ ⁢ n e ⁢ ⅆ n e ⅆ r , ( 27 ) and eliminating E r from the ion equation yields 1 r ⁢ ⅆ log ⁢ ⁢ n i ⅆ r = Z i ⁢ e c ⁢ ( ω i - ω e ) T i ⁢ B z - Z z ⁢ T e T i ⁢ 1 r ⁢ ⅆ log ⁢ ⁢ n e ⅆ r + m i ⁢ ω i 2 T i + m ⁢ ⁢ Z i ⁢ ω e 2 T i . ( 28 ) Differentiating Eq. 28 with respect to r and substituting Eq. 25 for dB z /dr yields - ⅆ B z ⅆ r = 4 ⁢ π c ⁢ n e ⁢ e ⁢ ⁢ r ⁡ ( ω i - ω e ) ⁢ ⁢ and ⁢ ⁢ Z i ⁢ n i = n e , with T e =T i =constant, and ω i , ω e , constants, obtaining 1 r ⁢ ⅆ ⅆ r ⁢ 1 r ⁢ ⅆ log ⁢ ⁢ n i ⅆ r = - 4 ⁢ π ⁢ ⁢ n e ⁢ Z i ⁢ ⅇ 2 T i ⁢ ( ω i - ω e ) 2 c 2 - Z i ⁢ T e T i ⁢ 1 r ⁢ ⅆ ⅆ r ⁢ 1 r ⁢ ⅆ log ⁢ ⁢ n e ⅆ r . ( 29 )
+
+[0125] The new variable ξ is introduced: ξ = r 2 2 ⁢ r 0 2 ⇒ 1 r ⁢ ⅆ ⅆ r ⁢ 1 r ⁢ ⅆ ⅆ r = 1 r 0 4 ⁢ ⅆ 2 ⅆ 2 ⁢ ξ . ( 30 ) Eq. 29 can be expressed in terms of the new variable ξ: ⅆ 2 ⁢ log ⁢ ⁢ n i ⅆ 2 ⁢ ξ = - 4 ⁢ π ⁢ ⁢ n e ⁢ Z i ⁢ ⅇ 2 ⁢ r 0 4 T i ⁢ ( ω i - ω e ) 2 c 2 - Z i ⁢ T e T i ⁢ ⅆ 2 ⁢ log ⁢ ⁢ n e ⅆ 2 ⁢ ξ . ( 31 )
+
+[0126] Using the quasi-neutrality condition, n e = Z i ⁢ n i ⇒ d 2 ⁢ log ⁢ ⁢ n e d 2 ⁢ ξ = d 2 ⁢ log ⁢ ⁢ n i d 2 ⁢ ξ , yields d 2 ⁢ log ⁢ ⁢ n i d 2 ⁢ ξ = - r 0 4 ( T i + Z i ⁢ T e ) 4 ⁢ ⁢ π ⁢ ⁢ Z i 2 ⁢ e 2 ⁢ c 2 ( ω i - ω e ) 2 ⁢ n i = - r 0 4 ( T e + T i Z i ) 4 ⁢ ⁢ π ⁢ ⁢ n e0 ⁢ e 2 ⁢ c 2 ( ω i - ω e ) 2 ⁢ n i n i ⁢ ⁢ 0 = - 8 ⁢ ( r 0 Δ ⁢ ⁢ r ) 2 ⁢ n i ⁢ n i ⁢ ⁢ 0 . ( 32 )
+
+[0127] Here is defined r 0 ⁢ Δ ⁢ ⁢ r ≡ 2 ⁢ 2 ⁢ { T e + T i Z i 4 ⁢ ⁢ π ⁢ ⁢ n e0 ⁢ e 2 } 1 2 ⁢ c  ω i - ω e  , ( 33 ) where the meaning of Δr will become apparent soon. If N i =n i /n i0 , where n i0 is the peak density at r=r 0 , Eq. 32 becomes d 2 ⁢ log ⁢ ⁢ N i d 2 ⁢ ξ = - 8 ⁢ ( r 0 Δ ⁢ ⁢ r ) 2 ⁢ N i . ( 34 )
+
+[0128] Using another new variable, χ = 2 ⁢ r 0 Δ ⁢ ⁢ r ⁢ ξ , yields ⁢ ⁢ ⅆ 2 ⁢ N i ⅆ 2 ⁢ χ = - 2 ⁢ N i , the solution to which is N i = 1 cos ⁢ ⁢ h 2 ⁡ ( χ - χ 0 ) , where χ 0 =χ(r 0 ) because of the physical requirement that N i (r 0 )=1.
+
+[0129] Finally, the ion density is given by n i = n i0 cos ⁢ ⁢ h 2 ⁢ 2 ⁢ ( r 0 Δ ⁢ ⁢ r ) ⁢ ( ξ - 1 2 ) = n i0 cos ⁢ ⁢ h 2 ⁡ ( r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r ) . ( 35 ) The significance of r 0 is that it is the location of peak density. Note that n i (0)=n i (√{square root over (2)}r 0 ). With the ion density known, B z can be calculated using Eq. 11, and E r can be calculated using Eq. 27.
+
+[0130] The electric and magnetic potentials are Φ = - ∫ r ′ = 0 r ′ = r ⁢ E r ⁡ ( r ′ ) ⁢ ⁢ ⅆ r ′ ⁢ ⁢ and A θ = 1 r ⁢ ∫ r ′ = 0 r ′ - r ⁢ r ′ ⁢ B z ⁡ ( r ′ ) ⁢ ⁢ ⅆ r ′ Ψ = r ⁢ ⁢ A θ ⁢ ⁢ ( flux ⁢ ⁢ function ) ( 36 ) Taking r=√{square root over (2)}r 0 to be the radius at the wall (a choice that will become evident when the expression for the electric potential Φ(r) is derived, showing that at r=√{square root over (2)}r 0 the potential is zero, i.e., a conducting wall at ground), the line density is N e = Z i ⁢ N i = ∫ r = 0 r = 2 ⁢ r 0 ⁢ n e0 ⁢ 2 ⁢ ⁢ π ⁢ ⁢ r ⁢ ⅆ r cos ⁢ ⁢ h 2 ⁡ ( r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r ) ⁢ = 2 ⁢ ⁢ π ⁢ ⁢ n e0 ⁢ r 0 ⁢ Δ ⁢ ⁢ r ⁢ ⁢ tanh ⁢ r 0 Δ ⁢ ⁢ r ⁢ ⁢ … ≅ 2 ⁢ ⁢ π ⁢ ⁢ n e0 ⁢ r 0 ⁢ Δ ⁢ ⁢ r ⁢ ⁢ ( because ⁢ ⁢ r 0 >> Δ ⁢ ⁢ r ) ( 37 ) Thus, Δr represents an “effective thickness.” In other words, for the purpose of line density, the plasma can be thought of as concentrated at the null circle in a ring of thickness Δr with constant density n e0 .
+
+[0131] The magnetic field is B z ⁡ ( r ) = B z ⁡ ( 0 ) - 4 ⁢ ⁢ π c ⁢ ∫ r ′ = 0 r ′ = r ⁢ ⅆ r ′ ⁢ n e ⁢ e ⁢ ⁢ r ′ ⁡ ( ω i - ω e ) . ( 38 ) The current due to the ion and electron beams is I θ = ∫ 0 2 ⁢ r 0 ⁢ j θ ⁢ ⅆ r = N e ⁢ e ⁡ ( ω i - ω e ) 2 ⁢ ⁢ π ⁢ ⁢ j θ = n 0 ⁢ e ⁢ ⁢ r ⁡ ( ω i - ω e ) . ( 39 ) Using Eq. 39, the magnetic field can be written as B z ⁡ ( r ) = B z ⁡ ( 0 ) - 2 ⁢ π c ⁢ I θ - 2 ⁢ π c ⁢ I θ ⁢ tanh ⁢ r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r = - B 0 - 2 ⁢ π c ⁢ I θ ⁢ tanh ⁢ r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r . In ⁢ ⁢ Eq . ⁢ 40 , B z ⁡ ( 0 ) = - B 0 + 2 ⁢ π c ⁢ I θ ⁢ ⁢ and B z ⁡ ( 2 ⁢ r 0 ) = - B 0 - 2 ⁢ π c ⁢ I θ . ( 40 ) If the plasma current I θ vanishes, the magnetic field is constant, as expected.
+
+[0132] These relations are illustrated in FIGS. 20A through 20C. FIG. 20A shows the external magnetic field {right arrow over (B)} 0 180 . FIG. 20B shows the magnetic field due to the ring of current 182 , the magnetic field having a magnitude of (2π/c)I θ . FIG. 20C shows field reversal 184 due to the overlapping of the two magnetic fields 180 , 182 .
+
+[0133] The magnetic field is B z ⁡ ( r ) = - B 0 ⁡ [ 1 + 2 ⁢ π ⁢ ⁢ I θ cB 0 ⁢ tanh ⁢ r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r ] = - B 0 ⁡ [ 1 + β ⁢ ⁢ tanh ⁡ ( r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r ) ] , ( 41 ) using the following definition for β: 2 ⁢ π c ⁢ I θ B 0 = N e ⁢ e ⁡ ( ω i - ω e ) cB 0 = 2 ⁢ π c ⁢ n e0 ⁢ r 0 ⁢ Δ ⁢ ⁢ re ⁡ ( ω i - ω e ) B 0 ⁢ ⁢ … = 2 ⁢ π c ⁢ 2 ⁢ 2 ⁢ [ T e + ( T i / Z i ) 4 ⁢ π ⁢ ⁢ n e0 ⁢ e 2 ] 1 2 ⁢ cn e0 ω i - ω e ⁢ e ⁡ ( ω i - ω e ) B 0 ⁢ ⁢ … = [ 8 ⁢ π ⁡ ( n e0 ⁢ T e + n i0 ⁢ T i ) B 0 2 ] 1 2 ≡ β . ( 42 )
+
+[0134] With an expression for the magnetic field, the electric potential and the magnetic flux can be calculated. From Eq. 27, E r = - r ⁢ ⁢ ω e c ⁢ B z - T e e ⁢ ⅆ ⁢ ln ⁢ ⁢ n e ⅆ r + m e ⁢ r ⁢ ⁢ ω e 2 = - ⅆ Φ ⅆ r ( 43 )
+
+[0135] Integrating both sides of Eq. 28 with respect to r and using the definitions of electric potential and flux function, Φ ≡ - ∫ r ′ = 0 r ′ = r ⁢ E r ⁢ ⁢ ⅆ r ′ ⁢ ⁢ and ⁢ ⁢ Ψ ≡ ∫ r ′ = 0 r ′ = r ⁢ B z ⁡ ( r ′ ) ⁢ r ′ ⁢ ⁢ ⅆ r ′ , which ⁢ ⁢ yields ( 44 ) Φ = ω e e ⁢ Ψ + T e e ⁢ ln ⁢ n e ⁡ ( r ) n e ⁡ ( 0 ) - m e ⁢ r 2 ⁢ ω e 2 2 . ( 45 )
+
+[0136] Now, the magnetic flux can be calculated directly from the expression of the magnetic field (Eq. 41): Ψ = ∫ r ′ = 0 r ′ = r ⁢ - B 0 ⁡ [ 1 + β ⁢ tanh ⁢ r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r ] ⁢ r ′ ⁢ ⅆ r ′ ⁢ … = - B o ⁢ r 2 2 - B 0 ⁢ β 2 ⁢ r 0 ⁢ Δ ⁢ ⁢ r ⁢ [ log ⁡ ( cosh ⁢ r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r ) - log ⁡ ( cosh ⁢ r o Δ ⁢ ⁢ r ) ] ⁢ … = - B 0 ⁢ r 2 2 + B 0 ⁢ β ⁢ r 0 ⁢ Δ ⁢ ⁢ r 4 ⁢ log ⁢ n e ⁡ ( r ) n e ⁡ ( 0 ) . ( 46 ) Substituting Eq. 46 into Eq. 45 yields Φ = ω e c ⁢ B 0 ⁢ β ⁢ r 0 ⁢ Δ ⁢ ⁢ r 4 ⁢ log ⁢ n e ⁡ ( r ) n e ⁡ ( 0 ) + T e e ⁢ ln ⁢ n e ⁡ ( r ) n e ⁡ ( 0 ) - ω e c ⁢ B 0 ⁢ r 2 2 - m e ⁢ r 2 ⁢ ω e 2 2 . ( 47 ) Using the definition of β, ω e c ⁢ B 0 ⁢ β ⁢ r 0 ⁢ Δ ⁢ ⁢ r = ω e c ⁢ 8 ⁢ π ⁡ ( n e0 ⁢ T e + n i0 ⁢ T i ) ⁢ 2 ⁢ ( T e + T i / 2 ) 1 2 4 ⁢ π ⁢ ⁢ n e0 ⁢ e 2 ⁢ c ( ω i - ω e ) ⁢ … = 4 ⁢ ω e ω i - ω e ⁢ ( n e0 ⁢ T e + n i0 ⁢ T i ) n e0 ⁢ e . ( 48 ) Finally, using Eq. 48, the expressions for electric potential and the flux function become Ψ ⁡ ( r ) = - B 0 ⁢ r 2 2 + c ω i - ω e ⁢ ( n e0 ⁢ T e + n i0 ⁢ T i n e0 ⁢ e ) ⁢ ln ⁢ n e ⁡ ( r ) n e ⁡ ( 0 ) ⁢ ⁢ and ( 49 ) Φ ⁡ ( r ) = [ ω e ω i - ω e ⁢ ( n e0 ⁢ T e + n i0 ⁢ T i ) n e0 ⁢ e + T e e ] ⁢ ln ⁢ n e ⁡ ( r ) n e ⁡ ( 0 ) - ω e c ⁢ B 0 ⁢ r 2 2 - m e ⁢ r 2 ⁢ ω e 2 c . ( 50 )
+
+[0137] Relationship Between ω i and ω e
+
+[0138] An expression for the electron angular velocity ω e can also be derived from Eqs. 24 through 26. It is assumed that ions have an average energy ½m i (rω i ) 2 , which is determined by the method of formation of the FRC. Therefore, ω i is determined by the FRC formation method, and ω e can be determined by Eq. 24 by combining the equations for electrons and ions to eliminate the electric field: - [ n e ⁢ mr ⁢ ⁢ ω e 2 + n i ⁢ m i ⁢ r ⁢ ⁢ ω i 2 ] = n e ⁢ er c ⁢ ( ω i - ω e ) ⁢ B z - T e ⁢ ⅆ n e ⅆ r - T i ⁢ ⅆ n i ⅆ r . ( 51 ) Eq. 25 can then be used to eliminate (ω i −ω e ) to obtain [ n e ⁢ m ⁢ ⁢ r ⁢ ⁢ ω e 2 + n i ⁢ m i ⁢ r ⁢ ⁢ ω i 2 ] = ⅆ ⅆ r ⁢ ( B z 2 8 ⁢ π + ∑ j ⁢ ⁢ n j ⁢ T j ) . ( 52 ) Eq. 52 can be integrated from r=0 to r B =√{square root over (2)}r 0 . Assuming r 0 /Δr>>1, the density is very small at both boundaries and B z =−B 0 (1±√{square root over (β)}). Carrying out the integration shows [ n e0 ⁢ m ⁢ ⁢ ω e 2 + n i0 ⁢ m i ⁢ ⁢ ω i 2 ] ⁢ r 0 ⁢ Δ ⁢ ⁢ r = B 0 2 ⁢ π ⁡ [ 8 ⁢ π ⁡ ( n e0 ⁢ T e + n i0 ⁢ T i ) ] 1 2 . ( 53 ) Using Eq. 33 for Δr yields an equation for ω e : ⁢ ω i 2 + Zm m i ⁢ ω e 2 = Ω 0 ⁡ ( ω i - ω e ) , ⁢ where ⁢ ⁢ Ω 0 ⁢ Z ⁢ ⁢ eB 0 m i ⁢ c . ( 54 )
+
+[0139] Some limiting cases derived from Eq. 54 are: 1. ⁢ ⁢ ω i = 0 ⁢ ⁢ and ⁢ ⁢ ω e = - e ⁢ ⁢ B 0 m ⁢ ⁢ c ; 2. ⁢ ⁢ ω e = 0 ⁢ ⁢ and ⁢ ⁢ ω i = Ω 0 ; and 3. ⁢ ⁢ Z ⁢ ⁢ m m i ⁢ ω e 2 ⪡ ω i 2 ⁢ ⁢ and ⁢ ⁢ ω e ≅ ω i ⁡ ( 1 - ω i Ω 0 ) .
+
+[0140] In the first case, the current is carried entirely by electrons moving in their diamagnetic direction (ω e <0). The electrons are confined magnetically, and the ions are confined electrostatically by. E r = T i Zen i ⁢ ⅆ n i ⅆ r ⁢ ⁢ ≤ 0 ⁢ ⁢ for ⁢ ⁢ r ≥ r 0 ≥ 0 ⁢ ⁢ for ⁢ ⁢ r ≤ r 0 . ( 55 )
+
+[0141] In the second case, the current is carried entirely by ions moving in their diamagnetic direction (ω i >0). If ω i is specified from the ion energy ½m i (rω i ) 2 , determined if the formation process, then ω e =0 and Ω 0 =ω i identifies the value of B 0 , the externally applied magnetic field. The ions are magnetically confined, and electrons are electrostatically confined by E r = - T e e ⁢ ⁢ n e ⁢ ⅆ n e ⅆ r ⁢ ⁢ ≥ 0 ⁢ ⁢ for ⁢ ⁢ r ≥ r 0 ≤ 0 ⁢ ⁢ for ⁢ ⁢ r ≤ r 0 . ( 56 )
+
+[0142] In the third case, ω e >0 and Ω 0 >ω i . Electrons move in their counter diamagnetic direction and reduce the current density. From Eq. 33, the width of the distribution n i (r) is increased; however, the total current/unit length is I θ = ∫ r = 0 B ⁢ j θ ⁢ ⁢ ⅆ r = N e 2 ⁢ π ⁢ ⅇ ⁡ ( ω i - ω e ) , where ( 57 ) N e = ∫ r = 0 B ⁢ 2 ⁢ π ⁢ ⁢ r ⁢ ⅆ r ⁢ ⁢ n e = 2 ⁢ π ⁢ ⁢ r 0 ⁢ Δ ⁢ ⁢ r ⁢ ⁢ n e0 . ( 58 )
+
+[0143] Here, r B =√{square root over (2)}r 0 and r 0 Δr∝(ω i −ω e ) −1 according to Eq. 33. The electron angular velocity ω e can be increased by tuning the applied magnetic field B 0 . This does not change either I θ or the maximum magnetic field produced by the plasma current, which is B 0 √{square root over (β)}=(2π/c)I θ . However, it does change Δr and, significantly, the potential Φ. The maximum value of Φ is increased, as is the electric field that confines the electrons.
+
+[0144] Tuning the Magnetic Field
+
+[0145] In FIGS. 21 A-D, the quantities n e /n e0 186 , B z /(B 0 √{square root over (β)}) 188 , Φ/Φ 0 190 , and Ψ/Ψ 0 192 are plotted against r/r 0 194 for various values of B 0 . The values of potential and flux are normalized to Φ 0 =20(T e +T i )/e and Ψ 0 =(c/ω i )Φ 0 . A deuterium plasma is assumed with the following data: n e0 =n i0 =10 15 cm −3 ; r 0 =40 cm; ½m i (r 0 ω i ) 2 =300 keV; and T e =T i =100 keV. For each of the cases illustrated in FIG. 21, ω i =1.35×10 7 s −1 , and ω e is determined from Eq. 54 for various values of B 0 :
+
+[0146] Plot applied magnetic field (B 0 ) electron angular velocity (ω e ) 154 B 0 = 2.77 kG ω e = 0 156 B 0 = 5.15 kG ω e = 0.625 × 10 7 s −1 158 B 0 = 15.5 kG ω e = 1.11 × 10 7 s −1
+
+[0147] The case of ω e =−ω i and B 0 =1.385 kG involves magnetic confinement of both electrons and ions. The potential reduces to Φ/Φ 0 =m i (rω i ) 2 /[80(T e +T i )], which is negligible compared to the case ω e =0. The width of the density distribution Δr is reduced by a factor of 2, and the maximum magnetic field B 0 √{square root over (β)} is the same as for ω e =0.
+
+[0148] Solution for Plasmas of Multiple Types of Ions
+
+[0149] This analysis can be carried out to include plasmas comprising multiple types of ions. Fusion fuels of interest involve two different kinds of ions, e.g., D-T, D-He 3 , and H-B 11 . The equilibrium equations (Eqs. 24 through 26) apply, except that j=e, 1, 2 denotes electrons and two types of ions where Z 1 =1 in each case and Z 2 =Z=1, 2, 5 for the above fuels. The equations for electrons and two types of ions cannot be solved exactly in terms of elementary functions. Accordingly, an iterative method has been developed that begins with an approximate solution.
+
+[0150] The ions are assumed to have the same values of temperature and mean velocity V i =rω i . Ion-ion collisions drive the distributions toward this state, and the momentum transfer time for the ion-ion collisions is shorter than for ion-electron collisions by a factor of an order of 1000. By using an approximation, the problem with two types of ions can be reduced to a single ion problem. The momentum conservation equations for ions are - n 1 ⁢ m 1 ⁢ r ⁢ ⁢ ω 1 2 = n 1 ⁢ e ⁡ [ E r + r ⁢ ⁢ ω 1 c ⁢ B z ] - T 1 ⁢ ⅆ n 1 ⅆ r ⁢ and ( 59 ) - n 2 ⁢ m 2 ⁢ r ⁢ ⁢ ω 2 2 = n 2 ⁢ Z ⁢ ⁢ e ⁡ [ E r + r ⁢ ⁢ ω 2 c ⁢ B z ] - T 2 ⁢ ⅆ n 2 ⅆ r . ( 60 ) In the present case, T 1 =T 2 and ω 1 =ω 2 . Adding these two equations results in - n i ⁢ 〈 m i 〉 ⁢ ω i 2 = n i ⁢ 〈 Z 〉 ⁢ e ⁡ [ E r + r ⁢ ⁢ ω i c ⁢ B z ] - T i ⁢ ⅆ n i ⅆ r , ( 61 ) where n i =n 1 +n 2 ; ω i =ω 1 =ω 2 ; T i =T 1 =T 2 ; n i (m i )=n 1 m 1 =n 2 m 2 ; and n i (Z)=n 1 =n 2 Z.
+
+[0151] The approximation is to assume that (m i ) and (Z) are constants obtained by replacing n 1 (r) and n 2 (r) by n 10 and n 20 , the maximum values of the respective functions. The solution of this problem is now the same as the previous solution for the single ion type, except that (Z) replaces Z and (m i )replaces m i . The values of n 1 and n 2 can be obtained from n 1 +n 2 =n i and n 1 +Zn 2 =n e =(Z)n i . It can be appreciated that n 1 and n 2 have the same functional form.
+
+[0152] Now the correct solution can be obtained by iterating the equations: ⅆ log ⁢ ⁢ N 1 ⅆ ξ = m 1 ⁢ r 0 2 ⁢ Ω 1 ⁢ ( ω i - ω e ) T i ⁢ B z ⁡ ( ξ ) B 0 - T e T i ⁢ ⅆ log ⁢ ⁢ N e ⅆ ξ + m 1 ⁡ ( ω i ⁢ r 0 ) 2 T i ⁢ and ( 62 ) ⅆ log ⁢ ⁢ N 2 ⅆ ξ = m 2 ⁢ r 0 2 ⁢ Ω 2 ⁢ ( ω i - ω e ) T i ⁢ B z ⁡ ( ξ ) B 0 - Z ⁢ ⁢ T e T i ⁢ ⅆ log ⁢ ⁢ N e ⅆ ξ + m 2 ⁡ ( ω i ⁢ r 0 ) 2 T i , ⁢ where ⁢ ⁢ N 1 = n 1 ⁡ ( r ) n 10 , N 2 = n 2 ⁡ ( r ) n 20 , ξ = r 2 2 ⁢ r 0 2 , Ω 1 = e ⁢ ⁢ B 0 m 1 ⁢ c , ⁢ and Ω 2 = Z ⁢ ⁢ e ⁢ ⁢ B 0 m 2 ⁢ c . ( 63 )
+
+[0153] The first iteration can be obtained by substituting the approximate values of B z (ξ) and N e (ξ) in the right hand sides of Eqs. 62 and 63 and integrating to obtain the corrected values of n 1 (r), n 2 (r), and B z (r).
+
+[0154] Calculations have been carried out for the data shown in Table 1, below. Numerical results for fusion fuels are shown in FIGS. 22 A-D through 24 A-D wherein the quantities n 1 /n 10 206 , Φ/Φ 0 208 , and Ψ/Ψ 0 210 are plotted against r/r 0 204 . FIGS. 22 A-D shows the first approximation (solid lines) and the final results (dotted lines) of the iterations for D-T for the normalized density of D 196 , the normalized density of T 198 , the normalized electric potential 200 , and the normalized flux 202 . FIGS. 23 A-D show the same iterations for D-He 3 for the normalized density of D 212 , the normalized density of He 3 214 , the normalized electric potential 216 , and the normalized flux 218 . FIGS. 24 A-D show the same iterations for p-B 11 for the normalized density of p 220 , the normalized density of B 11 222 , the normalized electric potential 224 , and the normalized flux 226 . Convergence of the iteration is most rapid for D-T. In all cases the first approximation is close to the final result.
+
+[0155] TABLE 1 Numerical data for equilibrium calculations for different fusion fuels Quantity Units D-T D-He 3 p-B 11 n e0 cm −3 10 15 10 15 10 15 n 10 cm −3 0.5 × 10 15 1/3 × 10 15 0.5 × 10 15 n 20 cm −3 0.5 × 10 15 1/3 × 10 15 10 14 v 1 = v 2 cm sec 0.54 × 10 9 0.661 × 10 9 0.764 × 10 9 1 2 ⁢ m 1 ⁢ v 1 2 keV 300 450 300 1 2 ⁢ m 1 ⁢ v 2 2 keV 450 675 3300 ω i = ω 1 = ω 2 rad/s 1.35 × 10 7 1.65 × 10 7 1.91 × 10 7 r 0 cm 40 40 40 B 0 kG 5.88 8.25 15.3 <Z i > None 1 3/2 1.67 <m i > m p 5/2 5/2 2.67 Ω 0 = 〈 Z i 〉 ⁢ eB 0 〈 m i 〉 ⁢ c rad/s 2.35 × 10 7 4.95 × 10 7 9.55 × 10 7 ω e = ω i ⁡ [ 1 - ω i Ω 0 ] rad/s 0.575 × 10 7 1.1 × 10 7 1.52 × 10 7 T e keV 96 170 82 T i keV 100 217 235 r 0 Δr cm 2 114 203 313 β None 228 187 38.3 Structure of the Containment System
+
+[0156] FIG. 25 illustrates a preferred embodiment of a containment system 300 according to the present invention. The containment system 300 comprises a chamber wall 305 that defines therein a confining chamber 310 . Preferably, the chamber 310 is cylindrical in shape, with principle axis 315 along the center of the chamber 310 . For application of this containment system 300 to a fusion reactor, it is necessary to create a vacuum or near vacuum inside the chamber 310 . Concentric with the principle axis 315 is a betatron flux coil 320 , located within the chamber 310 . The betatron flux coil 320 comprises an electrical current carrying medium adapted to direct current around a long coil, as shown, which preferably comprises parallel winding multiple separate coils, and most perferably parallel windings of about four separate coils, to form a long coil. Persons skilled in the art will appreciate that current through the betatron coil 320 will result in a magnetic field inside the betatron coil 320 , substantially in the direction of the principle axis 315 .
+
+[0157] Around the outside of the chamber wall 305 is an outer coil 325 . The outer coil 325 produce a relatively constant magnetic field having flux substantially parallel with principle axis 315 . This magnetic field is azimuthally symmetrical. The approximation that the magnetic field due to the outer coil 325 is constant and parallel to axis 315 is most valid away from the ends of the chamber 310 . At each end of the chamber 310 is a mirror coil 330 . The mirror coils 330 are adapted to produce an increased magnetic field inside the chamber 310 at each end, thus bending the magnetic field lines inward at each end. (See FIGS. 8 and 10.) As explained, this bending inward of the field lines helps to contain the plasma 335 in a containment region within the chamber 310 generally between the mirror coils 330 by pushing it away from the ends where it can escape the containment system 300 . The mirror coils 330 can be adapted to produce an increased magnetic field at the ends by a variety of methods known in the art, including increasing the number of windings in the mirror coils 330 , increasing the current through the mirror coils 330 , or overlapping the mirror coils 330 with the outer coil 325 .
+
+[0158] The outer coil 325 and mirror coils 330 are shown in FIG. 25 implemented outside the chamber wall 305 ; however, they may be inside the chamber 310 . In cases where the chamber wall 305 is constructed of a conductive material such as metal, it may be advantageous to place the coils 325 , 330 inside the chamber wall 305 because the time that it takes for the magnetic field to diffuse through the wall 305 may be relatively large and thus cause the system 300 to react sluggishly. Similarly, the chamber 310 may be of the shape of a hollow cylinder, the chamber wall 305 forming a long, annular ring. In such a case, the betatron flux coil 320 could be implemented outside of the chamber wall 305 in the center of that annular ring. Preferably, the inner wall forming the center of the annular ring may comprise a non-conducting material such as glass. As will become apparent, the chamber 310 must be of sufficient size and shape to allow the circulating plasma beam or layer 335 to rotate around the principle axis 315 at a given radius.
+
+[0159] The chamber wall 305 may be formed of a material having a high magnetic permeability, such as steel. In such a case, the chamber wall 305 , due to induced countercurrents in the material, helps to keep the magnetic flux from escaping the chamber 310 , “compressing” it. If the chamber wall were to be made of a material having low magnetic permeability, such as plexiglass, another device for containing the magnetic flux would be necessary. In such a case, a series of closed-loop, flat metal rings could be provided. These rings, known in the art as flux delimiters, would be provided within the outer coils 325 but outside the circulating plasma beam 335 . Further, these flux delimiters could be passive or active, wherein the active flux delimiters would be driven with a predetermined current to greater facilitate the containment of magnetic flux within the chamber 310 . Alternatively, the outer coils 325 themselves could serve as flux delimiters.
+
+[0160] As explained above, a circulating plasma beam 335 , comprising charged particles, may be contained within the chamber 310 by the Lorentz force caused by the magnetic field due to the outer coil 325 . As such, the ions in the plasma beam 335 are magnetically contained in large betatron orbits about the flux lines from the outer coil 325 , which are parallel to the principle axis 315 . One or more beam injection ports 340 are also provided for adding plasma ions to the circulating plasma beam 335 in the chamber 310 . In a preferred embodiment, the injector ports 340 are adapted to inject an ion beam at about the same radial position from the principle axis 315 where the circulating plasma beam 335 is contained (i.e., around the null surface). Further, the injector ports 340 are adapted to inject ion beams 350 (See FIG. 28) tangent to and in the direction of the betatron orbit of the contained plasma beam 335 .
+
+[0161] Also provided are one or more background plasma sources 345 for injecting a cloud of non-energetic plasma into the chamber 310 . In a preferred embodiment, the background plasma sources 345 are adapted to direct plasma 335 toward the axial center of the chamber 310 . It has been found that directing the plasma this way helps to better contain the plasma 335 and leads to a higher density of plasma 335 in the containment region within the chamber 310 .
+
+[0010] Formation of the FRC
+
+[0162] Conventional procedures used to form a FRC primarily employ the theta pinch-field reversal procedure. In this conventional method, a bias magnetic field is applied by external coils surrounding a neutral gas back-filled chamber. Once this has occurred, the gas is ionized and the bias magnetic field is frozen in the plasma. Next, the current in the external coils is rapidly reversed and the oppositely oriented magnetic field lines connect with the previously frozen lines to form the closed topology of the FRC (see FIG. 8 ). This formation process is largely empirical and there exists almost no means of controlling the formation of the FRC. The method has poor reproducibility and no tuning capability as a result.
+
+[0163] In contrast, the FRC formation methods of the present invention allow for ample control and provide a much more transparent and reproducible process. In fact, the FRC formed by the methods of the present invention can be tuned and its shape as well as other properties can be directly influenced by manipulation of the magnetic field applied by the outer field coils 325 . Formation of the FRC by methods of the present inventions also results in the formation of the electric field and potential well in the manner described in detail above. Moreover, the present methods can be easily extended to accelerate the FRC to reactor level parameters and high-energy fuel currents, and advantageously enables the classical confinement of the ions. Furthermore, the technique can be employed in a compact device and is very robust as well as easy to implement—all highly desirable characteristics for reactor systems.
+
+[0164] In the present methods, FRC formation relates to the circulating plasma beam 335 . It can be appreciated that the circulating plasma beam 335 , because it is a current, creates a poloidal magnetic field, as would an electrical current in a circular wire. Inside the circulating plasma beam 335 , the magnetic self-field that it induces opposes the externally applied magnetic field due to the outer coil 325 . Outside the plasma beam 335 , the magnetic self-field is in the same direction as the applied magnetic field. When the plasma ion current is sufficiently large, the self-field overcomes the applied field, and the magnetic field reverses inside the circulating plasma beam 335 , thereby forming the FRC topology as shown in FIGS. 8 and 10.
+
+[0165] The requirements for field reversal can be estimated with a simple model. Consider an electric current I p carried by a ring of major radius r 0 and minor radius α<<r 0 . The magnetic field at the center of the ring normal to the ring is B p =2πI p /(cr o ). Assume that the ring current I p =N p e(Ω 0 /2π) is carried by N p ions that have an angular velocity Ω 0 . For a single ion circulating at radius r 0 =V 0 /Ω 0 , Ω 0 =eB 0 /m i c is the cyclotron frequency for an external magnetic field B 0 . Assume V 0 is the average velocity of the beam ions. Field reversal is defined as B p = N p ⁢ e ⁢ ⁢ Ω 0 r 0 ⁢ c ≥ 2 ⁢ ⁢ B 0 , ( 64 ) which implies that N p >2r 0 /α i , and I p ≥ e ⁢ ⁢ V 0 π ⁢ ⁢ α i , ( 65 ) where α i =e 2 /m i c 2 =1.57×10 −16 cm and the ion beam energy is ½m i V 0 2 . In the one-dimensional model, the magnetic field from the plasma current is B p =(2π/c)i p , where i p is current per unit of length. The field reversal requirement is i p >eV 0 /πr 0 α i =0.225 kA/cm, where B 0 =69.3 G and ½m i V 0 2 =100 eV. For a model with periodic rings and B z is averaged over the axial coordinate (B z )=(2π/c)(I p /s) (s is the ring spacing), if s=r 0 , this model would have the same average magnetic field as the one dimensional model with i p =I p /s.
+
+[0166] Combined Beam/Betatron Formation Technique
+
+[0167] A preferred method of forming a FRC within the confinement system 300 described above is herein termed the combined beam/betatron technique. This approach combines low energy beams of plasma ions with betatron acceleration using the betatron flux coil 320 .
+
+[0168] The first step in this method is to inject a substantially annular cloud layer of background plasma in the chamber 310 using the background plasma sources 345 . Outer coil 325 produces a magnetic field inside the chamber 310 , which magnetizes the background plasma. At short intervals, low energy ion beams are injected into the chamber 310 through the injector ports 340 substantially transverse to the externally applied magnetic field within the chamber 310 . As explained above, the ion beams are trapped within the chamber 310 in large betatron orbits by this magnetic field. The ion beams may be generated by an ion accelerator, such as an accelerator comprising an ion diode and a Marx generator. (see R. B. Miller, An Introduction to the Physics of Intense Charged Particle Beams , (1982)). As one of skill in the art can appreciate, the externally applied magnetic field will exert a Lorentz force on the injected ion beam as soon as it enters the chamber 310 ; however, it is desired that the beam not deflect, and thus not enter a betatron orbit, until the ion beam reaches the circulating plasma beam 335 . To solve this problem, the ion beams are neutralized with electrons and directed through a substantially constant unidirectional magnetic field before entering the chamber 310 . As illustrated in FIG. 26, when the ion beam 350 is directed through an appropriate magnetic field, the positively charged ions and negatively charged electrons separate. The ion beam 350 thus acquires an electric self-polarization due to the magnetic field. This magnetic field may be produced by, e.g., a permanent magnet or by an electromagnet along the path of the ion beam. When subsequently introduced into the confinement chamber 310 , the resultant electric field balances the magnetic force on the beam particles, allowing the ion beam to drift undeflected. FIG. 27 shows a head-on view of the ion beam 350 as it contacts the plasma 335 . As depicted, electrons from the plasma 335 travel along magnetic field lines into or out of the beam 350 , which thereby drains the beam's electric polarization. When the beam is no longer electrically polarized, the beam joins the circulating plasma beam 335 in a betatron orbit around the principle axis 315 , as shown in FIG. 25 .
+
+[0169] When the plasma beam 335 travels in its betatron orbit, the moving ions comprise a current, which in turn gives rise to a poloidal magnetic self-field. To produce the FRC topology within the chamber 310 , it is necessary to increase the velocity of the plasma beam 335 , thus increasing the magnitude of the magnetic self-field that the plasma beam 335 causes. When the magnetic self-field is large enough, the direction of the magnetic field at radial distances from the axis 315 within the plasma beam 335 reverses, giving rise to a FRC. (See FIGS. 8 and 10 ). It can be appreciated that, to maintain the radial distance of the circulating plasma beam 335 in the betatron orbit, it is necessary to increase the applied magnetic field from the outer coil 325 as the plasma beam 335 increases in velocity. A control system is thus provided for maintaining an appropriate applied magnetic field, dictated by the current through the outer coil 325 . Alternatively, a second outer coil may be used to provide the additional applied magnetic field that is required to maintain the radius of the plasma beam's orbit as it is accelerated.
+
+[0170] To increase the velocity of the circulating plasma beam 335 in its orbit, the betatron flux coil 320 is provided. Referring to FIG. 28, it can be appreciated that increasing a current through the betatron flux coil 320 , by Ampere's Law, induces an azimuthal electric field, E, inside the chamber 310 . The positively charged ions in the plasma beam 335 are accelerated by this induced electric field, leading to field reversal as described above. When ion beams are added to the circulating plasma beam 335 , as described above, the plasma beam 335 depolarizes the ion beams.
+
+[0171] For field reversal, the circulating plasma beam 335 is preferably accelerated to a rotational energy of about 100 eV, and preferably in a range of about 75 eV to 125 eV. To reach fusion relevant conditions, the circulating plasma beam 335 is preferably accelerated to about 200 keV and preferably to a range of about 100 keV to 3.3 MeV. In developing the necessary expressions for the betatron acceleration, the acceleration of single particles is first considered. The gyroradius of ions r=V/Ω i will change because V increases and the applied magnetic field must change to maintain the radius of the plasma beam's orbit, r 0 =V/Ω c ∂ r ∂ t = 1 Ω ⁡ [ ∂ V ∂ t - V Ω i ⁢ ∂ Ω i ∂ t ] = 0 , ⁢ where ( 66 ) ∂ V ∂ t = r 0 ⁢ e m i ⁢ c ⁢ ∂ B c ∂ t = e ⁢ ⁢ E θ m i = - e m i ⁢ c ⁢ 1 2 ⁢ ⁢ π ⁢ ⁢ r 0 ⁢ ∂ Ψ ⁢ ∂ t , ( 67 ) and Ψ is the magnetic flux: Ψ = ∫ 0 r 0 ⁢ B z ⁢ 2 ⁢ ⁢ π ⁢ ⁢ r ⁢ ⁢ ⅆ r = π ⁢ ⁢ r 0 2 ⁢ 〈 B z 〉 , ⁢ where ( 68 ) 〈 B z 〉 = - B F ⁡ ( r a r 0 ) 2 - B c ⁡ [ 1 - ( r a r 0 ) 2 ] . ( 69 ) From Eq. 67, it follows that ∂ 〈 B z 〉 ∂ t = - 2 ⁢ ∂ B c ∂ t , ( 70 ) and (B z)=− 2B c +B 0 , assuming that the initial values of B F and B c are both B 0 . Eq. 67 can be expressed as ∂ V ∂ t = - e 2 ⁢ m i ⁢ c ⁢ r 0 ⁢ ∂ 〈 B z 〉 ∂ t . ( 71 ) After integration from the initial to final states where ½mV 0 2 =W 0 and ½mV 2 =W, the final values of the magnetic fields are: B c = B 0 ⁢ W W 0 = 2.19 ⁢ ⁢ kG ⁢ ⁢ and ( 72 ) B F = B 0 ⁡ [ W W 0 + ( r 0 r a ) 2 ⁢ ( W W 0 - 1 ) ] = 10.7 ⁢ ⁢ kG , ( 73 ) assuming B 0 =69.3 G, W/W 0 =1000, and r 0 /r a =2. This calculation applies to a collection of ions, provided that they are all located at nearly the same radius r 0 and the number of ions is insufficient to alter the magnetic fields.
+
+[0172] The modifications of the basic betatron equations to accommodate the present problem will be based on a one-dimensional equilibrium to describe the multi-ring plasma beam, assuming the rings have spread out along the field lines and the z-dependence can be neglected. The equilibrium is a self-consistent solution of the Vlasov-Maxwell equations that can be summarized as follows:
+
+[0173] (a) The density distribution is n = n m cosh 2 ⁡ ( r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r ) , ( 74 ) which applies to the electrons and protons (assuming quasi neutrality); r 0 is the position of the density maximum; and Δr is the width of the distribution; and
+
+[0174] (b) The magnetic field is B z = - B c - 2 ⁢ ⁢ π ⁢ ⁢ I p c ⁢ tanh ⁡ ( r 2 - r 0 2 r 0 ⁢ Δ ⁢ ⁢ r ) , ( 75 ) where B c is the external field produced by the outer coil 325 . Initially, B c =B 0 . This solution satisfies the boundary conditions that r=r a and r=r b are conductors (B normal =0) and equipotentials with potential Φ=0. The boundary conditions are satisfied if r 0 2 =(r a 2 +r b 2 )/2. r a =10 cm and r 0 =20 cm, so it follows that r b =26.5 cm. I p is the plasma current per unit length.
+
+[0175] The average velocities of the beam particles are V i =r 0 ω i and V e =r 0 ω e , which are related by the equilibrium condition: ω e = ω i ⁡ ( 1 - ω i Ω i ) , ( 76 ) where Ω i =eB c /(m i c). Initially, it is assumed B c =B 0 , ω i =Ω i , and 107 e =0. (In the initial equilibrium there is an electric field such that the {right arrow over (E)}×{right arrow over (B)} and the ∇B×{right arrow over (B)} drifts cancel. Other equilibria are possible according to the choice of B c .) The equilibrium equations are assumed to be valid if ω i and B c are slowly varying functions of time, but r 0 =V i /Ω i remains constant. The condition for this is the same as Eq. 66. Eq. 67 is also similar, but the flux function Ψ has an additional term, i.e., Ψ=πr 0 2 (B x ) where 〈 B z 〉 = B _ z + 2 ⁢ π c ⁢ I p ⁡ ( r b 2 - r a 2 r b 2 + r a 2 ) ⁢ ⁢ and ( 77 ) B _ z = - B F ⁡ ( r a r 0 ) 2 - B c ⁡ [ 1 - ( r a r 0 ) 2 ] . ( 78 ) The magnetic energy per unit length due to the beam current is ∫ r a r b ⁢ 2 ⁢ ⁢ π ⁢ ⁢ r ⁢ ⁢ ⅆ r ⁡ ( B z - B c 8 ⁢ π ) 2 = 1 2 ⁢ L p ⁢ I p 2 , ⁢ from ⁢ ⁢ which ( 79 ) L p = r b 2 - r a 2 r b 2 + r a 2 ⁢ 2 ⁢ π 2 ⁢ r 0 2 c 2 ⁢ ⁢ and ⁢ ⁢ 〈 B z 〉 = B _ z + c π ⁢ ⁢ r 0 2 ⁢ L p ⁢ I p . ( 80 ) The betatron condition of Eq. 70 is thus modified so that ∂ B _ z ∂ t = - 2 ⁢ ∂ B c ∂ t - L p ⁢ c π ⁢ ⁢ r 0 2 ⁢ ∂ I p ∂ t , ( 81 ) and Eq. 67 becomes: ∂ V i ∂ t = e m i ⁢ r 0 c ⁢ ∂ B c ∂ t = - e 2 ⁢ m i ⁢ c ⁢ r 0 ⁢ ∂ B _ z ∂ t - e m i ⁢ L p 2 ⁢ π ⁢ ⁢ r 0 ⁢ ∂ I p ∂ t . ( 82 ) After integrating, Δ ⁢ ⁢ B _ z = - 2 ⁢ B 0 ⁡ [ 1 + r b 2 - r a 2 r 0 2 ] ⁡ [ W W 0 - 1 ] . ( 83 ) For W 0 =100 eV and W=100 keV, Δ{overscore (B)} z =−7.49 kG. Integration of Eqs. 81 and 82 determines the value of the magnetic field produced by the field coil: B c = B 0 ⁢ W W 0 = 2.19 ⁢ ⁢ kG ⁢ ⁢ and ( 84 ) B F = B F0 - ( r 0 r a ) 2 ⁢ Δ ⁢ ⁢ B _ z - ( r 0 2 - r a 2 r a 2 ) ⁢ Δ ⁢ ⁢ B c = 25 ⁢ ⁢ kG . ( 85 )
+
+[0176] If the final energy is 200 keV, B c =3.13 kG and B F =34.5 kG. The magnetic energy in the flux coil would be B F 2 8 ⁢ π ⁢ π ⁢ ⁢ r F 2 ⁢ l = 172 ⁢ ⁢ kJ . The plasma current is initially 0.225 kA/cm corresponding to a magnetic field of 140 G, which increases to 10 kA/cm and a magnetic field of 6.26 kG. In the above calculations, the drag due to Coulomb collisions has been neglected. In the injection/trapping phase, it was equivalent to 0.38 volts/cm. It decreases as the electron temperature increases during acceleration. The inductive drag, which is included, is 4.7 volts/cm, assuming acceleration to 200 keV in 100 μs.
+
+[0177] The betatron flux coil 320 also balances the drag from collisions and inductance. The frictional and inductive drag can be described by the equation: ∂ V b ∂ t = - V b ⁡ [ 1 t be + 1 t bi ] - e m b ⁢ L 2 ⁢ π ⁢ ⁢ r 0 ⁢ ∂ I b ∂ t , ( 86 ) where (T i /m i )<V b <(T e /m). Here, V b is the beam velocity, T e and T i are electron and ion temperatures, I b is the beam ion current, and L = 0.01257 ⁢ ⁢ r 0 ⁡ [ ln ⁡ ( 8 ⁢ r 0 a ) - 7 4 ] = 0.71 ⁢ ⁢ μ ⁢ ⁢ H is the ring inductance. Also, r 0 =20 cm and a=4 cm.
+
+[0178] The Coulomb drag is determined by t be = 3 4 ⁢ 2 π ⁢ ( m i m ) ⁢ T e 3 / 2 ne 4 ⁢ ln ⁢ ⁢ Λ = 195 ⁢ ⁢ μ ⁢ ⁢ sec ⁢ ⁢ t bi = 2 ⁢ 2 ⁢ m i ⁢ W b 3 / 2 4 ⁢ ⁢ π ⁢ ⁢ ne 4 ⁢ ln ⁢ ⁢ Λ = 54.8 ⁢ ⁢ μ ⁢ ⁢ sec ( 87 ) To compensate the drag, the betatron flux coil 320 must provide an electric field of 1.9 volts/cm (0.38 volts/cm for the Coulomb drag and 1.56 volts/cm for the inductive drag). The magnetic field in the betatron flux coil 320 must increase by 78 Gauss/μs to accomplish this, in which case V b will be constant. The rise time of the current to 4.5 kA is 18 μs, so that the magnetic field B F will increase by 1.4 kG. The magnetic field energy required in the betatron flux coil 320 is B F 2 8 ⁢ π × π ⁢ ⁢ r F 2 ⁢ l = 394 ⁢ ⁢ Joules ⁢ ⁢ ( l = 115 ⁢ ⁢ cm ) . ( 88 )
+
+[0179] Betatron Formation Technique
+
+[0180] Another preferred method of forming a FRC within the confinement system 300 is herein termed the betatron formation technique. This technique is based on driving the betatron induced current directly to accelerate a circulating plasma beam 335 using the betatron flux coil 320 . A preferred embodiment of this technique uses the confinement system 300 depicted in FIG. 25, except that the injection of low energy ion beams is not necessary.
+
+[0181] As indicated, the main component in the betatron formation technique is the betatron flux coil 320 mounted in the center and along the axis of the chamber 310 . Due to its separate parallel windings construction, the coil 320 exhibits very low inductance and, when coupled to an adequate power source, has a low LC time constant, which enables rapid ramp up of the current in the flux coil 320 .
+
+[0182] Preferably, formation of the FRC commences by energizing the external field coils 325 , 330 . This provides an axial guide field as well as radial magnetic field components near the ends to axially confine the plasma injected into the chamber 310 . Once sufficient magnetic field is established, the background plasma sources 345 are energized from their own power supplies. Plasma emanating from the guns streams along the axial guide field and spreads slightly due to its temperature. As the plasma reaches the mid-plane of the chamber 310 , a continuous, axially extending, annular layer of cold, slowly moving plasma is established.
+
+[0183] At this point the betatron flux coil 320 is energized. The rapidly rising current in the coil 320 causes a fast changing axial flux in the coil's interior. By virtue of inductive effects this rapid increase in axial flux causes the generation of an azimuthal electric field E (see FIG. 29 ), which permeates the space around the flux coil. By Maxwell's equations, this electric field is directly proportional to the change in strength of the magnetic flux inside the coil, i.e.: a faster betatron coil current ramp-up will lead to a stronger electric field.
+
+[0184] The inductively created electric field couples to the charged particles in the plasma and causes a ponderomotive force, which accelerates the particles in the annular plasma layer. Electrons, by virtue of their smaller mass, are the first species to experience acceleration. The initial current formed by this process is, thus, primarily due to electrons. However, sufficient acceleration time (around hundreds of micro-seconds) will eventually also lead to ion current. Referring to FIG. 29, this electric field accelerates the electrons and ions in opposite directions. Once both species reach their terminal velocities, current is carried about equally by ions and electrons.
+
+[0185] As noted above, the current carried by the rotating plasma gives rise to a self magnetic field. The creation of the actual FRC topology sets in when the self magnetic field created by the current in the plasma layer becomes comparable to the applied magnetic field from the external field coils 325 , 330 . At this point magnetic reconnection occurs and the open field lines of the initial externally produced magnetic field begin to close and form the FRC flux surfaces (see FIGS. 8 and 10 ).
+
+[0186] The base FRC established by this method exhibits modest magnetic field and particle energies that are typically not at reactor relevant operating parameters. However, the inductive electric acceleration field will persist, as long as the current in the betatron flux coil 320 continues to increase at a rapid rate. The effect of this process is that the energy and total magnetic field strength of the FRC continues to grow. The extent of this process is, thus, primarily limited by the flux coil power supply, as continued delivery of current requires a massive energy storage bank. However, it is, in principal, straightforward to accelerate the system to reactor relevant conditions.
+
+[0187] For field reversal, the circulating plasma beam 335 is preferably accelerated to a rotational energy of about 100 eV, and preferably in a range of about 75 eV to 125 eV. To reach fusion relevant conditions, the circulating plasma beam 335 is preferably accelerated to about 200 keV and preferably to a range of about 100 keV to 3.3 MeV. When ion beams are added to the circulating plasma beam 335 , as described above, the plasma beam 335 depolarizes the ion beams.
+
+Experiments—Beam Trapping and FRC Formation
+
+Experiment
+
+1
+
+Propagating and Trapping of a Neutralized Beam in a Magnetic Containment Vessel to Create an FRC
+
+[0188] Beam propagation and trapping were successfully demonstrated at the following parameter levels:
+
+[0189] Vacuum chamber dimensions: about 1 m diameter, 1.5 m length.
+
+[0190] Betatron coil radius of 10 cm.
+
+[0191] Plasma beam orbit radius of 20 cm.
+
+[0192] Mean kinetic energy of streaming beam plasma was measured to be about 100 eV, with a density of about 10 13 cm −3 , kinetic temperature on the order of 10 eV and a pulse-length of about 20 μs.
+
+[0193] Mean magnetic field produced in the trapping volume was around 100 Gauss, with a ramp-up period of 150 μs. Source: Outer coils and betatron coils.
+
+[0194] Neutralizing background plasma (substantially Hydrogen gas) was characterized by a mean density of about 10 13 cm −3 , kinetic temperature of less than 10 eV.
+
+[0195] The beam was generated in a deflagration type plasma gun. The plasma beam source was neutral Hydrogen gas, which was injected through the back of the gun through a special puff valve. Different geometrical designs of the electrode assembly were utilized in an overall cylindrical arrangement. The charging voltage was typically adjusted between 5 and 7.5 kV. Peak breakdown currents in the guns exceeded 250,000 A. During part of the experimental runs, additional pre-ionized plasma was provided by means of an array of small peripheral cable guns feeding into the central gun electrode assembly before, during or after neutral gas injection. This provided for extended pulse lengths of above 25 μs.
+
+[0196] The emerging low energy neutralized beam was cooled by means of streaming through a drift tube of non-conducting material before entering the main vacuum chamber. The beam plasma was also pre-magnetized while streaming through this tube by means of permanent magnets.
+
+[0197] The beam self-polarized while traveling through the drift tube and entering the chamber, causing the generation of a beam-internal electric field that offset the magnetic field forces on the beam. By virtue of this mechanism it was possible to propagate beams as characterized above through a region of magnetic field without deflection.
+
+[0198] Upon further penetration into the chamber, the beam reached the desired orbit location and encountered a layer of background plasma provided by an array of cable guns and other surface flashover sources. The proximity of sufficient electron density caused the beam to loose its self-polarization field and follow single particle like orbits, essentially trapping the beam. Faraday cup and B-dot probe measurements confirmed the trapping of the beam and its orbit. The beam was observed to have performed the desired circular orbit upon trapping. The beam plasma was followed along its orbit for close to ¾ of a turn. The measurements indicated that continued frictional and inductive losses caused the beam particles to loose sufficient energy for them to curl inward from the desired orbit and hit the betatron coil surface at around the ¾ turn mark. To prevent this, the losses could be compensated by supplying additional energy to the orbiting beam by inductively driving the particles by means of the betatron coil.
+
+Experiment 2
+
+FRC Formation Utilizing the Combined Beam/Betatron Formation Technique
+
+[0199] FRC formation was successfully demonstrated utilizing the combined beam/betatron formation technique. The combined beam/betatron formation technique was performed experimentally in a chamber 1 m in diameter and 1.5 m in length using an externally applied magnetic field of up to 500 G, a magnetic field from the betatron flux coil 320 of up to 5 kG, and a vacuum of 1.2×10 −5 torr. In the experiment, the background plasma had a density of 10 13 cm −3 and the ion beam was a neutralized Hydrogen beam having a density of 1.2×10 13 cm −3 , a velocity of 2×10 7 cm/s, and a pulse length of around 20 μs (at half height). Field reversal was observed.
+
+Experiment 3
+
+FRC Formation Utilizing the Betatron Formation Technique
+
+[0200] FRC formation utilizing the betatron formation technique was successfully demonstrated at the following parameter levels:
+
+[0201] Vacuum chamber dimensions: about 1 m diameter, 1.5 m length.
+
+[0202] Betatron coil radius of 10 cm.
+
+[0203] Plasma orbit radius of 20 cm.
+
+[0204] Mean external magnetic field produced in the vacuum chamber was up to 100 Gauss, with a ramp-up period of 150 μs and a mirror ratio of 2 to 1. (Source: Outer coils and betatron coils).
+
+[0205] The background plasma (substantially Hydrogen gas) was characterized by a mean density of about 10 13 cm −3 , kinetic temperature of less than 10 eV.
+
+[0206] The lifetime of the configuration was limited by the total energy stored in the experiment and generally was around 30 μs.
+
+[0207] The experiments proceeded by first injecting a background plasma layer by two sets of coaxial cable guns mounted in a circular fashion inside the chamber. Each collection of 8 guns was mounted on one of the two mirror coil assemblies. The guns were azimuthally spaced in an equidistant fashion and offset relative to the other set. This arrangement allowed for the guns to be fired simultaneously and thereby created an annular plasma layer.
+
+[0208] Upon establishment of this layer, the betatron flux coil was energized. Rising current in the betatron coil windings caused an increase in flux inside the coil, which gave rise to an azimuthal electric field curling around the betatron coil. Quick ramp-up and high current in the betatron flux coil produced a strong electric field, which accelerated the annular plasma layer and thereby induced a sizeable current. Sufficiently strong plasma current produced a magnetic self-field that altered the externally supplied field and caused the creation of the field reversed configuration. Detailed measurements with B-dot loops identified the extent, strength and duration of the FRC.
+
+[0209] An example of typical data is shown by the traces of B-dot probe signals in FIG. 30 . The data curve A represents the absolute strength of the axial component of the magnetic field at the axial mid-plane (75 cm from either end plate) of the experimental chamber and at a radial position of 15 cm. The data curve B represents the absolute strength of the axial component of the magnetic field at the chamber axial mid-plane and at a radial position of 30 cm. The curve A data set, therefore, indicates magnetic field strength inside of the fuel plasma layer (between betatron coil and plasma) while the curve B data set depicts the magnetic field strength outside of the fuel plasma layer. The data clearly indicates that the inner magnetic field reverses orientation (is negative) between about 23 and 47 μs, while the outer field stays positive, i.e., does not reverse orientation. The time of reversal is limited by the ramp-up of current in the betatron coil. Once peak current is reached in the betatron coil, the induced current in the fuel plasma layer starts to decrease and the FRC rapidly decays. Up to now the lifetime of the FRC is limited by the energy that can be stored in the experiment. As with the injection and trapping experiments, the system can be upgraded to provide longer FRC lifetime and acceleration to reactor relevant parameters.
+
+[0210] Overall, this technique not only produces a compact FRC, but it is also robust and straightforward to implement. Most importantly, the base FRC created by this method can be easily accelerated to any desired level of rotational energy and magnetic field strength. This is crucial for fusion applications and classical confinement of high-energy fuel beams.
+
+Experiment 4
+
+FRC Formation Utilizing the Betatron Formation Technique
+
+[0211] An attempt to form an FRC utilizing the betatron formation technique has been performed experimentally in a chamber 1 m in diameter and 1.5 m in length using an externally applied magnetic field of up to 500 G, a magnetic field from the betatron flux coil 320 of up to 5 kG, and a vacuum of 5×10 −6 torr. In the experiment, the background plasma comprised substantially Hydrogen with of a density of 10 13 cm −3 and a lifetime of about 40 μs. Field reversal was observed.
+
+[0020] Fusion
+
+[0212] Significantly, these two techniques for forming a FRC inside of a containment system 300 described above, or the like, can result in plasmas having properties suitable for causing nuclear fusion therein. More particularly, the FRC formed by these methods can be accelerated to any desired level of rotational energy and magnetic field strength. This is crucial for fusion applications and classical confinement of high-energy fuel beams. In the confinement system 300 , therefore, it becomes possible to trap and confine high-energy plasma beams for sufficient periods of time to cause a fusion reaction therewith.
+
+[0213] To accommodate fusion, the FRC formed by these methods is preferably accelerated to appropriate levels of rotational energy and magnetic field strength by betatron acceleration. Fusion, however, tends to require a particular set of physical conditions for any reaction to take place. In addition, to achieve efficient burn-up of the fuel and obtain a positive energy balance, the fuel has to be kept in this state substantially unchanged for prolonged periods of time. This is important, as high kinetic temperature and/or energy characterize a fusion relevant state. Creation of this state, therefore, requires sizeable input of energy, which can only be recovered if most of the fuel undergoes fusion. As a consequence, the confinement time of the fuel has to be longer than its burn time. This leads to a positive energy balance and, consequently net energy output.
+
+[0214] A significant advantage of the present invention is that the confinement system and plasma described herein are capable of long confinement times, i.e., confinement times that exceed fuel burn times. A typical state for fusion is, thus, characterized by the following physical conditions (which tend to vary based on fuel and operating mode):
+
+[0215] Average ion temperature: in a range of about 30 to 230 keV and preferably in a range of about 80 keV to 230 keV
+
+[0216] Average electron temperature: in a range of about 30 to 100 keV and preferably in a range of about 80 to 100 keV
+
+[0217] Coherent energy of the fuel beams (injected ion beams and circulating plasma beam): in a range of about 100 keV to 3.3 MeV and preferably in a range of about 300 keV to 3.3 MeV.
+
+[0218] Total magnetic field: in a range of about 47.5 to 120 kG and preferably in a range of about 95 to 120 kG (with the externally applied field in a range of about 2.5 to 15 kG and preferably in a range of about 5 to 15 kG).
+
+[0219] Classical Confinement time: greater than the fuel burn time and preferably in a range of about 10 to 100 seconds.
+
+[0220] Fuel ion density: in a range of about 10 14 to less than 10 16 cm −3 and preferably in a range of about 10 14 to 10 15 cm −3 .
+
+[0221] Total Fusion Power: preferably in a range of about 50 to 450 kW/cm (power per cm of chamber length)
+
+[0222] To accommodate the fusion state illustrated above, the FRC is preferably accelerated to a level of coherent rotational energy preferably in a range of about 100 keV to 3.3 MeV, and more preferably in a range of about 300 keV to 3.3 MeV, and a level of magnetic field strength preferably in a range of about 45 to 120 kG, and more preferably in a range of about 90 to 115 kG. At these levels, high energy ion beams can be injected into the FRC and trapped to form a plasma beam layer wherein the plasma beam ions are magnetically confined and the plasma beam electrons are electrostatically confined.
+
+[0223] Preferably, the electron temperature is kept as low as practically possible to reduce the amount of bremsstrahlung radiation, which can, otherwise, lead to radiative energy losses. The electrostatic energy well of the present invention provides an effective means of accomplishing this.
+
+[0224] The ion temperature is preferably kept at a level that provides for efficient burn-up since the fusion cross-section is a function of ion temperature. High direct energy of the fuel ion beams is essential to provide classical transport as discussed in this application. It also minimizes the effects of instabilities on the fuel plasma. The magnetic field is consistent with the beam rotation energy. It is partially created by the plasma beam (self-field) and in turn provides the support and force to keep the plasma beam on the desired orbit.
+
+[0021] Fusion Products
+
+[0225] The fusion products are born predominantly near the null surface from where they emerge by diffusion towards the separatrix 84 (see FIG. 8 ). This is due to collisions with electrons (as collisions with ions do not change the center of mass and therefore do not cause them to change field lines). Because of their high kinetic energy (product ions have much higher energy than the fuel ions), the fusion products can readily cross the separatrix 84 . Once they are beyond the separatrix 84 , they can leave along the open field lines 80 provided that they experience scattering from ion-ion collisions. Although this collisional process does not lead to diffusion, it can change the direction of the ion velocity vector such that it points parallel to the magnetic field. These open field lines 80 connect the FRC topology of the core with the uniform applied field provided outside the FRC topology. Product ions emerge on different field lines, which they follow with a distribution of energies; advantageously in the form of a rotating annular beam. In the strong magnetic fields found outside the separatrix 84 (typically around 100 kG), the product ions have an associated distribution of gyro-radii that varies from a minimum value of about 1 cm to a maximum of around 3 cm for the most energetic product ions.
+
+[0226] Initially the product ions have longitudinal as well as rotational energy characterized by ½M(v par ) 2 and ½M(v perp ) 2 . v perp is the azimuthal velocity associated with rotation around a field line as the orbital center. Since the field lines spread out after leaving the vicinity of the FRC topology, the rotational energy tends to decrease while the total energy remains constant. This is a consequence of the adiabatic invariance of the magnetic moment of the product ions. It is well known in the art that charged particles orbiting in a magnetic field have a magnetic moment associated with their motion. In the case of particles moving along a slow changing magnetic field, there also exists an adiabatic invariant of the motion described by ½M(v perp ) 2 /B. The product ions orbiting around their respective field lines have a magnetic moment and such an adiabatic invariant associated with their motion. Since B decreases by a factor of about 10 (indicated by the spreading of the field lines), it follows that v perp will likewise decrease by about 3.2. Thus, by the time the product ions arrive at the uniform field region their rotational energy would be less than 5% of their total energy; in other words almost all the energy is in the longitudinal component.
+
+[0227] While the invention is susceptible to various modifications and alternative forms, a specific example thereof has been shown in the drawings and is herein described in detail. It should be understood, however, that the invention is not to be limited to the particular form disclosed, but to the contrary, the invention is to cover all modifications, equivalents, and alternatives falling within the spirit and scope of the appended claims.
+
+CLAIMS
+
+1. A method of forming a magnetic field with field reversed configuration (FRC) topology, comprising the steps of
+  energizing a plurality of field coils extending about a vessel,
+  forming a magnetic guide field extending axially within the vessel, the guide field including first and second radial magnetic field components in spaced relation to axially confine there between plasma injected into the vessel,
+  axially injecting plasma along the axial guide field and forming an annular plasma layer within the vessel, the plasma comprising charged particles including a plurality of electrons and a plurality of ions,
+  energizing a betatron flux coil concentric with a principle axis of the vessel by running current through the coil,
+  increasing the current running through the coil causing a change in axial flux in the interior of the coil,
+  creating an azimuthal electric field within the vessel due to the change in axial flux,
+  rotating the annular layer of plasma within the vessel,
+  generating a current due to the rotating plasma,
+  creating a magnetic poloidal self-field surrounding the rotating plasma, wherein field lines external to the annular plasma layer extend in the same direction as field lines of the guide field and field lines internal to the annular plasma layer extend in a direction opposite to the field lines of the guide field, and
+  increasing the self field to a magnitude at least comparable to the guide field and sufficient to cause field reversal.
+
+2. The method of claim 1 further comprising the step of magnetically connecting open field lines of the guide field with field lines of the self field.
+
+3. The method of claim 1 where in the step of rotating the annular layer of plasma includes
+  coupling the azimuthal electric field to the charged particles in the plasma, and
+  accelerating the charged plasma particles in the annular layer due to ponderomotive forces exerted on the particles by the azimuthal electric field.
+
+4. The method of claim 1 wherein the step of forming the first and second radial field components of the guide field includes increasing current running through one or more coils at opposing ends of the plurality of field coils.
+
+5. The method of claim 1 wherein the step of increasing the magnitude of the self-field includes increasing the rotational energy of the annular plasma layer.
+
+6. The method of claim 5 wherein the step of increasing the rotational energy of the annular plasma layer includes increasing the rate of change of the current running through the flux coil.
+
+7. The method of claim 5 wherein the rotational energy of the annular plasma layer is increased to a range of about 75 eV to 125 eV.
+
+8. The method of claim 5 wherein the rotational energy of the annular plasma layer is increased to about 100 eV.
+
+9. The method of claim 1 further comprising the step of increasing the rotational energy of the annular plasma layer to fusion relevant conditions.
+
+10. The method of claim 9 wherein the rotational energy of the annular plasma layer is increased to a range of about 100 keV to 3.3 MeV.
+
+11. The method of claim 9 wherein the rotational energy of the annular plasma layer is increased to about 200 keV.
+
+12. The method of claim 9 further comprising the step of creating an electrostatic well with in the vessel.
+
+13. The method of claim 12 further comprising the step of manipulating the magnitude of the guide field generated by the plurality of field coils to tune the magnitude of the electrostatic well.
+
+14. The method of claim 13 further comprising the step of injecting ion beams of fusion level energy into the FRC and trapping the beams in betatron orbits within the FRC.
+
+15. The method of claim 14 wherein the injected ion beams are at an energy level of about 100 keV to 3.3 MeV.
+
+16. The method of claim 14 wherein the step of injecting and trapping the ion beams further comprises the steps of
+  neutralizing the ion beams,
+  draining the electric polarization from the neutralized ion beams, and
+  exerting a Lorentz force due to the FRC on the neutralized ion beams to bend the ion beams into betatron orbits.
+
+17. The method of claim 16 further comprising the steps of magnetically confining ions within the FRC and electrostatically confining electrons within the electrostatic well.
+
+18. The method of claim 17 further comprising the step of forming fusion product ions.
+
+19. The method of claim 18 further comprising the step of exiting the fusion product ions from the FRC in an annular beam.
+
+20. A method of forming a field reversed configuration magnetic field within a chamber comprising the steps of
+  creating a magnetic guide field in a chamber by energizing a plurality of field coils and mirror coils extending about the chamber,
+  injecting plasma into the chamber along the guide field,
+  creating an azimuthal electric field within the chamber causing the plasma to rotate and form a poloidal magnetic self-field surrounding the plasma,
+  increasing the rotational energy of the plasma to increase the magnitude of the self-field to a level that overcomes the magnitude of the guide field,
+  joining field lines of the guide field and the self-field in a magnetic field having a field reverse configuration (FRC) topology, and
+  increasing the magnitude of the guide field to maintain the rotating plasma at a predetermined radial size.
+
+21. The method of claim 20 wherein the step of creating the azimuthal electric field includes the step of energizing a betatron flux coil within the chamber and increasing current running through the coil.
+
+22. The method of claim 21 wherein the step of increasing the rotational energy of the rotating plasma includes increasing the rate of change of the current running through the coil.
+
+23. The method of claim 22 further comprising the step of increasing the rate of change of the current running through the flux coil to accelerate the rotating plasma to fusion level rotational energy.
+
+24. The method of claim 23 further comprising the step of creating an electrostatic well within the chamber.
+
+25. The method of claim 24 further comprising the step of tuning the electrostatic well.
+
+26. The method of claim 25 wherein the step of tuning the electrostatic well includes manipulating the magnitude of the guide field.
+
+27. The method of claim 26 further comprising the steps of injecting ion beams of fusion level energy into the FRC and trapping the beams in betatron orbits within the FRC.
+
+28. The method of claim 27 wherein the step of injecting and trapping the ion beams further comprises the steps of
+  neutralizing the ion beams,
+  draining the electric polarization from the neutralized ion beams, and
+  exerting a Lorentz force due to the applied magnetic field on the neutralized ion beams to bend the ion beams into betatron orbits.
+
+29. The method of claim 28 further comprising the steps of magnetically confining ions within the FRC and electrostatically confining electrons within the electrostatic well.
+
+30. The method of claim 29 further comprising the step of forming fusion product ions.
+
+31. The method of claim 30 further comprising the step of exiting the fusion product ions from the FRC in an annular beam.
+
+32. A method of forming a field reversed configuration magnetic field within a reactor chamber comprising the steps of
+  energizing field coils positioned about a chamber to create a magnetic guide field with axially extending field lines within the chamber,
+  injecting plasma comprising charged electron and ion particles into the chamber along the field lines of the guide field,
+  rotating the plasma by creating an azimuthal electric field within the chamber that applies ponderomotive forces to the charged particles,
+  forming a magnetic poloidal self field surrounding the rotating plasma due to the current carried by the rotating plasma, and
+  increasing the rotational energy of the plasma to increase the magnitude of the self-field to a level that overcomes the magnitude of the guide field causing field reversal.
+
+33. The method of claim 32 further comprising the step of increasing the magnitude of the guide field to maintain the rotating plasma at a predetermined radial size.
+
+34. The method of claim 33 wherein creating the azimuthal electric field includes the step of increasing current running through a betatron flux coil concentric with a principle axis of the chamber.
+
+35. The method of claim 34 wherein the betatron flux coil includes a plurality of coils wound in parallel.
+
+36. The method of claim 32 wherein the step of increasing the rotational energy of the plasma includes increasing the azimuthal electric field.
+
+37. The method of claim 35 wherein increasing the azimuthal electric field includes increasing the rate of change of the current running through the betatron coil.
+
+38. The method of claim 37 further comprising the step of accelerating the rotating plasma to fusion level rotational energy by increasing the rate of change of the current running through the betatron coil.
+
+39. The method of claim 32 wherein the step of increasing the energy of the rotating plasma to cause field reversal includes accelerating the rotating plasma to a rotational energy of about 75 to 125 electron volts.
+
+40. The method of claim 38 wherein the rotating plasma is accelerated to a rotational energy of about 100 kilo electron volts to 3.3 mega-electron volts.
+
+41. The method of claim 38 further comprising the step of creating an electrostatic well within the chamber.
+
+42. The method of claim 41 further comprising the step of tuning the electrostatic well.
+
+43. The method of claim 42 wherein the step of tuning the electrostatic well includes manipulating the magnitude of the guide field.
+
+44. The method of claim 43 further comprising the steps of injecting ion beams of fusion level energy into the magnetic field with field reversal within the chamber and trapping the beams in betatron orbits within the chamber.
+
+45. The method of claim 44 wherein the injected ion beams are at an energy level of about 100 kilo electron volts to 3.3 mega-electron volts.
+
+46. The method of claim 44 wherein the step of injecting the ion beams further comprises the steps of
+  neutralizing the ion beams,
+  draining the electric polarization from the neutralized ion beams, and
+  exerting a Lorentz force due to the FRC on the neutralized ion beams to bend the ion beams into betatron orbits.
+
+47. The method of claim 46 further comprising the steps of magnetically confining ions within the FRC and electrostatically confining electrons within the electrostatic well.
+
+48. The method of claim 47 further comprising the step of forming fusion product ions.
+
+49. The method of claim 48 further comprising the step of exiting the fusion product ions from the FRC in an annular beam.

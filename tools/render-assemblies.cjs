@@ -4,6 +4,7 @@ const {chromium} = require('playwright');
 const fs = require('node:fs'), path = require('node:path');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8392/');
 function save(name,uri) {
+  if(process.env.MODEL_KEYS && !process.env.MODEL_KEYS.split(',').some(key=>name===key||name.startsWith(key+'-'))) return;
   const data=Buffer.from(uri.split(',')[1], 'base64');
   if (!uri.startsWith('data:image/webp') || data.length<(name.endsWith('-large')?6000:2000)) throw Error('Empty render for '+name);
   fs.writeFileSync(path.join(__dirname,'../assets/models',name+'.webp'), data);
